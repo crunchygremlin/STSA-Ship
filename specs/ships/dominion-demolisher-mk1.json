@@ -1,0 +1,118 @@
+{
+  "name": "Demolisher Class mk1",
+  "hull": "dominion/Dom_Demolisher",
+  "role": "battleship",
+  "style": "dominion",
+  "folder": "dominion",
+  "combatState": "Artillery",
+  "modules": [
+    [
+      "dom_particalPhasor_beam_mk4",
+      2
+    ],
+    [
+      "dom_phased_cannon_mk3",
+      2
+    ],
+    [
+      "dom_hevey_torpedo_mk2",
+      3
+    ],
+    [
+      "EnergyPDHeavy",
+      5
+    ],
+    [
+      "Dom_Shield_10KW",
+      3
+    ],
+    [
+      "Raider_Bay",
+      2
+    ],
+    [
+      "warpcore_3x3",
+      2
+    ],
+    [
+      "warpcore_2x2",
+      2
+    ],
+    [
+      "BosonTransmiter",
+      6
+    ],
+    [
+      "WarpEngine_3x3",
+      2
+    ],
+    [
+      "WarpEngine_2x2",
+      2
+    ],
+    [
+      "WarpEngine_1x1",
+      4
+    ],
+    [
+      "Engine",
+      10
+    ],
+    [
+      "FrigateEngine",
+      6
+    ],
+    [
+      "CapEngines",
+      6
+    ],
+    [
+      "Maneuvering_Thruster_1x3",
+      4
+    ],
+    [
+      "Maneuvering_Thruster_1x2",
+      4
+    ],
+    [
+      "Bridge",
+      1
+    ],
+    [
+      "CIC",
+      1
+    ],
+    [
+      "Sensor1x2",
+      1
+    ],
+    [
+      "SubspaceSensors",
+      1
+    ],
+    [
+      "OrdnanceLocker",
+      2
+    ],
+    [
+      "Fabricator",
+      1
+    ],
+    [
+      "MarineBarracks2x2",
+      2
+    ],
+    [
+      "CompositeAlloys Large",
+      6
+    ],
+    [
+      "CompositeAlloys Med",
+      10
+    ],
+    [
+      "CompositeAlloys Small",
+      100
+    ]
+  ]
+}

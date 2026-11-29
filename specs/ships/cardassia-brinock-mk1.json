@@ -1,0 +1,114 @@
+{
+  "name": "Brinock mk1",
+  "hull": "Cardassia/Car_Brinok",
+  "role": "capital",
+  "style": "Cardassia",
+  "folder": "Cardassia",
+  "combatState": "Artillery",
+  "modules": [
+    [
+      "Car_DisruptorBeamMk3",
+      8
+    ],
+    [
+      "Car_DisruptorCannonMk2",
+      6
+    ],
+    [
+      "Car_PhotonTorpedoMk4",
+      4
+    ],
+    [
+      "EnergyPDHeavy",
+      4
+    ],
+    [
+      "Car_advanced_crusier_sheaild",
+      6
+    ],
+    [
+      "FighterBay",
+      4
+    ],
+    [
+      "warpcore_3x3",
+      3
+    ],
+    [
+      "warpcore_2x2",
+      2
+    ],
+    [
+      "PowerSolar",
+      4
+    ],
+    [
+      "WarpEngine_3x3",
+      2
+    ],
+    [
+      "WarpEngine_2x2",
+      3
+    ],
+    [
+      "WarpEngine_1x1",
+      4
+    ],
+    [
+      "Engine",
+      12
+    ],
+    [
+      "FrigateEngine",
+      8
+    ],
+    [
+      "Maneuvering_Thruster_1x3",
+      6
+    ],
+    [
+      "Maneuvering_Thruster_1x2",
+      4
+    ],
+    [
+      "Bridge",
+      1
+    ],
+    [
+      "CIC",
+      1
+    ],
+    [
+      "Sensor1x2",
+      1
+    ],
+    [
+      "SubspaceSensors",
+      1
+    ],
+    [
+      "OrdnanceLocker",
+      2
+    ],
+    [
+      "Fabricator",
+      2
+    ],
+    [
+      "MarineBarracks2x2",
+      3
+    ],
+    [
+      "CompositeAlloys Large",
+      12
+    ],
+    [
+      "CompositeAlloys Med",
+      12
+    ],
+    [
+      "CompositeAlloys Small",
+      160
+    ]
+  ]
+}

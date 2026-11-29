@@ -1,0 +1,119 @@
+{
+  "name": "Qeh'Ral Class carrier mk1",
+  "hull": "Klingon/Kling_QehRal",
+  "role": "carrier",
+  "style": "Klingon",
+  "folder": "klingons",
+  "combatState": "Artillery",
+  "carrierOnly": true,
+  "modules": [
+    [
+      "Kling_DisruptorBeamMk3",
+      6
+    ],
+    [
+      "Kling_DisruptorCannonMk3",
+      4
+    ],
+    [
+      "Kling_TriTorpedoMk2",
+      4
+    ],
+    [
+      "EnergyPDHeavy",
+      8
+    ],
+    [
+      "Kli_ArmoredShield4x4",
+      4
+    ],
+    [
+      "FighterBay",
+      6
+    ],
+    [
+      "warpcore_3x3",
+      3
+    ],
+    [
+      "warpcore_2x2",
+      2
+    ],
+    [
+      "PowerSolar",
+      4
+    ],
+    [
+      "WarpEngine_3x3",
+      2
+    ],
+    [
+      "WarpEngine_2x2",
+      3
+    ],
+    [
+      "WarpEngine_1x1",
+      4
+    ],
+    [
+      "Engine",
+      12
+    ],
+    [
+      "FrigateEngine",
+      8
+    ],
+    [
+      "CapEngines",
+      8
+    ],
+    [
+      "Maneuvering_Thruster_1x3",
+      6
+    ],
+    [
+      "Maneuvering_Thruster_1x2",
+      6
+    ],
+    [
+      "Bridge",
+      1
+    ],
+    [
+      "CIC",
+      1
+    ],
+    [
+      "Sensor1x2",
+      1
+    ],
+    [
+      "SubspaceSensors",
+      1
+    ],
+    [
+      "OrdnanceLocker",
+      2
+    ],
+    [
+      "Fabricator",
+      2
+    ],
+    [
+      "MarineBarracks2x2",
+      3
+    ],
+    [
+      "CompositeAlloys Large",
+      12
+    ],
+    [
+      "CompositeAlloys Med",
+      12
+    ],
+    [
+      "CompositeAlloys Small",
+      200
+    ]
+  ]
+}
