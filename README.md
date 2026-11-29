@@ -29,6 +29,9 @@ Full detail: [`docs/roster.md`](docs/roster.md) (clusters x eras, gaps) and
 [`docs/status.md`](docs/status.md) (the checks). Raw dataset:
 `docs/stsa-data.json`.
 
+**Status page:** https://crunchygremlin.github.io/STSA-Ship/ â€” the same survey as
+one page, rendered from the dataset by `tools/build-page.py`.
+
 ### What needs work
 
 - **The Corsair/Draugar line stops at era 3.** Every other cluster reaches the
@@ -53,8 +56,8 @@ The goal is a design for every race in every role and era: add, improve, replace
 
     designs/            the work product: .design files, exported out of the installs
     specs/              arena specs for STSA matchups
-    docs/               roster.md, status.md, stsa-data.json
-    tools/              launch.sh, sync-designs.sh, stsa-scan.py
+    docs/               index.html (the status page), roster.md, status.md, stsa-data.json
+    tools/              launch.sh, sync-designs.sh, stsa-scan.py, build-page.py
     stardrives/         install copies, gitignored and disposable
       stardrive1/game     copy of /mnt/fire/StarDrive/game, modded
       stardrive1/prefix   private Wine prefix, carries its own .NET
@@ -74,6 +77,10 @@ It merges the mod over `/mnt/fire/StarDrive/game/Content` (the *pristine* tree â
 the install's own Content is already patched by STSA, so reading that counts
 every mod file twice) and reuses `~/Code/era-explorer/era-scan.py` for anything
 that needs the tech graph.
+
+Re-render the status page after a scan (Pages serves `docs/` from `main`):
+
+    python3 tools/build-page.py
 
 Export designs made in the yard into `designs/`:
 
