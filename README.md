@@ -6,31 +6,78 @@ game kept usable alongside it.
 The game tree `/mnt/fire/StarDrive` stays vanilla and is the canonical source
 checkout. Everything modded lives here, in throwaway installs.
 
+## Status
+
+Surveyed 2026-11-29 from the installed mod (`Mods/Star Trek` v1.60.0014), merged
+over the pristine vanilla content.
+
+| | |
+|---|---|
+| races | 21 |
+| hulls | 352 |
+| designs | 2,099 mod (+1,791 vanilla loadable) |
+| techs | 319 |
+| tech clusters | 11 |
+| eras | 6 |
+| broken designs | 121 — 104 unbuildable for their own race, 17 over their hull's cells |
+| designs on another race's hull | 158 |
+| hulls no tech unlocks | 34 |
+| modules no tech unlocks | 9 |
+| races with a missing essential default | 0 |
+
+Full detail: [`docs/roster.md`](docs/roster.md) (clusters x eras, gaps) and
+[`docs/status.md`](docs/status.md) (the checks). Raw dataset:
+`docs/stsa-data.json`.
+
+### What needs work
+
+- **The Corsair/Draugar line stops at era 3.** Every other cluster reaches the
+  top era (21,000 research); C2 has nothing past 13,000. That is the one cluster
+  with no clear continuation.
+- **Auxiliaries are almost all vanilla.** Only 9 construction designs and 21
+  colony designs exist mod-wide, and most races rely on the vanilla defaults
+  (`Colony Ship`, `Terran Constructor`, `Human Troop`). Adding race-flavoured
+  auxiliaries is the cheapest way to widen every cluster at once.
+- **Bombers and scouts are thin.** 15 bombers and 28 scouts across 21 races;
+  6 clusters have no bomber at all.
+- **Nine modules are dead tech** — `Raider Bay`, `MeteorPart`, `Pirate Inhibitor`,
+  `PirateAssaultBay`, `CombatEngine_2x2`, `SalvageCargo1x1/2x2`, and two `TEST_*`
+  leftovers. Designs mount them; nothing can unlock them.
+- **34 hulls have no unlocking tech**, so they are unreachable in play.
+- **104 designs mount modules their own race cannot research** (the common ones:
+  `AncientShield2kw`, `Fighter Shield`, `AncientArmor_1x1`, `RemnantSmallReactor`).
+
+The goal is a design for every race in every role and era: add, improve, replace.
+
 ## Layout
 
     designs/            the work product: .design files, exported out of the installs
     specs/              arena specs for STSA matchups
-    docs/               what STSA changes: factions, hulls, tech, costs
-    tools/              launch.sh, sync-designs.sh
+    docs/               roster.md, status.md, stsa-data.json
+    tools/              launch.sh, sync-designs.sh, stsa-scan.py
     stardrives/         install copies, gitignored and disposable
-      stardrive1/game     copy of /mnt/fire/StarDrive/game (1.1 G)
-      stardrive1/prefix   private Wine prefix, carries its own .NET (1.4 G)
-      stardrive1/saves    this install's Documents folder
+      stardrive1/game     copy of /mnt/fire/StarDrive/game, modded
+      stardrive1/prefix   private Wine prefix, carries its own .NET
+      stardrive1/saves    this install's Documents
 
-## Launching
+## Running
+
+Launch an install (one Wine prefix each, or two instances race on the config):
 
     tools/launch.sh 1
 
-One install per copy, one Wine prefix per install, so config
-(`AppData/Roaming/StarDrive/StarDrive.user.config`), saves and mod settings are
-private. Two instances sharing a prefix race on that config.
+Re-run the survey after any content change:
 
-The game is a Windows .NET app: `game/StarDrive` is a Linux apphost that cannot
-resolve `libhostfxr`, and `StarDrive.runtimeconfig.json` needs
-`Microsoft.WindowsDesktop.App`, which only exists for Windows. So it runs under
-Wine via the prefix's own runtime:
+    python3 tools/stsa-scan.py --repo stardrives/stardrive1 --mod "Star Trek" --out docs
 
-    WINEPREFIX=…/prefix wine 'C:\Program Files\dotnet\dotnet.exe' StarDrive.dll
+It merges the mod over `/mnt/fire/StarDrive/game/Content` (the *pristine* tree —
+the install's own Content is already patched by STSA, so reading that counts
+every mod file twice) and reuses `~/Code/era-explorer/era-scan.py` for anything
+that needs the tech graph.
+
+Export designs made in the yard into `designs/`:
+
+    tools/sync-designs.sh 1
 
 ## Rules
 
@@ -38,5 +85,6 @@ Wine via the prefix's own runtime:
   designs. Vanilla testing depends on it.
 - `stardrives/` is never committed. Designs are copied into `designs/` by
   `tools/sync-designs.sh`, and those are what gets committed.
-- The game writes new designs into `game/Content/ShipDesigns/Prototypes/`, i.e.
-  inside a gitignored copy. Sync before trusting that the work is saved.
+- The game writes new designs into the prefix (`Saved Designs`) and into
+  `game/Content/ShipDesigns/Prototypes`, both inside a gitignored copy. Sync
+  before trusting that the work is saved.
