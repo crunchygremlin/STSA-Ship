@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full roster — STSA Ship Programme</title>
+<style>
+:root{
+  --bg:#05080f; --panel:#0b1220; --panel-2:#0e1728; --line:#1b2a42; --line-soft:#152236;
+  --ink:#dce8f7; --muted:#7f93ad; --cyan:#6ee7ff; --cyan-dim:#2a7f96;
+  --amber:#fbbf24; --red:#fb7185; --green:#4ade80; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyan); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.86em; color:#b9d5ef; background:#0c1728;
+  border:1px solid var(--line-soft); border-radius:5px; padding:.08em .4em}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+header.hero{
+  position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 12% -10%, rgba(110,231,255,.16), transparent 70%),
+    radial-gradient(700px 320px at 92% 0%, rgba(157,110,255,.14), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f);
+}
+header.hero::before{
+  content:""; position:absolute; inset:0; opacity:.55; pointer-events:none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 18% 28%, #cfe8ff, transparent),
+    radial-gradient(1.1px 1.1px at 44% 62%, #9fd0ff, transparent),
+    radial-gradient(1.6px 1.6px at 71% 22%, #e8f4ff, transparent),
+    radial-gradient(1px 1px at 86% 55%, #a9c8ff, transparent),
+    radial-gradient(1.2px 1.2px at 33% 84%, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 60% 38%, #ffffff, transparent),
+    radial-gradient(1.3px 1.3px at 8% 68%, #bcd7ff, transparent),
+    radial-gradient(1px 1px at 95% 88%, #cfe8ff, transparent);
+  background-size:340px 260px, 260px 200px, 420px 300px, 300px 240px, 380px 280px, 220px 180px, 340px 260px, 400px 320px;
+}
+.hero-inner{position:relative; padding:64px 0 40px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cyan); opacity:.85; margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,58px); line-height:1.05; margin:0; letter-spacing:-.02em; font-weight:750}
+h1 .accent{background:linear-gradient(100deg,#6ee7ff,#9d7bff 60%,#f0abfc);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:62ch; color:#a9bdd6; font-size:17px; margin:18px 0 22px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+.chip{font-family:var(--mono); font-size:12px; color:#a9c6e2; background:#0a1422;
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px; white-space:nowrap}
+.chip.mono{font-size:11px}
+.cta{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px;
+  border:1px solid var(--line); color:var(--ink); background:#0c1626; font-size:14px; font-weight:560}
+.btn:hover{border-color:var(--cyan-dim); text-decoration:none; background:#0f1c30}
+.btn.primary{background:linear-gradient(135deg,#124a5c,#135a6d); border-color:#1d7f96; color:#e8fbff}
+
+main{padding:46px 0 20px}
+section{margin:0 0 58px}
+h2{font-size:24px; letter-spacing:-.01em; margin:0 0 6px; font-weight:680}
+h3{font-size:17px; margin:28px 0 12px; font-weight:640}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 20px}
+
+.cards{display:grid; gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin-bottom:8px}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line);
+  border-radius:14px; padding:16px 18px}
+.stat-value{font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.stat-label{font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--cyan);
+  margin-top:8px}
+.stat-note{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+.heat-table{width:100%; border-collapse:separate; border-spacing:6px 5px; font-variant-numeric:tabular-nums}
+.heat-table thead th{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  font-weight:600; text-align:center; padding:0 0 6px}
+.heat-table thead th.corner{text-align:left}
+.era-col .era-id{display:block; color:#9fb6d0; font-size:11px}
+.era-col .era-cost{display:block; font-family:var(--mono); font-size:11px; color:#5d7490;
+  text-transform:none; letter-spacing:0}
+.heat-table tbody th{text-align:left; padding:7px 8px; font-weight:600; vertical-align:middle;
+  background:#0a1422; border:1px solid var(--line); border-radius:10px; min-width:190px}
+.cid{font-family:var(--mono); font-size:11px; color:var(--cyan); margin-right:7px}
+.c-label{font-size:14px}
+.c-races{display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px;
+  max-width:230px}
+.flag{display:inline-block; margin-left:8px; font-size:10.5px; letter-spacing:.06em;
+  text-transform:uppercase; color:#1a1206; background:var(--amber); border-radius:5px;
+  padding:1px 6px; font-weight:700; vertical-align:1px}
+td.heat{text-align:center; border-radius:9px; border:1px solid rgba(110,231,255,.22);
+  background:rgba(110,231,255,var(--a)); color:#eaf9ff; font-weight:600; font-size:13.5px;
+  padding:9px 4px; min-width:52px}
+td.heat-empty{text-align:center; color:#33465e; border:1px dashed #1a2740; border-radius:9px;
+  padding:9px 4px; font-size:14px}
+td.c-total{text-align:right; padding:0 10px; font-weight:700; color:#cfe4f7; font-size:13.5px}
+td.c-total.dim{color:var(--amber)}
+.legend{color:var(--muted); font-size:12.5px; margin:10px 2px 0}
+
+.roles{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:6px 26px}
+.role{display:grid; grid-template-columns:104px 1fr 46px; align-items:center; gap:10px;
+  font-size:13px; padding:3px 0}
+.role-name{color:#a9c6e2; font-family:var(--mono); font-size:12px}
+.role-value{text-align:right; font-variant-numeric:tabular-nums; color:#cfe4f7; font-weight:600}
+.bar{height:7px; background:#0d1a2b; border-radius:99px; overflow:hidden; display:block}
+.bar>span{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2a7f96,#6ee7ff)}
+.bar.warn>span{background:linear-gradient(90deg,#8a5a12,#fbbf24)}
+
+.needs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card.need{padding:18px 20px}
+.card.need h3{margin:10px 0 8px; font-size:16px; line-height:1.35}
+.card.need p{margin:0; color:#9db2cb; font-size:13.5px}
+.need-tag{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.04em;
+  text-transform:uppercase}
+
+.checks-grid{grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:8px}
+.checks-grid .card p{margin:4px 0 0; color:var(--muted); font-size:12.5px}
+.checks-grid .k{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#8ea6c0}
+.checks-grid .v{font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:4px}
+.v.bad{color:var(--red)} .v.warn{color:var(--amber)} .v.ok{color:var(--green)}
+
+table.plain{width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 4px}
+table.plain th{text-align:left; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line)}
+table.plain td{padding:7px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+table.plain tbody tr:hover td{background:#0a1524}
+.muted{color:var(--muted)}
+details{margin-top:16px; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:0 16px}
+details summary{cursor:pointer; padding:13px 0; font-size:14px; color:#bcd3ea; font-weight:560;
+  list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸"; color:var(--cyan); margin-right:9px; display:inline-block;
+  transition:transform .15s ease}
+details[open] summary::before{transform:rotate(90deg)}
+details[open]{padding-bottom:14px}
+.chips{padding-bottom:6px}
+
+footer{border-top:1px solid var(--line); padding:28px 0 54px; color:var(--muted); font-size:13px}
+footer .wrap{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between}
+footer a{color:#9db2cb}
+footer code{font-size:11.5px}
+
+@media (max-width:860px){
+  .checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heat-table{font-size:12px; border-spacing:4px 4px}
+  .heat-table tbody th{min-width:150px}
+  .c-races{display:none}
+  td.heat,td.heat-empty{min-width:38px; padding:7px 2px; font-size:12px}
+  .hero-inner{padding:44px 0 30px}
+}
+@media (max-width:560px){
+  .checks-grid{grid-template-columns:1fr}
+  .heat-table thead th.era-col:nth-child(n+5){display:none}
+}
+
+/* --- roster / status sub-pages --- */
+.subhero{border-bottom:1px solid var(--line);
+  background:radial-gradient(800px 320px at 18% -30%, rgba(110,231,255,.15), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f)}
+.subhero .wrap{padding:34px 24px 28px}
+.back{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted)}
+.back:hover{color:var(--cyan); text-decoration:none}
+.subhero h1{font-size:clamp(28px,4vw,42px); margin:14px 0 8px}
+.subhero .lede{margin:0; font-size:15px}
+.prose{padding:34px 0 30px}
+.prose h2{font-size:21px; margin:36px 0 10px}
+.prose h2:first-of-type{margin-top:2px}
+.prose h3{font-size:15.5px; margin:26px 0 8px; color:#c9dbee; font-weight:640}
+.prose p{color:#a9bdd6; font-size:14.5px; max-width:78ch}
+.prose ul{color:#a9bdd6; font-size:14px; padding-left:20px; max-width:78ch}
+.prose li{margin:2px 0}
+.prose strong{color:#e2eefa}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:2px 12px; margin:14px 0}
+.prose table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.prose th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:9px 10px; border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.prose td{padding:6px 10px; border-bottom:1px solid var(--line-soft); color:#cddff1}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody tr:hover td{background:#0b1626}
+.prose .num{text-align:right; display:table-cell}
+.pager{display:flex; flex-wrap:wrap; gap:10px; margin:38px 0 0}
+</style>
+</head>
+<body>
+
+<header class="subhero">
+  <div class="wrap">
+    <a class="back" href="index.html">← status page</a>
+    <h1>Full roster</h1>
+    <p class="lede">Every cluster by era and role, with the counts behind the heat grid.</p>
+  </div>
+</header>
+
+<main class="wrap prose">
+<p>Generated by <code>tools/stsa-scan.py</code> from the installed mod. Eras are research-cost bands cut with era-explorer's 600-point seam; a design sits in the era of its most advanced required tech. <code>bill</code> is its full build gate (hull tech + every module's tech).</p>
+<ul><li>races: <strong>21</strong> · hulls: <strong>352</strong> · designs: <strong>2099</strong> · techs: <strong>319</strong></li></ul>
+<h2>Eras</h2>
+<ul><li><strong>E1 0-9000</strong></li><li><strong>E2 9600-10570</strong></li><li><strong>E3 13000</strong></li><li><strong>E4 16000</strong></li><li><strong>E5 20000</strong></li><li><strong>E6 21000</strong></li></ul>
+<h2>Tech clusters</h2>
+<p>Single-linkage on each race's reachable-tech set (Jaccard &gt;= 0.85). A cluster is races that research the same tree, not races that share a hull style.</p>
+<div class="scroll"><table><thead><tr><th class="">cluster</th><th class="">label</th><th class="">races</th><th class="num">designs</th></tr></thead><tbody><tr><td class="">C1</td><td class="">Cordrazine</td><td class="">Cordrazine, Draylok, Human, Kulrathi, Opteris, Pollops, Ralyeh, Vulfen</td><td class="num">1152</td></tr><tr><td class="">C2</td><td class="">Corsair</td><td class="">Corsairs, Draugar</td><td class="num">29</td></tr><tr><td class="">C3</td><td class="">Cardassia</td><td class="">Cardassia</td><td class="num">134</td></tr><tr><td class="">C4</td><td class="">dominion</td><td class="">Dominion</td><td class="num">116</td></tr><tr><td class="">C5</td><td class="">FreeBorg</td><td class="">FreeBorg</td><td class="num">164</td></tr><tr><td class="">C6</td><td class="">Klingon</td><td class="">Klingon</td><td class="num">89</td></tr><tr><td class="">C7</td><td class="">Corsair</td><td class="">Orion Syndicate</td><td class="num">17</td></tr><tr><td class="">C8</td><td class="">Remnant</td><td class="">Remnant</td><td class="num">22</td></tr><tr><td class="">C9</td><td class="">Romulan</td><td class="">Romulan</td><td class="num">97</td></tr><tr><td class="">C10</td><td class="">fed</td><td class="">StarFleet</td><td class="num">170</td></tr><tr><td class="">C11</td><td class="">vulcan</td><td class="">vulcan</td><td class="num">109</td></tr></tbody></table></div>
+<h2>Roster</h2>
+<p>Cells are design counts per role; <code>-</code> means the role has no design in that era for any race in the cluster.</p>
+<h3>C1 — Cordrazine, Draylok, Human, Kulrathi, Opteris, Pollops, Ralyeh, Vulfen</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">17</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">62</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">164</td><td class="">-</td><td class="">3</td><td class="">1</td><td class="">10</td><td class="">8</td></tr><tr><td class="">frigate</td><td class="">123</td><td class="">13</td><td class="">4</td><td class="">-</td><td class="">28</td><td class="">7</td></tr><tr><td class="">cruiser</td><td class="">60</td><td class="">31</td><td class="">-</td><td class="">-</td><td class="">39</td><td class="">8</td></tr><tr><td class="">battleship</td><td class="">18</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="">18</td><td class="">8</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">18</td><td class="">1</td><td class="">14</td><td class="">22</td></tr><tr><td class="">carrier</td><td class="">24</td><td class="">12</td><td class="">3</td><td class="">3</td><td class="">20</td><td class="">35</td></tr><tr><td class="">bomber</td><td class="">5</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td></tr><tr><td class="">station</td><td class="">81</td><td class="">11</td><td class="">3</td><td class="">-</td><td class="">20</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">71</td><td class="">11</td><td class="">3</td><td class="">-</td><td class="">11</td><td class="">-</td></tr><tr><td class="">support</td><td class="">15</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">47</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">13</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">9</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">30</td><td class="">5</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">18</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C2 — Corsairs, Draugar</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">5</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">carrier</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">11</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">6</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C3 — Cardassia</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">8</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">29</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">2</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">18</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">9</td><td class="">10</td><td class="">2</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">2</td></tr><tr><td class="">carrier</td><td class="">4</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">5</td><td class="">-</td></tr><tr><td class="">bomber</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">station</td><td class="">11</td><td class="">-</td><td class="">3</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">2</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C4 — Dominion</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">31</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">21</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">12</td><td class="">5</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">1</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">3</td><td class="">5</td></tr><tr><td class="">carrier</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">9</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">1</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">4</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C5 — FreeBorg</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">8</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">28</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">23</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">12</td><td class="">-</td><td class="">4</td><td class="">-</td><td class="">3</td><td class="">1</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">1</td><td class="">1</td><td class="">4</td><td class="">2</td><td class="">5</td><td class="">6</td></tr><tr><td class="">carrier</td><td class="">5</td><td class="">5</td><td class="">-</td><td class="">1</td><td class="">4</td><td class="">-</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">19</td><td class="">4</td><td class="">1</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">4</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">1</td><td class="">2</td><td class="">1</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C6 — Klingon</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">14</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">9</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">6</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">4</td></tr><tr><td class="">carrier</td><td class="">6</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">2</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">12</td><td class="">6</td><td class="">1</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">4</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">4</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C7 — Orion Syndicate</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">carrier</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">4</td><td class="">1</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">1</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C8 — Remnant</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">4</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">2</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">1</td></tr><tr><td class="">carrier</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">bomber</td><td class="">2</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C9 — Romulan</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">8</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">17</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">11</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">5</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">1</td><td class="">1</td></tr><tr><td class="">capital</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">carrier</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">6</td><td class="">2</td></tr><tr><td class="">bomber</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">16</td><td class="">-</td><td class="">5</td><td class="">-</td><td class="">4</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C10 — StarFleet</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">10</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">31</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">33</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">5</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">8</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">5</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">4</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">carrier</td><td class="">-</td><td class="">-</td><td class="">2</td><td class="">2</td><td class="">2</td><td class="">2</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">19</td><td class="">3</td><td class="">8</td><td class="">-</td><td class="">3</td><td class="">2</td></tr><tr><td class="">platform</td><td class="">3</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">7</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">1</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h3>C11 — vulcan</h3>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th></tr></thead><tbody><tr><td class="">scout</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">fighter</td><td class="">6</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">corvette</td><td class="">21</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">frigate</td><td class="">22</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">3</td><td class="">-</td></tr><tr><td class="">cruiser</td><td class="">8</td><td class="">4</td><td class="">1</td><td class="">-</td><td class="">5</td><td class="">-</td></tr><tr><td class="">battleship</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">capital</td><td class="">-</td><td class="">-</td><td class="">1</td><td class="">-</td><td class="">1</td><td class="">-</td></tr><tr><td class="">carrier</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">2</td></tr><tr><td class="">bomber</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">station</td><td class="">12</td><td class="">1</td><td class="">2</td><td class="">-</td><td class="">2</td><td class="">-</td></tr><tr><td class="">platform</td><td class="">2</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">support</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">freighter</td><td class="">3</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">colony</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">construction</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">troop</td><td class="">2</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><td class="">supply</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div>
+<h2>Where ships are thin</h2>
+<p>Designs per cluster per era:</p>
+<div class="scroll"><table><thead><tr><th class="">cluster</th><th class="">E1 0-9000</th><th class="">E2 9600-10570</th><th class="">E3 13000</th><th class="">E4 16000</th><th class="">E5 20000</th><th class="">E6 21000</th><th class="">total</th></tr></thead><tbody><tr><td class="">C1</td><td class="">763</td><td class="">85</td><td class="">36</td><td class="">11</td><td class="">168</td><td class="">89</td><td class="">1152</td></tr><tr><td class="">C2</td><td class="">25</td><td class="">3</td><td class="">1</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">29</td></tr><tr><td class="">C3</td><td class="">88</td><td class="">14</td><td class="">6</td><td class="">-</td><td class="">24</td><td class="">2</td><td class="">134</td></tr><tr><td class="">C4</td><td class="">87</td><td class="">5</td><td class="">2</td><td class="">-</td><td class="">15</td><td class="">7</td><td class="">116</td></tr><tr><td class="">C5</td><td class="">107</td><td class="">12</td><td class="">10</td><td class="">3</td><td class="">25</td><td class="">7</td><td class="">164</td></tr><tr><td class="">C6</td><td class="">59</td><td class="">10</td><td class="">5</td><td class="">-</td><td class="">9</td><td class="">6</td><td class="">89</td></tr><tr><td class="">C7</td><td class="">9</td><td class="">-</td><td class="">2</td><td class="">-</td><td class="">4</td><td class="">2</td><td class="">17</td></tr><tr><td class="">C8</td><td class="">15</td><td class="">4</td><td class="">1</td><td class="">-</td><td class="">1</td><td class="">1</td><td class="">22</td></tr><tr><td class="">C9</td><td class="">66</td><td class="">3</td><td class="">5</td><td class="">2</td><td class="">18</td><td class="">3</td><td class="">97</td></tr><tr><td class="">C10</td><td class="">122</td><td class="">6</td><td class="">12</td><td class="">2</td><td class="">19</td><td class="">9</td><td class="">170</td></tr><tr><td class="">C11</td><td class="">83</td><td class="">6</td><td class="">4</td><td class="">-</td><td class="">14</td><td class="">2</td><td class="">109</td></tr></tbody></table></div>
+<p>Roles a cluster has <strong>no design for at any era</strong>:</p>
+<div class="scroll"><table><thead><tr><th class="">cluster</th><th class="">never-built roles</th></tr></thead><tbody><tr><td class="">C2</td><td class="">scout, corvette, battleship, carrier, bomber, platform, freighter, colony, construction, supply</td></tr><tr><td class="">C3</td><td class="">battleship, platform, colony, construction, supply</td></tr><tr><td class="">C4</td><td class="">fighter, bomber, platform, construction, supply</td></tr><tr><td class="">C5</td><td class="">battleship, bomber, platform, construction, supply</td></tr><tr><td class="">C6</td><td class="">bomber, platform, colony, construction, supply</td></tr><tr><td class="">C7</td><td class="">scout, corvette, frigate, cruiser, battleship, capital, bomber, platform, support, freighter, colony, construction, troop, supply</td></tr><tr><td class="">C8</td><td class="">scout, platform, freighter, colony, construction, supply</td></tr><tr><td class="">C9</td><td class="">freighter, colony, construction, troop, supply</td></tr><tr><td class="">C10</td><td class="">bomber, construction</td></tr><tr><td class="">C11</td><td class="">bomber, construction, supply</td></tr></tbody></table></div>
+<p>Clusters whose line stops before the top era — these are the ones where the tech line has no clear continuation:</p>
+<div class="scroll"><table><thead><tr><th class="">cluster</th><th class="">last era with a design</th><th class="">top era</th></tr></thead><tbody><tr><td class="">C2</td><td class="">E3 13000</td><td class="">E6 21000</td></tr></tbody></table></div>
+<p>Cluster spread: 11 clusters for 21 races; the largest holds 8 races (C1).</p>
+<nav class="pager">
+  <a class="btn" href="index.html">Status page</a>
+  <a class="btn" href="roster.html">Roster</a>
+  <a class="btn" href="status.html">Checks</a>
+  <a class="btn" href="stsa-data.json">Raw dataset</a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rendered from <code>docs/roster.md</code> by <code>tools/build-page.py</code></span>
+    <span><a href="index.html">status page</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

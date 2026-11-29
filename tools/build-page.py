@@ -9,6 +9,7 @@ import datetime
 import html
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "docs" / "stsa-data.json").read_text())
@@ -199,7 +200,7 @@ def build_checks():
         f"<td class=\"muted\">{esc('; '.join(d['problems']))}</td></tr>"
         for d in sorted(CHECKS["broken"], key=lambda d: (d["race"], d["name"]))
     )
-    hulls = CHECKS["hulls_without_tech"]
+    hulls = CHECKS["hulls_without_tech"]  # hull names, one per chip
     hull_chips = "".join(f'<span class="chip mono">{esc(h)}</span>' for h in hulls)
     foreign = len(CHECKS["foreign"])
     defaults = len(CHECKS["missing_race_defaults"])
@@ -296,6 +297,146 @@ def build_needs_work():
             "</div>"
         )
     return "".join(cards)
+
+
+SUBPAGES = [
+    ("roster", "Full roster",
+     "Every cluster by era and role, with the counts behind the heat grid."),
+    ("status", "The checks",
+     "Broken designs, dead modules, unreachable hulls and the rest, with names."),
+]
+
+HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
+SEPARATOR = re.compile(r"^\|?[\s:-]*-[\s:-]*$")
+INLINE_CODE = re.compile(r"`([^`]+)`")
+BOLD = re.compile(r"\*\*([^*]+)\*\*")
+LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+
+def inline_md(text):
+    """The subset of markdown the generated docs use: code, bold, links."""
+    out = html.escape(text, quote=False)
+    out = INLINE_CODE.sub(lambda m: f"<code>{m.group(1)}</code>", out)
+    out = BOLD.sub(lambda m: f"<strong>{m.group(1)}</strong>", out)
+    return LINK.sub(
+        lambda m: f'<a href="{html.escape(m.group(2), quote=True)}">{m.group(1)}</a>', out
+    )
+
+
+def md_table(lines, start):
+    """Parse one pipe table; returns (html, next line index)."""
+    rows = []
+    i = start
+    while i < len(lines) and lines[i].strip().startswith("|"):
+        rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+        i += 1
+    header, body = rows[0], rows[1:]
+    if body and all(re.fullmatch(r":?-{2,}:?", c) for c in body[0]):
+        aligns = ["num" if c.endswith(":") else "" for c in body[0]]
+        body = body[1:]
+    else:
+        aligns = [""] * len(header)
+
+    def cells(row, tag):
+        return "".join(
+            f'<{tag} class="{aligns[j] if j < len(aligns) else ""}">{inline_md(c)}</{tag}>'
+            for j, c in enumerate(row)
+        )
+
+    head = f"<thead><tr>{cells(header, 'th')}</tr></thead>" if header else ""
+    rows_html = "".join(f"<tr>{cells(r, 'td')}</tr>" for r in body)
+    return (
+        f'<div class="scroll"><table>{head}<tbody>{rows_html}</tbody></table></div>',
+        i,
+    )
+
+
+def md_to_html(markdown):
+    """Render the generated docs (headings, tables, lists, paragraphs)."""
+    lines = markdown.splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+        if not stripped:
+            i += 1
+            continue
+        if stripped.startswith("|"):
+            table, i = md_table(lines, i)
+            out.append(table)
+            continue
+        heading = HEADING.match(stripped)
+        if heading:
+            level = 2 if len(heading.group(1)) <= 2 else 3
+            if level == 2 and not out:
+                i += 1  # the doc title, already in the page header
+                continue
+            out.append(f"<h{level}>{inline_md(heading.group(2))}</h{level}>")
+            i += 1
+            continue
+        if stripped.startswith("- "):
+            items = []
+            while i < len(lines) and lines[i].strip().startswith("- "):
+                items.append(f"<li>{inline_md(lines[i].strip()[2:])}</li>")
+                i += 1
+            out.append(f"<ul>{''.join(items)}</ul>")
+            continue
+        para = []
+        while i < len(lines):
+            candidate = lines[i].strip()
+            if not candidate or candidate.startswith(("|", "#", "- ")):
+                break
+            para.append(candidate)
+            i += 1
+        out.append(f"<p>{inline_md(' '.join(para))}</p>")
+    return "\n".join(out)
+
+
+def render_doc(stem, title, lede):
+    markdown = (ROOT / "docs" / f"{stem}.md").read_text()
+    body = md_to_html(markdown)
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} — STSA Ship Programme</title>
+<style>{CSS}</style>
+</head>
+<body>
+
+<header class="subhero">
+  <div class="wrap">
+    <a class="back" href="index.html">← status page</a>
+    <h1>{esc(title)}</h1>
+    <p class="lede">{esc(lede)}</p>
+  </div>
+</header>
+
+<main class="wrap prose">
+{body}
+<nav class="pager">
+  <a class="btn" href="index.html">Status page</a>
+  <a class="btn" href="roster.html">Roster</a>
+  <a class="btn" href="status.html">Checks</a>
+  <a class="btn" href="stsa-data.json">Raw dataset</a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rendered from <code>docs/{esc(stem)}.md</code> by <code>tools/build-page.py</code></span>
+    <span><a href="index.html">status page</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+    out = ROOT / "docs" / f"{stem}.html"
+    out.write_text(page)
+    print(f"wrote {out.relative_to(ROOT)} ({len(page) / 1024:.0f} KB)")
 
 
 CSS = """
@@ -451,6 +592,36 @@ footer code{font-size:11.5px}
   .checks-grid{grid-template-columns:1fr}
   .heat-table thead th.era-col:nth-child(n+5){display:none}
 }
+
+/* --- roster / status sub-pages --- */
+.subhero{border-bottom:1px solid var(--line);
+  background:radial-gradient(800px 320px at 18% -30%, rgba(110,231,255,.15), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f)}
+.subhero .wrap{padding:34px 24px 28px}
+.back{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted)}
+.back:hover{color:var(--cyan); text-decoration:none}
+.subhero h1{font-size:clamp(28px,4vw,42px); margin:14px 0 8px}
+.subhero .lede{margin:0; font-size:15px}
+.prose{padding:34px 0 30px}
+.prose h2{font-size:21px; margin:36px 0 10px}
+.prose h2:first-of-type{margin-top:2px}
+.prose h3{font-size:15.5px; margin:26px 0 8px; color:#c9dbee; font-weight:640}
+.prose p{color:#a9bdd6; font-size:14.5px; max-width:78ch}
+.prose ul{color:#a9bdd6; font-size:14px; padding-left:20px; max-width:78ch}
+.prose li{margin:2px 0}
+.prose strong{color:#e2eefa}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:2px 12px; margin:14px 0}
+.prose table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.prose th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:9px 10px; border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.prose td{padding:6px 10px; border-bottom:1px solid var(--line-soft); color:#cddff1}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody tr:hover td{background:#0b1626}
+.prose .num{text-align:right; display:table-cell}
+.pager{display:flex; flex-wrap:wrap; gap:10px; margin:38px 0 0}
 """
 
 TODAY = datetime.date.today().isoformat()
@@ -486,8 +657,8 @@ def main():
       <span class="chip">surveyed {TODAY}</span>
     </div>
     <div class="cta">
-      <a class="btn primary" href="roster.md">Full roster</a>
-      <a class="btn" href="status.md">The checks</a>
+      <a class="btn primary" href="roster.html">Full roster</a>
+      <a class="btn" href="status.html">The checks</a>
       <a class="btn" href="stsa-data.json">Raw dataset</a>
     </div>
   </div>
@@ -545,7 +716,8 @@ def main():
 <footer>
   <div class="wrap">
     <span>Generated from <code>docs/stsa-data.json</code> by <code>tools/build-page.py</code> · {TODAY}</span>
-    <span><a href="roster.md">roster.md</a> · <a href="status.md">status.md</a> · <a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span>
+    <span><a href="roster.html">roster</a> · <a href="status.html">checks</a> ·
+      <a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span>
   </div>
 </footer>
 
@@ -554,6 +726,8 @@ def main():
 """
     OUT.write_text(page)
     print(f"wrote {OUT.relative_to(ROOT)} ({len(page) / 1024:.0f} KB)")
+    for stem, title, lede in SUBPAGES:
+        render_doc(stem, title, lede)
 
 
 if __name__ == "__main__":

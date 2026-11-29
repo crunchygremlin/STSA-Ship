@@ -159,6 +159,36 @@ footer code{font-size:11.5px}
   .checks-grid{grid-template-columns:1fr}
   .heat-table thead th.era-col:nth-child(n+5){display:none}
 }
+
+/* --- roster / status sub-pages --- */
+.subhero{border-bottom:1px solid var(--line);
+  background:radial-gradient(800px 320px at 18% -30%, rgba(110,231,255,.15), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f)}
+.subhero .wrap{padding:34px 24px 28px}
+.back{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted)}
+.back:hover{color:var(--cyan); text-decoration:none}
+.subhero h1{font-size:clamp(28px,4vw,42px); margin:14px 0 8px}
+.subhero .lede{margin:0; font-size:15px}
+.prose{padding:34px 0 30px}
+.prose h2{font-size:21px; margin:36px 0 10px}
+.prose h2:first-of-type{margin-top:2px}
+.prose h3{font-size:15.5px; margin:26px 0 8px; color:#c9dbee; font-weight:640}
+.prose p{color:#a9bdd6; font-size:14.5px; max-width:78ch}
+.prose ul{color:#a9bdd6; font-size:14px; padding-left:20px; max-width:78ch}
+.prose li{margin:2px 0}
+.prose strong{color:#e2eefa}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:2px 12px; margin:14px 0}
+.prose table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.prose th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:9px 10px; border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.prose td{padding:6px 10px; border-bottom:1px solid var(--line-soft); color:#cddff1}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody tr:hover td{background:#0b1626}
+.prose .num{text-align:right; display:table-cell}
+.pager{display:flex; flex-wrap:wrap; gap:10px; margin:38px 0 0}
 </style>
 </head>
 <body>
@@ -180,8 +210,8 @@ footer code{font-size:11.5px}
       <span class="chip">surveyed 2026-11-29</span>
     </div>
     <div class="cta">
-      <a class="btn primary" href="roster.md">Full roster</a>
-      <a class="btn" href="status.md">The checks</a>
+      <a class="btn primary" href="roster.html">Full roster</a>
+      <a class="btn" href="status.html">The checks</a>
       <a class="btn" href="stsa-data.json">Raw dataset</a>
     </div>
   </div>
@@ -275,7 +305,8 @@ footer code{font-size:11.5px}
 <footer>
   <div class="wrap">
     <span>Generated from <code>docs/stsa-data.json</code> by <code>tools/build-page.py</code> · 2026-11-29</span>
-    <span><a href="roster.md">roster.md</a> · <a href="status.md">status.md</a> · <a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span>
+    <span><a href="roster.html">roster</a> · <a href="status.html">checks</a> ·
+      <a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span>
   </div>
 </footer>
 

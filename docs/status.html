@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The checks — STSA Ship Programme</title>
+<style>
+:root{
+  --bg:#05080f; --panel:#0b1220; --panel-2:#0e1728; --line:#1b2a42; --line-soft:#152236;
+  --ink:#dce8f7; --muted:#7f93ad; --cyan:#6ee7ff; --cyan-dim:#2a7f96;
+  --amber:#fbbf24; --red:#fb7185; --green:#4ade80; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyan); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.86em; color:#b9d5ef; background:#0c1728;
+  border:1px solid var(--line-soft); border-radius:5px; padding:.08em .4em}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+header.hero{
+  position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 12% -10%, rgba(110,231,255,.16), transparent 70%),
+    radial-gradient(700px 320px at 92% 0%, rgba(157,110,255,.14), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f);
+}
+header.hero::before{
+  content:""; position:absolute; inset:0; opacity:.55; pointer-events:none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 18% 28%, #cfe8ff, transparent),
+    radial-gradient(1.1px 1.1px at 44% 62%, #9fd0ff, transparent),
+    radial-gradient(1.6px 1.6px at 71% 22%, #e8f4ff, transparent),
+    radial-gradient(1px 1px at 86% 55%, #a9c8ff, transparent),
+    radial-gradient(1.2px 1.2px at 33% 84%, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 60% 38%, #ffffff, transparent),
+    radial-gradient(1.3px 1.3px at 8% 68%, #bcd7ff, transparent),
+    radial-gradient(1px 1px at 95% 88%, #cfe8ff, transparent);
+  background-size:340px 260px, 260px 200px, 420px 300px, 300px 240px, 380px 280px, 220px 180px, 340px 260px, 400px 320px;
+}
+.hero-inner{position:relative; padding:64px 0 40px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cyan); opacity:.85; margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,58px); line-height:1.05; margin:0; letter-spacing:-.02em; font-weight:750}
+h1 .accent{background:linear-gradient(100deg,#6ee7ff,#9d7bff 60%,#f0abfc);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:62ch; color:#a9bdd6; font-size:17px; margin:18px 0 22px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+.chip{font-family:var(--mono); font-size:12px; color:#a9c6e2; background:#0a1422;
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px; white-space:nowrap}
+.chip.mono{font-size:11px}
+.cta{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px;
+  border:1px solid var(--line); color:var(--ink); background:#0c1626; font-size:14px; font-weight:560}
+.btn:hover{border-color:var(--cyan-dim); text-decoration:none; background:#0f1c30}
+.btn.primary{background:linear-gradient(135deg,#124a5c,#135a6d); border-color:#1d7f96; color:#e8fbff}
+
+main{padding:46px 0 20px}
+section{margin:0 0 58px}
+h2{font-size:24px; letter-spacing:-.01em; margin:0 0 6px; font-weight:680}
+h3{font-size:17px; margin:28px 0 12px; font-weight:640}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 20px}
+
+.cards{display:grid; gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin-bottom:8px}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line);
+  border-radius:14px; padding:16px 18px}
+.stat-value{font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.stat-label{font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--cyan);
+  margin-top:8px}
+.stat-note{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+.heat-table{width:100%; border-collapse:separate; border-spacing:6px 5px; font-variant-numeric:tabular-nums}
+.heat-table thead th{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  font-weight:600; text-align:center; padding:0 0 6px}
+.heat-table thead th.corner{text-align:left}
+.era-col .era-id{display:block; color:#9fb6d0; font-size:11px}
+.era-col .era-cost{display:block; font-family:var(--mono); font-size:11px; color:#5d7490;
+  text-transform:none; letter-spacing:0}
+.heat-table tbody th{text-align:left; padding:7px 8px; font-weight:600; vertical-align:middle;
+  background:#0a1422; border:1px solid var(--line); border-radius:10px; min-width:190px}
+.cid{font-family:var(--mono); font-size:11px; color:var(--cyan); margin-right:7px}
+.c-label{font-size:14px}
+.c-races{display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px;
+  max-width:230px}
+.flag{display:inline-block; margin-left:8px; font-size:10.5px; letter-spacing:.06em;
+  text-transform:uppercase; color:#1a1206; background:var(--amber); border-radius:5px;
+  padding:1px 6px; font-weight:700; vertical-align:1px}
+td.heat{text-align:center; border-radius:9px; border:1px solid rgba(110,231,255,.22);
+  background:rgba(110,231,255,var(--a)); color:#eaf9ff; font-weight:600; font-size:13.5px;
+  padding:9px 4px; min-width:52px}
+td.heat-empty{text-align:center; color:#33465e; border:1px dashed #1a2740; border-radius:9px;
+  padding:9px 4px; font-size:14px}
+td.c-total{text-align:right; padding:0 10px; font-weight:700; color:#cfe4f7; font-size:13.5px}
+td.c-total.dim{color:var(--amber)}
+.legend{color:var(--muted); font-size:12.5px; margin:10px 2px 0}
+
+.roles{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:6px 26px}
+.role{display:grid; grid-template-columns:104px 1fr 46px; align-items:center; gap:10px;
+  font-size:13px; padding:3px 0}
+.role-name{color:#a9c6e2; font-family:var(--mono); font-size:12px}
+.role-value{text-align:right; font-variant-numeric:tabular-nums; color:#cfe4f7; font-weight:600}
+.bar{height:7px; background:#0d1a2b; border-radius:99px; overflow:hidden; display:block}
+.bar>span{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2a7f96,#6ee7ff)}
+.bar.warn>span{background:linear-gradient(90deg,#8a5a12,#fbbf24)}
+
+.needs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card.need{padding:18px 20px}
+.card.need h3{margin:10px 0 8px; font-size:16px; line-height:1.35}
+.card.need p{margin:0; color:#9db2cb; font-size:13.5px}
+.need-tag{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.04em;
+  text-transform:uppercase}
+
+.checks-grid{grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:8px}
+.checks-grid .card p{margin:4px 0 0; color:var(--muted); font-size:12.5px}
+.checks-grid .k{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#8ea6c0}
+.checks-grid .v{font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:4px}
+.v.bad{color:var(--red)} .v.warn{color:var(--amber)} .v.ok{color:var(--green)}
+
+table.plain{width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 4px}
+table.plain th{text-align:left; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line)}
+table.plain td{padding:7px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+table.plain tbody tr:hover td{background:#0a1524}
+.muted{color:var(--muted)}
+details{margin-top:16px; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:0 16px}
+details summary{cursor:pointer; padding:13px 0; font-size:14px; color:#bcd3ea; font-weight:560;
+  list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸"; color:var(--cyan); margin-right:9px; display:inline-block;
+  transition:transform .15s ease}
+details[open] summary::before{transform:rotate(90deg)}
+details[open]{padding-bottom:14px}
+.chips{padding-bottom:6px}
+
+footer{border-top:1px solid var(--line); padding:28px 0 54px; color:var(--muted); font-size:13px}
+footer .wrap{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between}
+footer a{color:#9db2cb}
+footer code{font-size:11.5px}
+
+@media (max-width:860px){
+  .checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heat-table{font-size:12px; border-spacing:4px 4px}
+  .heat-table tbody th{min-width:150px}
+  .c-races{display:none}
+  td.heat,td.heat-empty{min-width:38px; padding:7px 2px; font-size:12px}
+  .hero-inner{padding:44px 0 30px}
+}
+@media (max-width:560px){
+  .checks-grid{grid-template-columns:1fr}
+  .heat-table thead th.era-col:nth-child(n+5){display:none}
+}
+
+/* --- roster / status sub-pages --- */
+.subhero{border-bottom:1px solid var(--line);
+  background:radial-gradient(800px 320px at 18% -30%, rgba(110,231,255,.15), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f)}
+.subhero .wrap{padding:34px 24px 28px}
+.back{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted)}
+.back:hover{color:var(--cyan); text-decoration:none}
+.subhero h1{font-size:clamp(28px,4vw,42px); margin:14px 0 8px}
+.subhero .lede{margin:0; font-size:15px}
+.prose{padding:34px 0 30px}
+.prose h2{font-size:21px; margin:36px 0 10px}
+.prose h2:first-of-type{margin-top:2px}
+.prose h3{font-size:15.5px; margin:26px 0 8px; color:#c9dbee; font-weight:640}
+.prose p{color:#a9bdd6; font-size:14.5px; max-width:78ch}
+.prose ul{color:#a9bdd6; font-size:14px; padding-left:20px; max-width:78ch}
+.prose li{margin:2px 0}
+.prose strong{color:#e2eefa}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:2px 12px; margin:14px 0}
+.prose table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.prose th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:9px 10px; border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.prose td{padding:6px 10px; border-bottom:1px solid var(--line-soft); color:#cddff1}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody tr:hover td{background:#0b1626}
+.prose .num{text-align:right; display:table-cell}
+.pager{display:flex; flex-wrap:wrap; gap:10px; margin:38px 0 0}
+</style>
+</head>
+<body>
+
+<header class="subhero">
+  <div class="wrap">
+    <a class="back" href="index.html">← status page</a>
+    <h1>The checks</h1>
+    <p class="lede">Broken designs, dead modules, unreachable hulls and the rest, with names.</p>
+  </div>
+</header>
+
+<main class="wrap prose">
+<p>Generated by <code>tools/stsa-scan.py</code>. 2099 designs across 21 races, 352 hulls.</p>
+<h2>Broken ships</h2>
+<div class="scroll"><table><thead><tr><th class="">design</th><th class="">hull</th><th class="">race</th><th class="">problem</th></tr></thead><tbody><tr><td class="">Cordrazine-Sitving MK1</td><td class="">Cordrazine/Sitving</td><td class="">Cordrazine</td><td class="">modules overflow hull (56 &gt; 55 cells)</td></tr><tr><td class="">Cordrazine-Sitving MK1A</td><td class="">Cordrazine/Sitving</td><td class="">Cordrazine</td><td class="">modules overflow hull (56 &gt; 55 cells)</td></tr><tr><td class="">Cordrazine-Sitving MK2</td><td class="">Cordrazine/Sitving</td><td class="">Cordrazine</td><td class="">modules overflow hull (56 &gt; 55 cells)</td></tr><tr><td class="">Sitving MK2</td><td class="">Cordrazine/Sitving</td><td class="">Cordrazine</td><td class="">modules overflow hull (56 &gt; 55 cells)</td></tr><tr><td class="">Sitving MK2A</td><td class="">Cordrazine/Sitving</td><td class="">Cordrazine</td><td class="">modules overflow hull (56 &gt; 55 cells)</td></tr><tr><td class="">Corsair Asteroid Base-Mk2</td><td class="">Corsair/Corsair Asteroid Base</td><td class="">Corsairs</td><td class="">unbuildable: missing RemnantSmallFuelCell, AncientShield2kw, RemnantSmallReactor</td></tr><tr><td class="">Corsair Asteroid Base-Mk3</td><td class="">Corsair/Corsair Asteroid Base</td><td class="">Corsairs</td><td class="">unbuildable: missing RemnantSmallFuelCell, AncientShield2kw, RemnantSmallReactor</td></tr><tr><td class="">Corsair Asteroid Base</td><td class="">Corsair/Corsair Asteroid Base</td><td class="">Corsairs</td><td class="">unbuildable: missing RemnantSmallFuelCell, AncientShield2kw, RemnantSmallReactor</td></tr><tr><td class="">Corsair Station-Mk2</td><td class="">Corsair/CorsairStation</td><td class="">Corsairs</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_2x2, RemnantSmallReactor, AncientArmor_3x3</td></tr><tr><td class="">Corsair Station-Mk3</td><td class="">Corsair/CorsairStation</td><td class="">Corsairs</td><td class="">unbuildable: missing AncientShield2kw, Main Engineering</td></tr><tr><td class="">Corsair Station</td><td class="">Corsair/CorsairStation</td><td class="">Corsairs</td><td class="">unbuildable: missing Main Engineering</td></tr><tr><td class="">Corsair-Fighter-Mk2</td><td class="">Terran/Shuttle</td><td class="">Human</td><td class="">unbuildable: missing Fighter Shield, RemnantEngine1</td></tr><tr><td class="">Corsair-Fighter-Mk3</td><td class="">Kulrathi/Fang</td><td class="">Kulrathi</td><td class="">unbuildable: missing Fighter Shield, RemnantEngine1</td></tr><tr><td class="">Corsair-Fighter</td><td class="">Terran/Shuttle</td><td class="">Human</td><td class="">unbuildable: missing Fighter Shield, RemnantEngine1</td></tr><tr><td class="">Corsair-Mk2</td><td class="">Misc/speeder</td><td class="">Corsairs</td><td class="">unbuildable: missing IonCannon1x3, CombatEngine_2x2</td></tr><tr><td class="">Corsair-Mk3</td><td class="">Corsair/HeavyFrigate</td><td class="">Corsairs</td><td class="">unbuildable: missing IonCannon1x3, Main Engineering, RemnantSmallReactor, RemnantEngine3</td></tr><tr><td class="">Corsair-Slaver-Mk2</td><td class="">Misc/speeder</td><td class="">Corsairs</td><td class="">unbuildable: missing Pirate Inhibitor, PirateAssaultBay, CombatEngine_2x2</td></tr><tr><td class="">Corsair-Slaver-Mk3</td><td class="">Misc/speeder</td><td class="">Corsairs</td><td class="">unbuildable: missing PirateAssaultBay, Pirate Inhibitor, CombatEngine_2x2</td></tr><tr><td class="">Corsair-Slaver</td><td class="">Misc/speeder</td><td class="">Corsairs</td><td class="">unbuildable: missing PirateAssaultBay, Pirate Inhibitor, CombatEngine_2x2</td></tr><tr><td class="">Corsair</td><td class="">Misc/speeder</td><td class="">Corsairs</td><td class="">unbuildable: missing IonCannon1x3, CombatEngine_2x2</td></tr><tr><td class="">Defiant mk6</td><td class="">Terran/Fed_Defiant</td><td class="">StarFleet</td><td class="">unbuildable: missing AncientShield2kw</td></tr><tr><td class="">Dominator MK2</td><td class="">dominion/Dom_Dominator</td><td class="">Dominion</td><td class="">unbuildable: missing RemnantEngine2</td></tr><tr><td class="">Draug Asteroid Base-Mk2</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td><td class="">unbuildable: missing RemnantSmallReactor</td></tr><tr><td class="">Draug Asteroid Base-Mk3</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td><td class="">unbuildable: missing Main Engineering, AncientShield_3x3</td></tr><tr><td class="">Draug Asteroid Base</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td><td class="">unbuildable: missing AncientShield2kw</td></tr><tr><td class="">Draug Flagship</td><td class="">Ralyeh/Godcaller</td><td class="">Draugar</td><td class="">unbuildable: missing RemnantEngine4, RemnantEngine1, RemnantEngine2, Main Engineering</td></tr><tr><td class="">Draug Station-Mk2</td><td class="">Draugar/DraugarStation</td><td class="">Draugar</td><td class="">unbuildable: missing Main Engineering</td></tr><tr><td class="">Draug-Fighter-Mk2</td><td class="">Draugar/Draug Fighter Improved</td><td class="">Draugar</td><td class="">unbuildable: missing Fighter Shield, DarkMatterCannon_1x2, RemnantSmallReactor, RemnantEngine1</td></tr><tr><td class="">Draug-Fighter-Mk3</td><td class="">Draugar/Draug Fighter Advanced</td><td class="">Draugar</td><td class="">unbuildable: missing RemnantHV2x3, Fighter Shield, DarkMatterCannon_1x2, RemnantSmallReactor</td></tr><tr><td class="">Draug-Fighter</td><td class="">Draugar/Draug Fighter</td><td class="">Draugar</td><td class="">unbuildable: missing Fighter Shield, DarkMatterCannon_1x2, RemnantEngine1</td></tr><tr><td class="">Draug-Mk2</td><td class="">Opteris/Soldier</td><td class="">Draugar</td><td class="">unbuildable: missing AncientShield2kw, RemnantEngine1</td></tr><tr><td class="">Draug-Mk3</td><td class="">Cordrazine/Storving</td><td class="">Draugar</td><td class="">unbuildable: missing RemnantNuker, RemnantSmallReactor, RemnantEngine1, RemnantEngine3</td></tr><tr><td class="">Draug-Slaver-Mk2</td><td class="">Vulfen/Type VII</td><td class="">Draugar</td><td class="">unbuildable: missing PirateAssaultBay, AncientShield2kw, Pirate Inhibitor, RemnantEngine2</td></tr><tr><td class="">Draug-Slaver-Mk3</td><td class="">Kulrathi/Claw</td><td class="">Draugar</td><td class="">unbuildable: missing RemnantSmallReactor, AncientShield_3x3, PirateAssaultBay, Pirate Inhibitor</td></tr><tr><td class="">Draug-Slaver</td><td class="">Vulfen/Type VII</td><td class="">Draugar</td><td class="">unbuildable: missing PirateAssaultBay, Fighter Shield, Pirate Inhibitor, RemnantEngine2</td></tr><tr><td class="">Draylok-Bird of PreY INVASION SHIP MK6</td><td class="">Draylok/Bird of Prey</td><td class="">Draylok</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">falcon mk1</td><td class="">Fed/Fed_Columbus</td><td class="">StarFleet</td><td class="">unbuildable: missing AncientShield2kw</td></tr><tr><td class="">Kuma Small mk1 (Kulrathi)</td><td class="">Kulrathi/Kuma Sukoshi</td><td class="">Kulrathi</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Bondage-Class Mk IIIa Cruiser</td><td class="">Cordrazine/Storving</td><td class="">Cordrazine</td><td class="">unbuildable: missing Main Engineering</td></tr><tr><td class="">Meteor A</td><td class="">Meteors/Meteor A</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor B</td><td class="">Meteors/Meteor B</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor C</td><td class="">Meteors/Meteor C</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor D</td><td class="">Meteors/Meteor D</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor E</td><td class="">Meteors/Meteor E</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor F</td><td class="">Meteors/Meteor F</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Meteor G</td><td class="">Meteors/Meteor G</td><td class="">Human</td><td class="">unbuildable: missing MeteorPart</td></tr><tr><td class="">Salvage Platform</td><td class="">Platforms/Platform Base</td><td class="">Human</td><td class="">unbuildable: missing SalvageCargo2x2, SalvageCargo1x1</td></tr><tr><td class="">Target Dummy</td><td class="">Terran/Caravan</td><td class="">Human</td><td class="">unbuildable: missing Main Engineering</td></tr><tr><td class="">TEST_ShipShield</td><td class="">Terran/Shuttle</td><td class="">Human</td><td class="">unbuildable: missing TEST_ModuleAmplifier, TEST_ModuleShield</td></tr><tr><td class="">orian crusier mk 1</td><td class="">Orion Syndicate/Tinashi</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing DarkMatterCannon_2x2</td></tr><tr><td class="">orian crusier mk 2</td><td class="">Orion Syndicate/Tinashi</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing Crystal Armor Med, Crystal Armor Small, RemnantDrisruptor_2x2</td></tr><tr><td class="">orian fighter mk1</td><td class="">Orion Syndicate/Nial</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing DarkMatterCannon_1x2</td></tr><tr><td class="">orian fighter mk3</td><td class="">Orion Syndicate/Nial</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">Orion Syndicat frigate mk1</td><td class="">Orion Syndicate/Torotha</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing DarkMatterCannon_2x2</td></tr><tr><td class="">Orion Syndicat frigate mk2</td><td class="">Orion Syndicate/Torotha</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing Crystal Armor Small, Crystal Armor Med, DarkMatterCannon_2x2</td></tr><tr><td class="">Orion Syndicat frigate mk3</td><td class="">Orion Syndicate/Torotha</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_2x2, DarkMatterCannon_2x2</td></tr><tr><td class="">Orion Syndicate Warcruiser mk3</td><td class="">Orion Syndicate/Sharlin Warcruiser revised</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing Crystal Armor Med, Crystal Armor Small, Crystal Armor Large</td></tr><tr><td class="">Cardassia prototype</td><td class="">Cardassia/Car_Keldon</td><td class="">Cardassia</td><td class="">unbuildable: missing IonCannon1x3, Raider Bay, Main Engineering</td></tr><tr><td class="">Cordrazine-Prototype</td><td class="">Cordrazine/Dodaving</td><td class="">Cordrazine</td><td class="">unbuildable: missing Raider Bay, ClusterMissile</td></tr><tr><td class="">Draylok-Prototype</td><td class="">Draylok/Bird of Prey</td><td class="">Draylok</td><td class="">unbuildable: missing ClusterMissile, Raider Bay</td></tr><tr><td class="">FreeBorg_Prototype</td><td class="">FreeBorg/Borg_Cylinder</td><td class="">FreeBorg</td><td class="">unbuildable: missing Raider Bay, Main Engineering</td></tr><tr><td class="">Klingon_Prototype</td><td class="">Klingon/Kling_BirdOfDeath</td><td class="">Klingon</td><td class="">unbuildable: missing Raider Bay, Main Engineering, RemnantEngine2, RemnantEngine1</td></tr><tr><td class="">Kulrathi-Prototype</td><td class="">Kulrathi/Mauler</td><td class="">Kulrathi</td><td class="">unbuildable: missing Raider Bay</td></tr><tr><td class="">Opteris-Prototype</td><td class="">Opteris/Chitin</td><td class="">Opteris</td><td class="">unbuildable: missing ClusterMissile, Raider Bay</td></tr><tr><td class="">Pollops-Prototype</td><td class="">Pollops/Chrysalis</td><td class="">Pollops</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_2x2, Raider Bay, ClusterMissile</td></tr><tr><td class="">Ralyeh-Prototype</td><td class="">Ralyeh/Acolyte</td><td class="">Ralyeh</td><td class="">unbuildable: missing Raider Bay</td></tr><tr><td class="">Romulan_Prototype</td><td class="">Romulan/Rom_Griffin</td><td class="">Romulan</td><td class="">unbuildable: missing Raider Bay, Main Engineering</td></tr><tr><td class="">Starfleet_Prototype</td><td class="">Terran/Fed_Excelsior</td><td class="">StarFleet</td><td class="">unbuildable: missing Raider Bay; modules overflow hull (452 &gt; 450 cells)</td></tr><tr><td class="">Terran-Prototype</td><td class="">Terran/LightCruiser</td><td class="">Human</td><td class="">unbuildable: missing Raider Bay, Fighter Shield</td></tr><tr><td class="">Vulfar-Prototype</td><td class="">Vulfen/Type X</td><td class="">Vulfen</td><td class="">unbuildable: missing Raider Bay, ClusterMissile</td></tr><tr><td class="">Ancient Assimilator</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_3x3, AncientArmor_2x2, AncientArmor_1x1, AncientShield_3x3</td></tr><tr><td class="">Ancient Battleship</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_3x3, AncientArmor_2x2, AncientArmor_1x1, AncientShield_3x3</td></tr><tr><td class="">Ancient Bomber</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing Crystal Armor Large, Crystal Armor Med, RemnantSmallFuelCell, AncientShield_3x3</td></tr><tr><td class="">Ancient Carrier</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_3x3, AncientArmor_2x2, AncientShield2kw, AncientArmor_1x1</td></tr><tr><td class="">Ancient Cruiser</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing RemnantSmallReactor, AncientShield_3x3, AncientReactorMed, RemnantEngine1</td></tr><tr><td class="">Ancient Frigate</td><td class="">Remnant/AncientFrigate</td><td class="">Remnant</td><td class="">unbuildable: missing RemnantSmallFuelCell, RemnantDrisruptor_2x2, AncientShield2kw, IonCannon1x3</td></tr><tr><td class="">Ancient Torpedo Cruiser</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_3x3, AncientArmor_2x2, AncientArmor_1x1, QTCannon</td></tr><tr><td class="">Battle Drone</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, RemnantDrisruptor_2x2, AncientShield2kw, AncientReactorMed</td></tr><tr><td class="">Beam Drone</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, AncientShield2kw, AncientReactorMed, RemnantEngine1</td></tr><tr><td class="">Behemoth</td><td class="">Remnant/Behemoth</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_3x3, AncientArmor_2x2, AncientShield_3x3</td></tr><tr><td class="">Captured Gunship</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing DarkMatterCannon_1x2, AncientShield2kw, RemnantSmallReactor, AncientReactorMed</td></tr><tr><td class="">Heavy Drone</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing RemnantHV2x3, AncientShield2kw, AncientReactorMed, RemnantEngine1</td></tr><tr><td class="">Hvy Drone Mk IV</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, RemnantDrisruptor_2x2, AncientShield2kw, AncientReactorMed</td></tr><tr><td class="">Light Ancient Bomber</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing DarkMatterCannon_1x2, AncientShield2kw, AncientReactorMed, RemnantEngine2</td></tr><tr><td class="">Medium Ancient Bomber</td><td class="">Remnant/AncientFrigate</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_2x2, AncientArmor_1x1, RemnantDrisruptor_2x2, RemnantHV2x3</td></tr><tr><td class="">Remnant Exterminator</td><td class="">Remnant/Remnant Mothership</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_3x3, AncientArmor_2x2, AncientShield_3x3</td></tr><tr><td class="">Remnant Inhibitor</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing Crystal Armor Large, Crystal Armor Med, RemnantNuker, Crystal Armor Small</td></tr><tr><td class="">Remnant Mothership</td><td class="">Remnant/Mothership</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, AncientArmor_2x2, AncientArmor_3x3, RemnantNuker</td></tr><tr><td class="">Remnant Portal</td><td class="">Remnant/RemnantPortal</td><td class="">Remnant</td><td class="">unbuildable: missing AncientShield2kw, DarkMatterCannon_3x3, MarineBarracks8x4, RemnantPort</td></tr><tr><td class="">Remnant Slaver</td><td class="">Remnant/Xeno Cruiser</td><td class="">Remnant</td><td class="">unbuildable: missing RemnantSmallFuelCell, AncientShield_3x3, AncientReactorMed, AncientShield2kw</td></tr><tr><td class="">Support Drone</td><td class="">Remnant/XenoGunship</td><td class="">Remnant</td><td class="">unbuildable: missing AncientArmor_1x1, RemnantDrisruptor_2x2, AncientReactorMed, AncientShield2kw</td></tr><tr><td class="">Xeno Fighter</td><td class="">Remnant/Xeno Fighter</td><td class="">Remnant</td><td class="">unbuildable: missing DarkMatterCannon_1x2, RemnantSmallReactor, Fighter Shield, RemnantEngine1</td></tr><tr><td class="">Sovereign Class mk3</td><td class="">Terran/Fed_Sovereign</td><td class="">Human</td><td class="">unbuildable: missing AncientShield2kw</td></tr><tr><td class="">Caravan Class mk1</td><td class="">Fed/Fed_Caravan</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Caravan Class mk2</td><td class="">Fed/Fed_Caravan</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">centaur mk5</td><td class="">Terran/Fed_Centaur</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">Columbus Class mk2</td><td class="">Fed/Fed_Columbus</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Constitution Class mk1a</td><td class="">Terran/Fed_Constitution</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Constitution mk3</td><td class="">Terran/Fed_Constitution</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">Constitution mk3a</td><td class="">Terran/Fed_Constitution</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Constitution mk4</td><td class="">Terran/Fed_Constitution</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">Defiant mk3a</td><td class="">Terran/Fed_Defiant</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Med</td></tr><tr><td class="">Defiant mk4</td><td class="">Terran/Fed_Defiant</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Med</td></tr><tr><td class="">Defiant mk4a</td><td class="">Terran/Fed_Defiant</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Med</td></tr><tr><td class="">Oberth mk2d</td><td class="">Terran/Fed_Oberth</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">Oberth mk3</td><td class="">Terran/Fed_Oberth</td><td class="">StarFleet</td><td class="">unbuildable: missing Crystal Armor Small</td></tr><tr><td class="">Type M-13 Turret beam mk3</td><td class="">Terran/Type M-13 Turret</td><td class="">StarFleet</td><td class="">unbuildable: missing Fighter Shield</td></tr><tr><td class="">crusier mk 2</td><td class="">Orion Syndicate/Tinashi</td><td class="">Orion Syndicate</td><td class="">unbuildable: missing Crystal Armor Med, Crystal Armor Small, RemnantDrisruptor_2x2</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK0</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK1</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK1A</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2A</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2B</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2C</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2D</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  ARTILERY MK2E</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  MK3</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  MK4 type 2</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Terran-Dreadnought  MK4 type 2A</td><td class="">Terran/Dreadnought</td><td class="">Human</td><td class="">modules overflow hull (1377 &gt; 1376 cells)</td></tr><tr><td class="">Kuma Small mk1</td><td class="">Kulrathi/Kuma Sukoshi</td><td class="">Kulrathi</td><td class="">unbuildable: missing Fighter Shield</td></tr></tbody></table></div>
+<h2>Designs flying another race's hull</h2>
+<p>Not broken — a shared hull is legitimate — but it means the design is not part of its own race's ladder. 158 of 2099 designs.</p>
+<div class="scroll"><table><thead><tr><th class="">design</th><th class="">hull</th><th class="">race</th></tr></thead><tbody><tr><td class="">Platform Base mk 1 borg</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platform Base mk mk2</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platform Base mk mk3</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Small Transport mk2 (borg)</td><td class="">Misc/HaulerSmall</td><td class="">Human</td></tr><tr><td class="">Hutet raider</td><td class="">Cardassia/Car_Hutet</td><td class="">Cardassia</td></tr><tr><td class="">Hutet raider base</td><td class="">Cardassia/Car_Hutet</td><td class="">Cardassia</td></tr><tr><td class="">Hutet raider mk2</td><td class="">Cardassia/Car_Hutet</td><td class="">Cardassia</td></tr><tr><td class="">Hutet raider mk3</td><td class="">Cardassia/Car_Hutet</td><td class="">Cardassia</td></tr><tr><td class="">Colony Ship mk1</td><td class="">Misc/HaulerSmall</td><td class="">Human</td></tr><tr><td class="">Cordrazine Basic Mining Station</td><td class="">Cordrazine/Cordrazine_Station_Small</td><td class="">Human</td></tr><tr><td class="">Corsair Flagship</td><td class="">Terran/LightCarrier</td><td class="">Corsairs</td></tr><tr><td class="">Corsair-Mk2</td><td class="">Misc/speeder</td><td class="">Corsairs</td></tr><tr><td class="">Corsair-Slaver-Mk2</td><td class="">Misc/speeder</td><td class="">Corsairs</td></tr><tr><td class="">Corsair-Slaver-Mk3</td><td class="">Misc/speeder</td><td class="">Corsairs</td></tr><tr><td class="">Corsair-Slaver</td><td class="">Misc/speeder</td><td class="">Corsairs</td></tr><tr><td class="">Corsair</td><td class="">Misc/speeder</td><td class="">Corsairs</td></tr><tr><td class="">Draug Asteroid Base-Mk2</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td></tr><tr><td class="">Draug Asteroid Base-Mk3</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td></tr><tr><td class="">Draug Asteroid Base</td><td class="">Draugar/Draugar Asteroid Base</td><td class="">Draugar</td></tr><tr><td class="">Draug Flagship</td><td class="">Ralyeh/Godcaller</td><td class="">Draugar</td></tr><tr><td class="">Draug Station-Mk2</td><td class="">Draugar/DraugarStation</td><td class="">Draugar</td></tr><tr><td class="">Draug Station-Mk3</td><td class="">Draugar/DraugarStation</td><td class="">Draugar</td></tr><tr><td class="">Draug Station</td><td class="">Draugar/DraugarStation</td><td class="">Draugar</td></tr><tr><td class="">Draug-Fighter-Mk2</td><td class="">Draugar/Draug Fighter Improved</td><td class="">Draugar</td></tr><tr><td class="">Draug-Fighter-Mk3</td><td class="">Draugar/Draug Fighter Advanced</td><td class="">Draugar</td></tr><tr><td class="">Draug-Fighter</td><td class="">Draugar/Draug Fighter</td><td class="">Draugar</td></tr><tr><td class="">Draug-Mk2</td><td class="">Opteris/Soldier</td><td class="">Draugar</td></tr><tr><td class="">Draug-Mk3</td><td class="">Cordrazine/Storving</td><td class="">Draugar</td></tr><tr><td class="">Draug-Slaver-Mk2</td><td class="">Vulfen/Type VII</td><td class="">Draugar</td></tr><tr><td class="">Draug-Slaver-Mk3</td><td class="">Kulrathi/Claw</td><td class="">Draugar</td></tr><tr><td class="">Draug-Slaver</td><td class="">Vulfen/Type VII</td><td class="">Draugar</td></tr><tr><td class="">Draug</td><td class="">Pollops/Fern</td><td class="">Draugar</td></tr><tr><td class="">Draylok Basic Mining Station</td><td class="">Draylok/Draylok_Station_Small</td><td class="">Human</td></tr><tr><td class="">Draylok Small Research Station Mk1</td><td class="">Draylok/Draylok_Station_Small</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk4</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk5</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk6</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk7</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk7a</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr><tr><td class="">Platforms-Platform Base mk7b</td><td class="">Platforms/Platform Base</td><td class="">Human</td></tr></tbody></table></div>
+<p>…and 118 more.</p>
+<h2>Essential ships a race references but does not have</h2>
+<p>None: every race default resolves to a design.</p>
+<h2>Modules no tech in this content root unlocks</h2>
+<p>The module file exists but nothing on the research tree leads to it, so every design that mounts it is unbuildable for every race. 9 modules, across 32 designs.</p>
+<div class="scroll"><table><thead><tr><th class="">module UID</th><th class="num">designs mounting it</th></tr></thead><tbody><tr><td class="">Raider Bay</td><td class="num">15</td></tr><tr><td class="">MeteorPart</td><td class="num">7</td></tr><tr><td class="">Pirate Inhibitor</td><td class="num">6</td></tr><tr><td class="">PirateAssaultBay</td><td class="num">6</td></tr><tr><td class="">CombatEngine_2x2</td><td class="num">5</td></tr><tr><td class="">SalvageCargo1x1</td><td class="num">1</td></tr><tr><td class="">SalvageCargo2x2</td><td class="num">1</td></tr><tr><td class="">TEST_ModuleAmplifier</td><td class="num">1</td></tr><tr><td class="">TEST_ModuleShield</td><td class="num">1</td></tr></tbody></table></div>
+<h2>Module UIDs that do not exist at all</h2>
+<p>None: every module UID a design references is defined.</p>
+<h2>Hulls with no tech unlocking them</h2>
+<p>34 hulls are defined but no technology in the tree unlocks them:</p>
+<div class="scroll"><table><thead><tr><th class="">hull</th><th class="">role</th><th class="">style</th></tr></thead><tbody><tr><td class="">Cardassia/Car_Peltast</td><td class="">scout</td><td class="">Cardassia</td></tr><tr><td class="">Corsair/CorsairStation</td><td class="">station</td><td class="">Corsair</td></tr><tr><td class="">Corsair/HeavyFrigate</td><td class="">frigate</td><td class="">Corsair</td></tr><tr><td class="">Draugar/Draugar Asteroid Base</td><td class="">station</td><td class="">Draugar</td></tr><tr><td class="">Draugar/DraugarStation</td><td class="">station</td><td class="">Draugar</td></tr><tr><td class="">FreeBorg/Borg_Collector</td><td class="">freighter</td><td class="">FreeBorg</td></tr><tr><td class="">Klingon/Kling_Duj</td><td class="">freighter</td><td class="">Klingon</td></tr><tr><td class="">Meteors/Meteor A</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor B</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor C</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor D</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor E</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor F</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Meteors/Meteor G</td><td class="">platform</td><td class="">Meteors</td></tr><tr><td class="">Misc/Misc/Station</td><td class="">station</td><td class="">Misc</td></tr><tr><td class="">Misc/Station</td><td class="">station</td><td class="">Misc</td></tr><tr><td class="">Misc/speeder</td><td class="">frigate</td><td class="">Misc</td></tr><tr><td class="">Orion Syndicate/Hyd_Atlas</td><td class="">fed</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Hyd_Baron</td><td class="">troop</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Hyd_Villein</td><td class="">destroyer</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Karemman Class revised</td><td class="">troop</td><td class="">Vulfen</td></tr><tr><td class="">Orion Syndicate/Nial</td><td class="">fighter</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/ORIAN SYNDICATE BASE</td><td class="">station</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Sharlin Warcruiser revised</td><td class="">cruiser</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Starfury</td><td class="">troop</td><td class="">fed</td></tr><tr><td class="">Orion Syndicate/Tinashi</td><td class="">frigate</td><td class="">Orion Syndicate</td></tr><tr><td class="">Orion Syndicate/Torotha</td><td class="">frigate</td><td class="">Orion Syndicate</td></tr><tr><td class="">Terran/Caravan</td><td class="">frigate</td><td class="">Terran</td></tr><tr><td class="">Terran/Heavy Gunboat</td><td class="">frigate</td><td class="">Terran</td></tr><tr><td class="">Terran/Light Carrier</td><td class="">cruiser</td><td class="">Terran</td></tr><tr><td class="">Vulfen/Type X</td><td class="">cruiser</td><td class="">Vulfen</td></tr><tr><td class="">Vulfen/Type XIX</td><td class="">capital</td><td class="">Vulfen</td></tr><tr><td class="">dominion/Dom_Karemman</td><td class="">troop</td><td class="">dominion</td></tr><tr><td class="">vulcan/Vul_Tmir</td><td class="">corvette</td><td class="">vulcan huls</td></tr></tbody></table></div>
+<h2>Duplicate design names</h2>
+<p>None.</p>
+<h2>Role coverage</h2>
+<div class="scroll"><table><thead><tr><th class="">role</th><th class="num">designs</th></tr></thead><tbody><tr><td class="">corvette</td><td class="num">379</td></tr><tr><td class="">frigate</td><td class="num">341</td></tr><tr><td class="">station</td><td class="num">291</td></tr><tr><td class="">cruiser</td><td class="num">253</td></tr><tr><td class="">carrier</td><td class="num">164</td></tr><tr><td class="">fighter</td><td class="num">115</td></tr><tr><td class="">capital</td><td class="num">105</td></tr><tr><td class="">platform</td><td class="num">105</td></tr><tr><td class="">battleship</td><td class="num">77</td></tr><tr><td class="">freighter</td><td class="num">69</td></tr><tr><td class="">troop</td><td class="num">68</td></tr><tr><td class="">scout</td><td class="num">28</td></tr><tr><td class="">support</td><td class="num">24</td></tr><tr><td class="">colony</td><td class="num">21</td></tr><tr><td class="">supply</td><td class="num">19</td></tr><tr><td class="">bomber</td><td class="num">15</td></tr><tr><td class="">prototype</td><td class="num">15</td></tr><tr><td class="">construction</td><td class="num">9</td></tr><tr><td class="">ssp</td><td class="num">1</td></tr></tbody></table></div>
+<nav class="pager">
+  <a class="btn" href="index.html">Status page</a>
+  <a class="btn" href="roster.html">Roster</a>
+  <a class="btn" href="status.html">Checks</a>
+  <a class="btn" href="stsa-data.json">Raw dataset</a>
+</nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rendered from <code>docs/status.md</code> by <code>tools/build-page.py</code></span>
+    <span><a href="index.html">status page</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
