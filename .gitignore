@@ -1,0 +1,9 @@
+# The install copies are disposable: 1.1 G of game/ plus 1.4 G of Wine prefix
+# each, and they are rebuilt from stardrive1 at will. Never version them.
+stardrives/
+
+# Run output and scratch
+combat-data/
+*.log
+__pycache__/
+*.pyc
