@@ -1,0 +1,6 @@
+# The pages here are pre-rendered HTML (tools/build-page.py), and the .md files are
+# the same content for reading on GitHub. Excluding the markdown stops Jekyll
+# generating roster.html / status.html on top of the files we ship.
+exclude:
+  - roster.md
+  - status.md
