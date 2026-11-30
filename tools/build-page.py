@@ -658,6 +658,7 @@ def main():
     </div>
     <div class="cta">
       <a class="btn primary" href="roster.html">Full roster</a>
+      <a class="btn" href="klingon.html">Klingon weapon types</a>
       <a class="btn" href="status.html">The checks</a>
       <a class="btn" href="stsa-data.json">Raw dataset</a>
     </div>
@@ -717,6 +718,7 @@ def main():
   <div class="wrap">
     <span>Generated from <code>docs/stsa-data.json</code> by <code>tools/build-page.py</code> · {TODAY}</span>
     <span><a href="roster.html">roster</a> · <a href="status.html">checks</a> ·
+      <a href="klingon.html">klingon</a> ·
       <a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span>
   </div>
 </footer>

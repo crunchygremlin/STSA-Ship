@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klingon ship design — four weapon types</title>
+<meta name="description" content="Every Klingon ship in the Star Trek: Shattered Alliance mod, sorted by weapon type, then fought against each other on the same hulls.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<style>
+:root{
+  --bg:#05080f; --panel:#0b1220; --panel-2:#0e1728; --line:#1b2a42; --line-soft:#152236;
+  --ink:#dce8f7; --muted:#7f93ad; --cyan:#6ee7ff; --cyan-dim:#2a7f96;
+  --amber:#fbbf24; --red:#fb7185; --green:#4ade80; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyan); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.86em; color:#b9d5ef; background:#0c1728;
+  border:1px solid var(--line-soft); border-radius:5px; padding:.08em .4em}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+header.hero{
+  position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 12% -10%, rgba(110,231,255,.16), transparent 70%),
+    radial-gradient(700px 320px at 92% 0%, rgba(157,110,255,.14), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f);
+}
+header.hero::before{
+  content:""; position:absolute; inset:0; opacity:.55; pointer-events:none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 18% 28%, #cfe8ff, transparent),
+    radial-gradient(1.1px 1.1px at 44% 62%, #9fd0ff, transparent),
+    radial-gradient(1.6px 1.6px at 71% 22%, #e8f4ff, transparent),
+    radial-gradient(1px 1px at 86% 55%, #a9c8ff, transparent),
+    radial-gradient(1.2px 1.2px at 33% 84%, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 60% 38%, #ffffff, transparent),
+    radial-gradient(1.3px 1.3px at 8% 68%, #bcd7ff, transparent),
+    radial-gradient(1px 1px at 95% 88%, #cfe8ff, transparent);
+  background-size:340px 260px, 260px 200px, 420px 300px, 300px 240px, 380px 280px, 220px 180px, 340px 260px, 400px 320px;
+}
+.hero-inner{position:relative; padding:64px 0 40px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cyan); opacity:.85; margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,58px); line-height:1.05; margin:0; letter-spacing:-.02em; font-weight:750}
+h1 .accent{background:linear-gradient(100deg,#6ee7ff,#9d7bff 60%,#f0abfc);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:62ch; color:#a9bdd6; font-size:17px; margin:18px 0 22px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+.chip{font-family:var(--mono); font-size:12px; color:#a9c6e2; background:#0a1422;
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px; white-space:nowrap}
+.chip.mono{font-size:11px}
+.cta{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px;
+  border:1px solid var(--line); color:var(--ink); background:#0c1626; font-size:14px; font-weight:560}
+.btn:hover{border-color:var(--cyan-dim); text-decoration:none; background:#0f1c30}
+.btn.primary{background:linear-gradient(135deg,#124a5c,#135a6d); border-color:#1d7f96; color:#e8fbff}
+
+main{padding:46px 0 20px}
+section{margin:0 0 58px}
+h2{font-size:24px; letter-spacing:-.01em; margin:0 0 6px; font-weight:680}
+h3{font-size:17px; margin:28px 0 12px; font-weight:640}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 20px}
+
+.cards{display:grid; gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); margin-bottom:8px}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line);
+  border-radius:14px; padding:16px 18px}
+.stat-value{font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.stat-label{font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--cyan);
+  margin-top:8px}
+.stat-note{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+.heat-table{width:100%; border-collapse:separate; border-spacing:6px 5px; font-variant-numeric:tabular-nums}
+.heat-table thead th{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  font-weight:600; text-align:center; padding:0 0 6px}
+.heat-table thead th.corner{text-align:left}
+.era-col .era-id{display:block; color:#9fb6d0; font-size:11px}
+.era-col .era-cost{display:block; font-family:var(--mono); font-size:11px; color:#5d7490;
+  text-transform:none; letter-spacing:0}
+.heat-table tbody th{text-align:left; padding:7px 8px; font-weight:600; vertical-align:middle;
+  background:#0a1422; border:1px solid var(--line); border-radius:10px; min-width:190px}
+.cid{font-family:var(--mono); font-size:11px; color:var(--cyan); margin-right:7px}
+.c-label{font-size:14px}
+.c-races{display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:2px;
+  max-width:230px}
+.flag{display:inline-block; margin-left:8px; font-size:10.5px; letter-spacing:.06em;
+  text-transform:uppercase; color:#1a1206; background:var(--amber); border-radius:5px;
+  padding:1px 6px; font-weight:700; vertical-align:1px}
+td.heat{text-align:center; border-radius:9px; border:1px solid rgba(110,231,255,.22);
+  background:rgba(110,231,255,var(--a)); color:#eaf9ff; font-weight:600; font-size:13.5px;
+  padding:9px 4px; min-width:52px}
+td.heat-empty{text-align:center; color:#33465e; border:1px dashed #1a2740; border-radius:9px;
+  padding:9px 4px; font-size:14px}
+td.c-total{text-align:right; padding:0 10px; font-weight:700; color:#cfe4f7; font-size:13.5px}
+td.c-total.dim{color:var(--amber)}
+.legend{color:var(--muted); font-size:12.5px; margin:10px 2px 0}
+
+.roles{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:6px 26px}
+.role{display:grid; grid-template-columns:104px 1fr 46px; align-items:center; gap:10px;
+  font-size:13px; padding:3px 0}
+.role-name{color:#a9c6e2; font-family:var(--mono); font-size:12px}
+.role-value{text-align:right; font-variant-numeric:tabular-nums; color:#cfe4f7; font-weight:600}
+.bar{height:7px; background:#0d1a2b; border-radius:99px; overflow:hidden; display:block}
+.bar>span{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2a7f96,#6ee7ff)}
+.bar.warn>span{background:linear-gradient(90deg,#8a5a12,#fbbf24)}
+
+.needs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card.need{padding:18px 20px}
+.card.need h3{margin:10px 0 8px; font-size:16px; line-height:1.35}
+.card.need p{margin:0; color:#9db2cb; font-size:13.5px}
+.need-tag{font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.04em;
+  text-transform:uppercase}
+
+.checks-grid{grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:8px}
+.checks-grid .card p{margin:4px 0 0; color:var(--muted); font-size:12.5px}
+.checks-grid .k{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#8ea6c0}
+.checks-grid .v{font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:4px}
+.v.bad{color:var(--red)} .v.warn{color:var(--amber)} .v.ok{color:var(--green)}
+
+table.plain{width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 4px}
+table.plain th{text-align:left; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line)}
+table.plain td{padding:7px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+table.plain tbody tr:hover td{background:#0a1524}
+.muted{color:var(--muted)}
+details{margin-top:16px; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:0 16px}
+details summary{cursor:pointer; padding:13px 0; font-size:14px; color:#bcd3ea; font-weight:560;
+  list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸"; color:var(--cyan); margin-right:9px; display:inline-block;
+  transition:transform .15s ease}
+details[open] summary::before{transform:rotate(90deg)}
+details[open]{padding-bottom:14px}
+.chips{padding-bottom:6px}
+
+footer{border-top:1px solid var(--line); padding:28px 0 54px; color:var(--muted); font-size:13px}
+footer .wrap{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between}
+footer a{color:#9db2cb}
+footer code{font-size:11.5px}
+
+@media (max-width:860px){
+  .checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heat-table{font-size:12px; border-spacing:4px 4px}
+  .heat-table tbody th{min-width:150px}
+  .c-races{display:none}
+  td.heat,td.heat-empty{min-width:38px; padding:7px 2px; font-size:12px}
+  .hero-inner{padding:44px 0 30px}
+}
+@media (max-width:560px){
+  .checks-grid{grid-template-columns:1fr}
+  .heat-table thead th.era-col:nth-child(n+5){display:none}
+}
+
+/* --- roster / status sub-pages --- */
+.subhero{border-bottom:1px solid var(--line);
+  background:radial-gradient(800px 320px at 18% -30%, rgba(110,231,255,.15), transparent 70%),
+    linear-gradient(180deg,#070d18,#05080f)}
+.subhero .wrap{padding:34px 24px 28px}
+.back{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted)}
+.back:hover{color:var(--cyan); text-decoration:none}
+.subhero h1{font-size:clamp(28px,4vw,42px); margin:14px 0 8px}
+.subhero .lede{margin:0; font-size:15px}
+.prose{padding:34px 0 30px}
+.prose h2{font-size:21px; margin:36px 0 10px}
+.prose h2:first-of-type{margin-top:2px}
+.prose h3{font-size:15.5px; margin:26px 0 8px; color:#c9dbee; font-weight:640}
+.prose p{color:#a9bdd6; font-size:14.5px; max-width:78ch}
+.prose ul{color:#a9bdd6; font-size:14px; padding-left:20px; max-width:78ch}
+.prose li{margin:2px 0}
+.prose strong{color:#e2eefa}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#080f1b;
+  padding:2px 12px; margin:14px 0}
+.prose table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.prose th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:#7f93ad; font-weight:600; padding:9px 10px; border-bottom:1px solid var(--line);
+  white-space:nowrap}
+.prose td{padding:6px 10px; border-bottom:1px solid var(--line-soft); color:#cddff1}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody tr:hover td{background:#0b1626}
+.prose .num{text-align:right; display:table-cell}
+.pager{display:flex; flex-wrap:wrap; gap:10px; margin:38px 0 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">StarDrive · Klingon ship design</p>
+    <h1>Four ways to <span class="accent">do damage</span></h1>
+    <p class="lede">
+      Every Klingon ship in the mod, sorted by which weapon does most of its damage.
+      Then the four groups fought each other, four times each, on hulls they share —
+      so the only thing that changed was the guns.
+    </p>
+    <div class="chips">
+      <span class="chip">90 Klingon designs</span>
+      <span class="chip">85 with a weapon</span>
+      <span class="chip">6 matches · 24 fights</span>
+      <span class="chip">winner: Beams</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#fights">The fights</a>
+      <a class="btn" href="#findings">What it means</a>
+      <a class="btn" href="index.html">Status page</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="groups">
+  <h2>The four groups</h2>
+  <p class="sec-note">One ship belongs to the group that does most of its damage. One group
+    has no ship at all: no Klingon design mounts a missile.</p>
+  <div class="cards needs"><div class="card need"><div class="need-tag">Winner</div><h3>Beams</h3><p>2 matches won, 0 lost. 9.3M damage dealt, 0 ships lost. Its best ship is C9Warblood mk1.</p></div><div class="card need"><div class="need-tag">Most kills</div><h3>Torpedoes</h3><p>8 ships destroyed, more than every other group together. Cheapest ship that wins: D12Brel mk2, 1,120 research.</p></div><div class="card need"><div class="need-tag">Even</div><h3>Cannons</h3><p>1 match won, 1 lost, 1 drawn. Only corvette-sized hulls carry these guns.</p></div><div class="card need"><div class="need-tag">No damage</div><h3>Plasma</h3><p>0 damage in 4 fights, 8 ships lost. The gun reaches 900; every other reaches 4,000+.</p></div></div>
+</section>
+
+<section id="table">
+  <h2>Every weapon type, side by side</h2>
+  <div class="scroll"><table><thead><tr><th>group</th><th class="num">research</th><th class="num">ships</th><th>hull sizes used</th><th>best ship</th><th class="num">matches w–l–d</th><th class="num">damage dealt</th></tr></thead><tbody><tr><td><strong>Beams</strong><br><span class="muted">A steady stream of energy that is held on the target.</span></td><td class="num">190</td><td class="num">16</td><td>battleship, capital, fighter</td><td>C9Warblood mk1</td><td class="num">2–0–0</td><td class="num">9.3M</td></tr><tr><td><strong>Torpedoes</strong><br><span class="muted">A warhead that is launched and flies to the target.</span></td><td class="num">560</td><td class="num">50</td><td>battleship, capital, corvette, cruiser, frigate</td><td>NeghVar mk2 flagship </td><td class="num">2–2–1</td><td class="num">3.2M</td></tr><tr><td><strong>Cannons</strong><br><span class="muted">Short bursts of energy fired from a barrel.</span></td><td class="num">150</td><td class="num">17</td><td>corvette</td><td>D11OneWing mk1</td><td class="num">1–1–1</td><td class="num">93k</td></tr><tr><td><strong>Plasma</strong><br><span class="muted">A ball of plasma, only usable very close.</span></td><td class="num">—</td><td class="num">2</td><td>corvette</td><td>KL 001 Kling_D12Brel HvyAMCannon Art</td><td class="num">0–2–0</td><td class="num">—</td></tr><tr><td><strong>Missiles</strong><br><span class="muted">Many small guided warheads, fired from far away.</span></td><td class="num">—</td><td class="num">0</td><td>no ship</td><td>—</td><td class="num">—</td><td class="num">—</td></tr></tbody></table></div><p class="muted">Research is the cheapest Klingon gun of that type. Fights and damage are the six matches below; ships that never fought are not counted.</p>
+</section>
+
+<section id="fights">
+  <h2>The fights</h2>
+  <div class="scroll"><table><thead><tr><th>hull</th><th>ship A</th><th>ship B</th><th>result</th><th class="num">damage A / B</th><th class="num">kills A / B</th></tr></thead><tbody><tr><td>BirdOfDeath</td><td>BirdOfDeath mk3<br><span class="muted">beams, 20,610 damage/s</span></td><td>BirdOfDeath mk2<br><span class="muted">torpedoes, 26,447 damage/s</span></td><td>won by beams</td><td class="num">2.1M / 742k</td><td class="num">0 / 0</td></tr><tr><td>C9Warblood</td><td>C9Warblood mk1<br><span class="muted">beams, 46,461 damage/s</span></td><td>C9Warblood mk2<br><span class="muted">torpedoes, 31,818 damage/s</span></td><td>won by beams</td><td class="num">7.2M / 2.3M</td><td class="num">0 / 0</td></tr><tr><td>D11OneWing</td><td>D11OneWing mk1<br><span class="muted">cannons, 361 damage/s</span></td><td>D11OneWing mk3<br><span class="muted">torpedoes, 2,638 damage/s</span></td><td>even</td><td class="num">46k / 46k</td><td class="num">0 / 0</td></tr><tr><td>D12Brel</td><td>KL 002 Kling_D12Brel Kling_Disrupto Art<br><span class="muted">cannons, 448 damage/s</span></td><td>KL 001 Kling_D12Brel HvyAMCannon Art<br><span class="muted">plasma, 7,200 damage/s</span></td><td>won by cannons</td><td class="num">40k / 0</td><td class="num">4 / 0</td></tr><tr><td>D12Brel</td><td>KL 002 Kling_D12Brel Kling_Disrupto Art<br><span class="muted">cannons, 448 damage/s</span></td><td>D12Brel mk2<br><span class="muted">torpedoes, 3,412 damage/s</span></td><td>won by torpedoes</td><td class="num">8k / 48k</td><td class="num">0 / 4</td></tr><tr><td>D12Brel</td><td>KL 001 Kling_D12Brel HvyAMCannon Art<br><span class="muted">plasma, 7,200 damage/s</span></td><td>D12Brel mk2<br><span class="muted">torpedoes, 3,412 damage/s</span></td><td>won by torpedoes</td><td class="num">0 / 29k</td><td class="num">0 / 4</td></tr></tbody></table></div><p class="muted">Each pair flew four times, twice from each side, 90 seconds per flight. Same hull means the ships carry the same amount of armour, so the difference is the weapons.</p>
+</section>
+
+<section id="findings">
+  <h2>What it means</h2>
+  <div class="cards needs"><div class="cards needs"><div class="card need"><h3>Most Klingon ships are torpedo ships</h3><p>37 of the 49 fighting designs do most of their damage with torpedoes. Beams appear only on battleship, capital and one fighter hull; cannons only on corvettes. No Klingon ship mounts a missile at all.</p></div><div class="card need"><h3>On the same hull, beams do about three times the damage</h3><p>BirdOfDeath: 2.08M with beams against 0.74M with torpedoes. C9Warblood: 7.20M against 2.29M. Neither ship was destroyed in 90 seconds, so this is damage done, not a win by kill.</p></div><div class="card need"><h3>Why: many small hits beat a few big ones</h3><p>The main beam lands 68,324 hits of about 120 damage. Torpedoes land 34–208 hits of about 11,500 and 3,300. So one torpedo hit is 27 to 94 times heavier, and arrives 300 to 2,000 times less often.</p></div><div class="card need"><h3>Plasma cannot reach</h3><p>The plasma gun fires at 900 and does 3,600 damage a second on paper. The guns it meets fire from 4,000 to 13,500. It fired zero times in four fights and was destroyed in all four.</p></div><div class="card need"><h3>Cannons stop at the small end</h3><p>Every cannon ship is a corvette. The best one does 361 damage a second; the torpedo corvette on the same 70-cell hull does 2,638. That match was an exact draw, 46k damage each.</p></div><div class="card need"><h3>The torpedo ship is the better buy</h3><p>D12Brel mk2 needs 1,120 research and destroys another corvette in about 21 seconds. The beam winner needs 81,540 research and cannot finish a capital ship inside 90 seconds.</p></div><div class="card need"><h3>Even the torpedo ships lean on a beam</h3><p>The torpedo group dealt 3.16M damage in total. 1.90M of it came from a beam the same ships carry, not from their torpedoes.</p></div></div></div>
+</section>
+
+<section id="method">
+  <h2>How this was measured</h2>
+  <p class="sec-note">
+    <code>tools/klingon-clusters.py</code> reads the mod the game reads, prices every tech,
+    sorts each design by the damage its weapons do, and writes
+    <code>specs/klingon-clusters.json</code> plus the arena spec. The fights ran on four
+    separate game installs at 90 seconds each; the per-weapon numbers come from the hit
+    logs, not from the paper stat line.
+  </p>
+  <div class="pager">
+    <a class="btn" href="https://github.com/crunchygremlin/STSA-Ship/blob/main/specs/klingon-clusters.json">Raw data</a>
+    <a class="btn" href="https://github.com/crunchygremlin/STSA-Ship/blob/main/specs/arena-clusters.txt">Arena spec</a>
+    <a class="btn" href="index.html">Status page</a>
+    <a class="btn" href="roster.html">Roster</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rendered from <code>specs/klingon-clusters.json</code> by
+      <code>tools/build-cluster-page.py</code></span>
+    <span><a href="index.html">status page</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

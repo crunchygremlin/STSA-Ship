@@ -1,0 +1,2350 @@
+{
+ "race": "Klingon",
+ "hulls": 352,
+ "designs": 90,
+ "clusters": [
+  {
+   "key": "beams",
+   "name": "Beams",
+   "plain": "Ships that hold a target in a steady stream of energy.",
+   "folders": [
+    "BEAMS",
+    "StarFleetTech",
+    "Energy"
+   ],
+   "first": 0,
+   "first_own": 190,
+   "own_weapon": "Kling_DisruptorBeamMk1",
+   "tech_entries": 102,
+   "ships": 16,
+   "combat": 5,
+   "roles": [
+    "battleship",
+    "capital",
+    "fighter"
+   ],
+   "best": {
+    "name": "C9Warblood mk1",
+    "hull": "Kling_C9Warblood",
+    "role": "capital",
+    "dps": 46461,
+    "research": 81540
+   },
+   "wins": 2,
+   "losses": 0,
+   "draws": 0,
+   "kills": 0,
+   "deaths": 0,
+   "damage_for": 9274454,
+   "damage_against": 3034719,
+   "played": 8,
+   "weapons": [
+    {
+     "weapon": "Klingon_kenetic_disrupter",
+     "damage": 8393697,
+     "hits": 68324
+    },
+    {
+     "weapon": "Kling_TriTorpedoMk1",
+     "damage": 488224,
+     "hits": 65
+    },
+    {
+     "weapon": "Kling_TriTorpedoMk2",
+     "damage": 388530,
+     "hits": 53
+    }
+   ],
+   "top_weapon": {
+    "weapon": "Klingon_kenetic_disrupter",
+    "damage": 8393697,
+    "hits": 68324
+   }
+  },
+  {
+   "key": "cannons",
+   "name": "Cannons",
+   "plain": "Ships that fire bursts of energy from a barrel.",
+   "folders": [
+    "StarFleetTech",
+    "CANNONS",
+    "Energy"
+   ],
+   "first": 0,
+   "first_own": 150,
+   "own_weapon": "Kling_DisruptorCannonMk1",
+   "tech_entries": 95,
+   "ships": 17,
+   "combat": 5,
+   "roles": [
+    "corvette"
+   ],
+   "best": {
+    "name": "D11OneWing mk1",
+    "hull": "Kling_D11OneWing",
+    "role": "corvette",
+    "dps": 361,
+    "research": 2150
+   },
+   "wins": 1,
+   "losses": 1,
+   "draws": 1,
+   "kills": 4,
+   "deaths": 4,
+   "damage_for": 93204,
+   "damage_against": 93785,
+   "played": 12,
+   "weapons": [
+    {
+     "weapon": "Kling_DisruptorCannonMk1",
+     "damage": 47273,
+     "hits": 211
+    },
+    {
+     "weapon": "Kling_DisruptorBeamMk1",
+     "damage": 45931,
+     "hits": 5760
+    }
+   ],
+   "top_weapon": {
+    "weapon": "Kling_DisruptorCannonMk1",
+    "damage": 47273,
+    "hits": 211
+   }
+  },
+  {
+   "key": "torpedoes",
+   "name": "Torpedoes",
+   "plain": "Ships that launch a warhead that flies to the target and explodes.",
+   "folders": [
+    "TORPEDOS",
+    "StarFleetTech",
+    "Ballistics"
+   ],
+   "first": 380,
+   "first_own": 560,
+   "own_weapon": "Kling_PhotonTorpedoMk1",
+   "tech_entries": 96,
+   "ships": 50,
+   "combat": 37,
+   "roles": [
+    "battleship",
+    "capital",
+    "corvette",
+    "cruiser",
+    "frigate"
+   ],
+   "best": {
+    "name": "NeghVar mk2 flagship ",
+    "hull": "Kling_NeghVar",
+    "role": "capital",
+    "dps": 54654,
+    "research": 156031
+   },
+   "wins": 2,
+   "losses": 2,
+   "draws": 1,
+   "kills": 8,
+   "deaths": 0,
+   "damage_for": 3157264,
+   "damage_against": 9328002,
+   "played": 20,
+   "weapons": [
+    {
+     "weapon": "trifocused_disrupter_beam",
+     "damage": 1900593,
+     "hits": 42276
+    },
+    {
+     "weapon": "Kling_TriTorpedoMk1",
+     "damage": 694515,
+     "hits": 208
+    },
+    {
+     "weapon": "Kling_TriTorpedoMk2",
+     "damage": 392258,
+     "hits": 34
+    }
+   ],
+   "top_weapon": {
+    "weapon": "trifocused_disrupter_beam",
+    "damage": 1900593,
+    "hits": 42276
+   }
+  },
+  {
+   "key": "missiles",
+   "name": "Missiles",
+   "plain": "Ships that launch many small guided warheads at long range.",
+   "folders": [
+    "Ballistics",
+    "Plasma",
+    "Ship construction"
+   ],
+   "first": 0,
+   "first_own": null,
+   "own_weapon": null,
+   "tech_entries": 13,
+   "ships": 0,
+   "combat": 0,
+   "roles": [],
+   "best": null,
+   "wins": 0,
+   "losses": 0,
+   "draws": 0,
+   "kills": 0,
+   "deaths": 0,
+   "damage_for": 0,
+   "damage_against": 0,
+   "played": 0,
+   "weapons": [],
+   "top_weapon": null
+  },
+  {
+   "key": "plasma",
+   "name": "Plasma",
+   "plain": "Ships that throw a short-range ball of plasma.",
+   "folders": [
+    "Plasma"
+   ],
+   "first": 0,
+   "first_own": null,
+   "own_weapon": null,
+   "tech_entries": 4,
+   "ships": 2,
+   "combat": 2,
+   "roles": [
+    "corvette"
+   ],
+   "best": {
+    "name": "KL 001 Kling_D12Brel HvyAMCannon Art",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "dps": 7200,
+    "research": 750
+   },
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "kills": 0,
+   "deaths": 8,
+   "damage_for": 0,
+   "damage_against": 68416,
+   "played": 8,
+   "weapons": [],
+   "top_weapon": null
+  }
+ ],
+ "ships": [
+  {
+   "name": "BirdOfDeath mk2",
+   "hull": "Kling_BirdOfDeath",
+   "role": "battleship",
+   "school": "torpedoes",
+   "dps": 26447,
+   "families": {
+    "beam": 2057,
+    "point defence": 160,
+    "torpedo": 22854,
+    "energy": 1376
+   },
+   "share": 0.86,
+   "cells_used": 724,
+   "hull_cells": 725,
+   "research": 50770,
+   "deepest": 12150,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "BirdOfDeath mk3",
+   "hull": "Kling_BirdOfDeath",
+   "role": "battleship",
+   "school": "beams",
+   "dps": 20610,
+   "families": {
+    "beam": 12720,
+    "energy": 2064,
+    "torpedo": 5768,
+    "point defence": 58
+   },
+   "share": 0.62,
+   "cells_used": 724,
+   "hull_cells": 725,
+   "research": 86941,
+   "deepest": 18750,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "BirdOfDeath mk3a",
+   "hull": "Kling_BirdOfDeath",
+   "role": "battleship",
+   "school": "beams",
+   "dps": 20610,
+   "families": {
+    "beam": 12720,
+    "energy": 2064,
+    "torpedo": 5768,
+    "point defence": 58
+   },
+   "share": 0.62,
+   "cells_used": 724,
+   "hull_cells": 725,
+   "research": 91341,
+   "deepest": 18750,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "BirdOfDeath mk4",
+   "hull": "Kling_BirdOfDeath",
+   "role": "battleship",
+   "school": "torpedoes",
+   "dps": 11420,
+   "families": {
+    "beam": 3530,
+    "energy": 2064,
+    "torpedo": 5768,
+    "point defence": 58
+   },
+   "share": 0.51,
+   "cells_used": 724,
+   "hull_cells": 725,
+   "research": 97341,
+   "deepest": 18750,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "BirdOfDeath mk4a",
+   "hull": "Kling_BirdOfDeath",
+   "role": "battleship",
+   "school": "torpedoes",
+   "dps": 11420,
+   "families": {
+    "beam": 3530,
+    "energy": 2064,
+    "torpedo": 5768,
+    "point defence": 58
+   },
+   "share": 0.51,
+   "cells_used": 724,
+   "hull_cells": 725,
+   "research": 107911,
+   "deepest": 19120,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "C9Warblood mk1",
+   "hull": "Kling_C9Warblood",
+   "role": "capital",
+   "school": "beams",
+   "dps": 46461,
+   "families": {
+    "beam": 25440,
+    "energy": 2789,
+    "torpedo": 18072,
+    "point defence": 160
+   },
+   "share": 0.55,
+   "cells_used": 1124,
+   "hull_cells": 1124,
+   "research": 81540,
+   "deepest": 12150,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "C9Warblood mk1a",
+   "hull": "Kling_C9Warblood",
+   "role": "capital",
+   "school": "beams",
+   "dps": 46461,
+   "families": {
+    "beam": 25440,
+    "energy": 2789,
+    "torpedo": 18072,
+    "point defence": 160
+   },
+   "share": 0.55,
+   "cells_used": 1124,
+   "hull_cells": 1124,
+   "research": 85940,
+   "deepest": 12150,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "C9Warblood mk2",
+   "hull": "Kling_C9Warblood",
+   "role": "capital",
+   "school": "torpedoes",
+   "dps": 31818,
+   "families": {
+    "beam": 5296,
+    "energy": 2789,
+    "point defence": 36,
+    "torpedo": 23697
+   },
+   "share": 0.74,
+   "cells_used": 1124,
+   "hull_cells": 1124,
+   "research": 128731,
+   "deepest": 28350,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "C9Warblood mk2a",
+   "hull": "Kling_C9Warblood",
+   "role": "capital",
+   "school": "torpedoes",
+   "dps": 31818,
+   "families": {
+    "beam": 5296,
+    "energy": 2789,
+    "point defence": 36,
+    "torpedo": 23697
+   },
+   "share": 0.74,
+   "cells_used": 1124,
+   "hull_cells": 1124,
+   "research": 139671,
+   "deepest": 28350,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D1 Raptor mk3",
+   "hull": "Kling_Raptor",
+   "role": "fighter",
+   "school": "beams",
+   "dps": 1400,
+   "families": {
+    "beam": 1400
+   },
+   "share": 1.0,
+   "cells_used": 38,
+   "hull_cells": 38,
+   "research": 25950,
+   "deepest": 8550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D10Riskadh mk1",
+   "hull": "Kling_D10Riskadh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 4278,
+   "families": {
+    "energy": 672,
+    "point defence": 7,
+    "beam": 411,
+    "torpedo": 3188
+   },
+   "share": 0.75,
+   "cells_used": 170,
+   "hull_cells": 170,
+   "research": 6420,
+   "deepest": 1550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D10Riskadh mk2",
+   "hull": "Kling_D10Riskadh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 6262,
+   "families": {
+    "energy": 672,
+    "point defence": 7,
+    "torpedo": 4554,
+    "beam": 1029
+   },
+   "share": 0.73,
+   "cells_used": 170,
+   "hull_cells": 170,
+   "research": 25440,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D10Riskadh troop transport mk2",
+   "hull": "Kling_D10Riskadh",
+   "role": "troopShip",
+   "school": "cannons",
+   "dps": 224,
+   "families": {
+    "energy": 224
+   },
+   "share": 1.0,
+   "cells_used": 170,
+   "hull_cells": 170,
+   "research": 17800,
+   "deepest": 5750,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "D10Riskadh troop transport mk3",
+   "hull": "Kling_D10Riskadh",
+   "role": "troopShip",
+   "school": "cannons",
+   "dps": 224,
+   "families": {
+    "energy": 224
+   },
+   "share": 1.0,
+   "cells_used": 170,
+   "hull_cells": 170,
+   "research": 24900,
+   "deepest": 7550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "D10Riskadh troop transport",
+   "hull": "Kling_D10Riskadh",
+   "role": "troopShip",
+   "school": "cannons",
+   "dps": 224,
+   "families": {
+    "energy": 224
+   },
+   "share": 1.0,
+   "cells_used": 170,
+   "hull_cells": 170,
+   "research": 4250,
+   "deepest": 1100,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "D11OneWing mk1",
+   "hull": "Kling_D11OneWing",
+   "role": "corvette",
+   "school": "cannons",
+   "dps": 361,
+   "families": {
+    "energy": 224,
+    "beam": 137
+   },
+   "share": 0.62,
+   "cells_used": 70,
+   "hull_cells": 70,
+   "research": 2150,
+   "deepest": 600,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D11OneWing mk2",
+   "hull": "Kling_D11OneWing",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 1955,
+   "families": {
+    "energy": 224,
+    "beam": 137,
+    "torpedo": 1594
+   },
+   "share": 0.82,
+   "cells_used": 70,
+   "hull_cells": 70,
+   "research": 5620,
+   "deepest": 1550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D11OneWing mk2a",
+   "hull": "Kling_D11OneWing",
+   "role": "corvette",
+   "school": "cannons",
+   "dps": 361,
+   "families": {
+    "energy": 224,
+    "beam": 137
+   },
+   "share": 0.62,
+   "cells_used": 70,
+   "hull_cells": 70,
+   "research": 5060,
+   "deepest": 1550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D11OneWing mk3",
+   "hull": "Kling_D11OneWing",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 2638,
+   "families": {
+    "energy": 224,
+    "beam": 137,
+    "torpedo": 2277
+   },
+   "share": 0.86,
+   "cells_used": 70,
+   "hull_cells": 70,
+   "research": 16640,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12 B'rel mk1",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "cannons",
+   "dps": 150,
+   "families": {
+    "energy": 150
+   },
+   "share": 1.0,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 0,
+   "deepest": 0,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12Brel mk2",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3412,
+   "families": {
+    "torpedo": 3188,
+    "energy": 224
+   },
+   "share": 0.93,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 1120,
+   "deepest": 560,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12Brel mk2a",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3412,
+   "families": {
+    "torpedo": 3188,
+    "energy": 224
+   },
+   "share": 0.93,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 1570,
+   "deepest": 560,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12Brel mk3",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3412,
+   "families": {
+    "torpedo": 3188,
+    "energy": 224
+   },
+   "share": 0.93,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 1920,
+   "deepest": 560,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12Brel mk3a",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3412,
+   "families": {
+    "torpedo": 3188,
+    "energy": 224
+   },
+   "share": 0.93,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 4470,
+   "deepest": 1550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D12Brel mk4",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3412,
+   "families": {
+    "torpedo": 3188,
+    "energy": 224
+   },
+   "share": 0.93,
+   "cells_used": 48,
+   "hull_cells": 48,
+   "research": 13820,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D4Predator mk1",
+   "hull": "Kling_D4Predator",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3687,
+   "families": {
+    "beam": 137,
+    "torpedo": 3188,
+    "energy": 362
+   },
+   "share": 0.86,
+   "cells_used": 108,
+   "hull_cells": 108,
+   "research": 12460,
+   "deepest": 2600,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D4Predator mk2",
+   "hull": "Kling_D4Predator",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3687,
+   "families": {
+    "beam": 137,
+    "torpedo": 3188,
+    "energy": 362
+   },
+   "share": 0.86,
+   "cells_used": 108,
+   "hull_cells": 108,
+   "research": 21810,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D4Predator mk3",
+   "hull": "Kling_D4Predator",
+   "role": "corvette",
+   "school": "torpedoes",
+   "dps": 3687,
+   "families": {
+    "beam": 137,
+    "torpedo": 3188,
+    "energy": 362
+   },
+   "share": 0.86,
+   "cells_used": 108,
+   "hull_cells": 108,
+   "research": 24410,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D7 K'tinga mk2",
+   "hull": "Kling_D7Ktinga",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 9636,
+   "families": {
+    "beam": 3180,
+    "energy": 688,
+    "torpedo": 5768
+   },
+   "share": 0.6,
+   "cells_used": 262,
+   "hull_cells": 262,
+   "research": 55070,
+   "deepest": 12340,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "D7 K'tinga mk3",
+   "hull": "Kling_D7Ktinga",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 9636,
+   "families": {
+    "beam": 3180,
+    "energy": 688,
+    "torpedo": 5768
+   },
+   "share": 0.6,
+   "cells_used": 262,
+   "hull_cells": 262,
+   "research": 71990,
+   "deepest": 19120,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Fek'Lhr Class carier mk1",
+   "hull": "Kling_FekLhr",
+   "role": "carrier",
+   "school": "cannons",
+   "dps": 1033,
+   "families": {
+    "beam": 137,
+    "energy": 896
+   },
+   "share": 0.87,
+   "cells_used": 438,
+   "hull_cells": 438,
+   "research": 20510,
+   "deepest": 7550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Fek'Lhr Class carier mk2",
+   "hull": "Kling_FekLhr",
+   "role": "carrier",
+   "school": "cannons",
+   "dps": 1033,
+   "families": {
+    "beam": 137,
+    "energy": 896
+   },
+   "share": 0.87,
+   "cells_used": 438,
+   "hull_cells": 438,
+   "research": 22060,
+   "deepest": 7550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Fek'Lhr Class carier mk2a",
+   "hull": "Kling_FekLhr",
+   "role": "carrier",
+   "school": "cannons",
+   "dps": 1033,
+   "families": {
+    "beam": 137,
+    "energy": 896
+   },
+   "share": 0.87,
+   "cells_used": 438,
+   "hull_cells": 438,
+   "research": 29060,
+   "deepest": 8550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Fek'Lhr Class mk1",
+   "hull": "Kling_FekLhr",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 18654,
+   "families": {
+    "torpedo": 16095,
+    "beam": 1029,
+    "point defence": 80,
+    "energy": 1450
+   },
+   "share": 0.86,
+   "cells_used": 438,
+   "hull_cells": 438,
+   "research": 49330,
+   "deepest": 10000,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "KL 001 Kling_D12Brel HvyAMCannon Art",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "plasma",
+   "dps": 7200,
+   "families": {
+    "plasma": 7200
+   },
+   "share": 1.0,
+   "cells_used": 41,
+   "hull_cells": 48,
+   "research": 750,
+   "deepest": 400,
+   "combat": true,
+   "ours": true
+  },
+  {
+   "name": "KL 001 Kling_D12Brel HvyAMCannon Sho",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "plasma",
+   "dps": 7200,
+   "families": {
+    "plasma": 7200
+   },
+   "share": 1.0,
+   "cells_used": 41,
+   "hull_cells": 48,
+   "research": 750,
+   "deepest": 400,
+   "combat": true,
+   "ours": true
+  },
+  {
+   "name": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "cannons",
+   "dps": 448,
+   "families": {
+    "energy": 448
+   },
+   "share": 1.0,
+   "cells_used": 41,
+   "hull_cells": 48,
+   "research": 550,
+   "deepest": 400,
+   "combat": true,
+   "ours": true
+  },
+  {
+   "name": "KL 002 Kling_D12Brel Kling_Disrupto Sho",
+   "hull": "Kling_D12Brel",
+   "role": "corvette",
+   "school": "cannons",
+   "dps": 448,
+   "families": {
+    "energy": 448
+   },
+   "share": 1.0,
+   "cells_used": 41,
+   "hull_cells": 48,
+   "research": 550,
+   "deepest": 400,
+   "combat": true,
+   "ours": true
+  },
+  {
+   "name": "Klingon-Kling-KTar mk1",
+   "hull": "Kling_KTar",
+   "role": "scout",
+   "school": "cannons",
+   "dps": 75,
+   "families": {
+    "energy": 75
+   },
+   "share": 1.0,
+   "cells_used": 18,
+   "hull_cells": 18,
+   "research": 0,
+   "deepest": 0,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-klingon Star Base mk1",
+   "hull": "klingon Star Base",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 426686,
+   "families": {
+    "beam": 44914,
+    "energy": 41740,
+    "torpedo": 340032
+   },
+   "share": 0.8,
+   "cells_used": 2276,
+   "hull_cells": 2276,
+   "research": 30240,
+   "deepest": 9550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-klingon Star Base mk2",
+   "hull": "klingon Star Base",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 472795,
+   "families": {
+    "beam": 65143,
+    "energy": 67620,
+    "torpedo": 340032
+   },
+   "share": 0.72,
+   "cells_used": 2276,
+   "hull_cells": 2276,
+   "research": 45790,
+   "deepest": 9550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-klingon Star Base mk3",
+   "hull": "klingon Star Base",
+   "role": "station",
+   "school": "beams",
+   "dps": 235933,
+   "families": {
+    "energy": 82432,
+    "beam": 153429,
+    "point defence": 72
+   },
+   "share": 0.65,
+   "cells_used": 2276,
+   "hull_cells": 2276,
+   "research": 76191,
+   "deepest": 12150,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-klingon Star Base mk4",
+   "hull": "klingon Star Base",
+   "role": "station",
+   "school": "beams",
+   "dps": 235933,
+   "families": {
+    "energy": 82432,
+    "beam": 153429,
+    "point defence": 72
+   },
+   "share": 0.65,
+   "cells_used": 2276,
+   "hull_cells": 2276,
+   "research": 107361,
+   "deepest": 19720,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-klingon Star Base mk4a",
+   "hull": "klingon Star Base",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 367535,
+   "families": {
+    "energy": 82432,
+    "beam": 122743,
+    "torpedo": 162288,
+    "point defence": 72
+   },
+   "share": 0.44,
+   "cells_used": 2276,
+   "hull_cells": 2276,
+   "research": 112261,
+   "deepest": 19720,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk1",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "cannons",
+   "dps": 6180,
+   "families": {
+    "energy": 6180
+   },
+   "share": 1.0,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 3890,
+   "deepest": 1100,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk2",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "cannons",
+   "dps": 6957,
+   "families": {
+    "energy": 6957
+   },
+   "share": 1.0,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 7530,
+   "deepest": 3050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk3",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "cannons",
+   "dps": 10386,
+   "families": {
+    "energy": 6957,
+    "beam": 3429
+   },
+   "share": 0.67,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 7230,
+   "deepest": 3050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk3a",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "beams",
+   "dps": 7159,
+   "families": {
+    "beam": 5614,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 7780,
+   "deepest": 3050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk3b",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "beams",
+   "dps": 7159,
+   "families": {
+    "beam": 5614,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 7780,
+   "deepest": 3050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk4",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "beams",
+   "dps": 7159,
+   "families": {
+    "beam": 5614,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 10880,
+   "deepest": 4050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk5",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 38024,
+   "families": {
+    "beam": 8143,
+    "torpedo": 28336,
+    "energy": 1545
+   },
+   "share": 0.75,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 30130,
+   "deepest": 7550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk5a",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 38024,
+   "families": {
+    "beam": 8143,
+    "torpedo": 28336,
+    "energy": 1545
+   },
+   "share": 0.75,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 35230,
+   "deepest": 9150,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk6",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 43084,
+   "families": {
+    "beam": 8143,
+    "torpedo": 33396,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 36730,
+   "deepest": 9150,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk7",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 43084,
+   "families": {
+    "beam": 8143,
+    "torpedo": 33396,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 37730,
+   "deepest": 9150,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-3 Klaa mk7a",
+   "hull": "S-3 Klaa",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 43084,
+   "families": {
+    "beam": 8143,
+    "torpedo": 33396,
+    "energy": 1545
+   },
+   "share": 0.78,
+   "cells_used": 172,
+   "hull_cells": 172,
+   "research": 48300,
+   "deepest": 19720,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk2",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "beams",
+   "dps": 16000,
+   "families": {
+    "beam": 9043,
+    "energy": 6957
+   },
+   "share": 0.57,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 11460,
+   "deepest": 3050,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk3",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "beams",
+   "dps": 18526,
+   "families": {
+    "beam": 11572,
+    "energy": 6954
+   },
+   "share": 0.62,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 26510,
+   "deepest": 6400,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk3a",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "beams",
+   "dps": 18526,
+   "families": {
+    "beam": 11572,
+    "energy": 6954
+   },
+   "share": 0.62,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 26510,
+   "deepest": 6400,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk4",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "beams",
+   "dps": 25726,
+   "families": {
+    "beam": 18772,
+    "energy": 6954
+   },
+   "share": 0.73,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 36610,
+   "deepest": 8230,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk7",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 76247,
+   "families": {
+    "beam": 15343,
+    "torpedo": 50600,
+    "energy": 10304
+   },
+   "share": 0.66,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 50040,
+   "deepest": 10380,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Klingon-S-5 'TuluH mk8",
+   "hull": "S-5 'TuluH",
+   "role": "station",
+   "school": "torpedoes",
+   "dps": 76247,
+   "families": {
+    "beam": 15343,
+    "torpedo": 50600,
+    "energy": 10304
+   },
+   "share": 0.66,
+   "cells_used": 388,
+   "hull_cells": 388,
+   "research": 71360,
+   "deepest": 19720,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Kron Class carier mk1",
+   "hull": "Kling_Kron",
+   "role": "carrier",
+   "school": "torpedoes",
+   "dps": 9586,
+   "families": {
+    "energy": 2101,
+    "torpedo": 6376,
+    "beam": 1029,
+    "point defence": 80
+   },
+   "share": 0.67,
+   "cells_used": 758,
+   "hull_cells": 758,
+   "research": 35160,
+   "deepest": 7550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Kron Class carier mk2",
+   "hull": "Kling_Kron",
+   "role": "carrier",
+   "school": "torpedoes",
+   "dps": 9586,
+   "families": {
+    "energy": 2101,
+    "torpedo": 6376,
+    "beam": 1029,
+    "point defence": 80
+   },
+   "share": 0.67,
+   "cells_used": 758,
+   "hull_cells": 758,
+   "research": 42160,
+   "deepest": 8550,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Kvek mk1",
+   "hull": "Kling_Kvek",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 3549,
+   "families": {
+    "energy": 224,
+    "beam": 137,
+    "torpedo": 3188
+   },
+   "share": 0.9,
+   "cells_used": 158,
+   "hull_cells": 158,
+   "research": 2490,
+   "deepest": 560,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Kvek mk2",
+   "hull": "Kling_Kvek",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 3549,
+   "families": {
+    "energy": 224,
+    "beam": 137,
+    "torpedo": 3188
+   },
+   "share": 0.9,
+   "cells_used": 158,
+   "hull_cells": 158,
+   "research": 5900,
+   "deepest": 1550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Kvek mk3",
+   "hull": "Kling_Kvek",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 4232,
+   "families": {
+    "energy": 224,
+    "beam": 137,
+    "torpedo": 3871
+   },
+   "share": 0.91,
+   "cells_used": 158,
+   "hull_cells": 158,
+   "research": 23670,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "NeghVar mk1",
+   "hull": "Kling_NeghVar",
+   "role": "capital",
+   "school": "torpedoes",
+   "dps": 52850,
+   "families": {
+    "beam": 22260,
+    "energy": 2752,
+    "torpedo": 27766,
+    "point defence": 72
+   },
+   "share": 0.53,
+   "cells_used": 1665,
+   "hull_cells": 1665,
+   "research": 141061,
+   "deepest": 28350,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "NeghVar mk2 flagship ",
+   "hull": "Kling_NeghVar",
+   "role": "capital",
+   "school": "torpedoes",
+   "dps": 54654,
+   "families": {
+    "beam": 25440,
+    "energy": 1376,
+    "torpedo": 27766,
+    "point defence": 72
+   },
+   "share": 0.51,
+   "cells_used": 1665,
+   "hull_cells": 1665,
+   "research": 156031,
+   "deepest": 28350,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Qeh'Ral Class carrier mk1",
+   "hull": "Kling_QehRal",
+   "role": "carrier",
+   "school": "torpedoes",
+   "dps": 17695,
+   "families": {
+    "beam": 3086,
+    "torpedo": 11537,
+    "energy": 2752,
+    "point defence": 320
+   },
+   "share": 0.65,
+   "cells_used": 1060,
+   "hull_cells": 1188,
+   "research": 62291,
+   "deepest": 14781,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Qeh'Ral Class carrier mk2",
+   "hull": "Kling_QehRal",
+   "role": "carrier",
+   "school": "beams",
+   "dps": 4061,
+   "families": {
+    "beam": 2648,
+    "energy": 1413
+   },
+   "share": 0.65,
+   "cells_used": 1188,
+   "hull_cells": 1188,
+   "research": 120081,
+   "deepest": 28350,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "Qeh'Ral Class carrier mk3",
+   "hull": "Kling_QehRal",
+   "role": "carrier",
+   "school": "beams",
+   "dps": 4061,
+   "families": {
+    "beam": 2648,
+    "energy": 1413
+   },
+   "share": 0.65,
+   "cells_used": 1188,
+   "hull_cells": 1188,
+   "research": 130651,
+   "deepest": 28350,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "SuQ'Jagh Class troop transport mk1",
+   "hull": "Kling_SuQJagh",
+   "role": "troopShip",
+   "school": "cannons",
+   "dps": 448,
+   "families": {
+    "energy": 448
+   },
+   "share": 1.0,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 17090,
+   "deepest": 5750,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "SuQ'Jagh Class troop transport mk3",
+   "hull": "Kling_SuQJagh",
+   "role": "troopShip",
+   "school": "cannons",
+   "dps": 448,
+   "families": {
+    "energy": 448
+   },
+   "share": 1.0,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 29140,
+   "deepest": 10000,
+   "combat": false,
+   "ours": false
+  },
+  {
+   "name": "SuQ'Jagh mk1",
+   "hull": "Kling_SuQJagh",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 4180,
+   "families": {
+    "beam": 630,
+    "torpedo": 3188,
+    "energy": 362
+   },
+   "share": 0.76,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 10160,
+   "deepest": 2210,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "SuQ'Jagh mk2",
+   "hull": "Kling_SuQJagh",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 4180,
+   "families": {
+    "beam": 630,
+    "torpedo": 3188,
+    "energy": 362
+   },
+   "share": 0.76,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 14210,
+   "deepest": 3950,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "SuQ'Jagh mk3",
+   "hull": "Kling_SuQJagh",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 7583,
+   "families": {
+    "beam": 630,
+    "torpedo": 6148,
+    "point defence": 80,
+    "energy": 725
+   },
+   "share": 0.81,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 36750,
+   "deepest": 10000,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "VoDleh mk1",
+   "hull": "Kling_VoDleh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 7854,
+   "families": {
+    "torpedo": 6718,
+    "beam": 411,
+    "energy": 725
+   },
+   "share": 0.86,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 14140,
+   "deepest": 2600,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "VoDleh mk2",
+   "hull": "Kling_VoDleh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 7854,
+   "families": {
+    "torpedo": 6718,
+    "beam": 411,
+    "energy": 725
+   },
+   "share": 0.86,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 14140,
+   "deepest": 2600,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "VoDleh mk3",
+   "hull": "Kling_VoDleh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 6942,
+   "families": {
+    "torpedo": 5806,
+    "beam": 411,
+    "energy": 725
+   },
+   "share": 0.84,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 26700,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "VoDleh mk4",
+   "hull": "Kling_VoDleh",
+   "role": "frigate",
+   "school": "torpedoes",
+   "dps": 6942,
+   "families": {
+    "torpedo": 5806,
+    "beam": 411,
+    "energy": 725
+   },
+   "share": 0.84,
+   "cells_used": 280,
+   "hull_cells": 280,
+   "research": 29350,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Vorcha Class mk2",
+   "hull": "Kling_Vorcha",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 8638,
+   "families": {
+    "beam": 630,
+    "energy": 949,
+    "torpedo": 7059
+   },
+   "share": 0.82,
+   "cells_used": 358,
+   "hull_cells": 358,
+   "research": 12410,
+   "deepest": 2210,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Vorcha Class mk3",
+   "hull": "Kling_Vorcha",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 8638,
+   "families": {
+    "beam": 630,
+    "energy": 949,
+    "torpedo": 7059
+   },
+   "share": 0.82,
+   "cells_used": 358,
+   "hull_cells": 358,
+   "research": 15560,
+   "deepest": 3950,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Vorcha Class mk4",
+   "hull": "Kling_Vorcha",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 13192,
+   "families": {
+    "beam": 630,
+    "energy": 949,
+    "torpedo": 11613
+   },
+   "share": 0.88,
+   "cells_used": 358,
+   "hull_cells": 358,
+   "research": 22370,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Vorcha Class mk4a",
+   "hull": "Kling_Vorcha",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 10687,
+   "families": {
+    "beam": 630,
+    "energy": 949,
+    "torpedo": 9108
+   },
+   "share": 0.85,
+   "cells_used": 358,
+   "hull_cells": 358,
+   "research": 24970,
+   "deepest": 7550,
+   "combat": true,
+   "ours": false
+  },
+  {
+   "name": "Vorcha Class mk5",
+   "hull": "Kling_Vorcha",
+   "role": "cruiser",
+   "school": "torpedoes",
+   "dps": 13192,
+   "families": {
+    "beam": 630,
+    "energy": 949,
+    "torpedo": 11613
+   },
+   "share": 0.88,
+   "cells_used": 358,
+   "hull_cells": 358,
+   "research": 33120,
+   "deepest": 10000,
+   "combat": true,
+   "ours": false
+  }
+ ],
+ "matchups": [
+  {
+   "hull": "Kling_BirdOfDeath",
+   "a": {
+    "name": "BirdOfDeath mk3",
+    "hull": "Kling_BirdOfDeath",
+    "role": "battleship",
+    "school": "beams",
+    "dps": 20610,
+    "families": {
+     "beam": 12720,
+     "energy": 2064,
+     "torpedo": 5768,
+     "point defence": 58
+    },
+    "share": 0.62,
+    "cells_used": 724,
+    "hull_cells": 725,
+    "research": 86941,
+    "deepest": 18750,
+    "combat": true,
+    "ours": false
+   },
+   "b": {
+    "name": "BirdOfDeath mk2",
+    "hull": "Kling_BirdOfDeath",
+    "role": "battleship",
+    "school": "torpedoes",
+    "dps": 26447,
+    "families": {
+     "beam": 2057,
+     "point defence": 160,
+     "torpedo": 22854,
+     "energy": 1376
+    },
+    "share": 0.86,
+    "cells_used": 724,
+    "hull_cells": 725,
+    "research": 50770,
+    "deepest": 12150,
+    "combat": true,
+    "ours": false
+   },
+   "flights": [
+    {
+     "attacker": "BirdOfDeath mk3",
+     "defender": "BirdOfDeath mk2",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 444646,
+     "taken": 209345,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "BirdOfDeath mk2",
+     "defender": "BirdOfDeath mk3",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 113583,
+     "taken": 681826,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "BirdOfDeath mk3",
+     "defender": "BirdOfDeath mk2",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 431939,
+     "taken": 241032,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "BirdOfDeath mk2",
+     "defender": "BirdOfDeath mk3",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 177908,
+     "taken": 517672,
+     "seconds": 90.0
+    }
+   ],
+   "record": {
+    "a_kills": 0,
+    "b_kills": 0,
+    "a_damage": 2076083,
+    "b_damage": 741868,
+    "flights": 4,
+    "verdict": "a"
+   }
+  },
+  {
+   "hull": "Kling_C9Warblood",
+   "a": {
+    "name": "C9Warblood mk1",
+    "hull": "Kling_C9Warblood",
+    "role": "capital",
+    "school": "beams",
+    "dps": 46461,
+    "families": {
+     "beam": 25440,
+     "energy": 2789,
+     "torpedo": 18072,
+     "point defence": 160
+    },
+    "share": 0.55,
+    "cells_used": 1124,
+    "hull_cells": 1124,
+    "research": 81540,
+    "deepest": 12150,
+    "combat": true,
+    "ours": false
+   },
+   "b": {
+    "name": "C9Warblood mk2",
+    "hull": "Kling_C9Warblood",
+    "role": "capital",
+    "school": "torpedoes",
+    "dps": 31818,
+    "families": {
+     "beam": 5296,
+     "energy": 2789,
+     "point defence": 36,
+     "torpedo": 23697
+    },
+    "share": 0.74,
+    "cells_used": 1124,
+    "hull_cells": 1124,
+    "research": 128731,
+    "deepest": 28350,
+    "combat": true,
+    "ours": false
+   },
+   "flights": [
+    {
+     "attacker": "C9Warblood mk1",
+     "defender": "C9Warblood mk2",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 1830931,
+     "taken": 613493,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "C9Warblood mk2",
+     "defender": "C9Warblood mk1",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 528211,
+     "taken": 1823164,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "C9Warblood mk1",
+     "defender": "C9Warblood mk2",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 1567039,
+     "taken": 584595,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "C9Warblood mk2",
+     "defender": "C9Warblood mk1",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 566552,
+     "taken": 1977237,
+     "seconds": 90.0
+    }
+   ],
+   "record": {
+    "a_kills": 0,
+    "b_kills": 0,
+    "a_damage": 7198371,
+    "b_damage": 2292851,
+    "flights": 4,
+    "verdict": "a"
+   }
+  },
+  {
+   "hull": "Kling_D11OneWing",
+   "a": {
+    "name": "D11OneWing mk1",
+    "hull": "Kling_D11OneWing",
+    "role": "corvette",
+    "school": "cannons",
+    "dps": 361,
+    "families": {
+     "energy": 224,
+     "beam": 137
+    },
+    "share": 0.62,
+    "cells_used": 70,
+    "hull_cells": 70,
+    "research": 2150,
+    "deepest": 600,
+    "combat": true,
+    "ours": false
+   },
+   "b": {
+    "name": "D11OneWing mk3",
+    "hull": "Kling_D11OneWing",
+    "role": "corvette",
+    "school": "torpedoes",
+    "dps": 2638,
+    "families": {
+     "energy": 224,
+     "beam": 137,
+     "torpedo": 2277
+    },
+    "share": 0.86,
+    "cells_used": 70,
+    "hull_cells": 70,
+    "research": 16640,
+    "deepest": 7550,
+    "combat": true,
+    "ours": false
+   },
+   "flights": [
+    {
+     "attacker": "D11OneWing mk1",
+     "defender": "D11OneWing mk3",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 11496,
+     "taken": 11520,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "D11OneWing mk3",
+     "defender": "D11OneWing mk1",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 11629,
+     "taken": 11469,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "D11OneWing mk1",
+     "defender": "D11OneWing mk3",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 11497,
+     "taken": 11520,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "D11OneWing mk3",
+     "defender": "D11OneWing mk1",
+     "winner": "none",
+     "reason": "timeout",
+     "dealt": 11528,
+     "taken": 11469,
+     "seconds": 90.0
+    }
+   ],
+   "record": {
+    "a_kills": 0,
+    "b_kills": 0,
+    "a_damage": 45931,
+    "b_damage": 46197,
+    "flights": 4,
+    "verdict": "draw"
+   }
+  },
+  {
+   "hull": "Kling_D12Brel",
+   "a": {
+    "name": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "cannons",
+    "dps": 448,
+    "families": {
+     "energy": 448
+    },
+    "share": 1.0,
+    "cells_used": 41,
+    "hull_cells": 48,
+    "research": 550,
+    "deepest": 400,
+    "combat": true,
+    "ours": true
+   },
+   "b": {
+    "name": "KL 001 Kling_D12Brel HvyAMCannon Art",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "plasma",
+    "dps": 7200,
+    "families": {
+     "plasma": 7200
+    },
+    "share": 1.0,
+    "cells_used": 41,
+    "hull_cells": 48,
+    "research": 750,
+    "deepest": 400,
+    "combat": true,
+    "ours": true
+   },
+   "flights": [
+    {
+     "attacker": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "defender": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "winner": "A:KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "reason": "defender destroyed",
+     "dealt": 10801,
+     "taken": 0,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "defender": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "winner": "B:KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "reason": "attacker destroyed",
+     "dealt": 0,
+     "taken": 11247,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "defender": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "winner": "A:KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "reason": "defender destroyed",
+     "dealt": 6094,
+     "taken": 0,
+     "seconds": 90.0
+    },
+    {
+     "attacker": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "defender": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "winner": "B:KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "reason": "attacker destroyed",
+     "dealt": 0,
+     "taken": 11514,
+     "seconds": 90.0
+    }
+   ],
+   "record": {
+    "a_kills": 4,
+    "b_kills": 0,
+    "a_damage": 39656,
+    "b_damage": 0,
+    "flights": 4,
+    "verdict": "a"
+   }
+  },
+  {
+   "hull": "Kling_D12Brel",
+   "a": {
+    "name": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "cannons",
+    "dps": 448,
+    "families": {
+     "energy": 448
+    },
+    "share": 1.0,
+    "cells_used": 41,
+    "hull_cells": 48,
+    "research": 550,
+    "deepest": 400,
+    "combat": true,
+    "ours": true
+   },
+   "b": {
+    "name": "D12Brel mk2",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "torpedoes",
+    "dps": 3412,
+    "families": {
+     "torpedo": 3188,
+     "energy": 224
+    },
+    "share": 0.93,
+    "cells_used": 48,
+    "hull_cells": 48,
+    "research": 1120,
+    "deepest": 560,
+    "combat": true,
+    "ours": false
+   },
+   "flights": [
+    {
+     "attacker": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "defender": "D12Brel mk2",
+     "winner": "B:D12Brel mk2",
+     "reason": "attacker destroyed",
+     "dealt": 4929,
+     "taken": 15568,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "D12Brel mk2",
+     "defender": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "winner": "A:D12Brel mk2",
+     "reason": "defender destroyed",
+     "dealt": 10954,
+     "taken": 896,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "defender": "D12Brel mk2",
+     "winner": "B:D12Brel mk2",
+     "reason": "attacker destroyed",
+     "dealt": 896,
+     "taken": 10178,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "D12Brel mk2",
+     "defender": "KL 002 Kling_D12Brel Kling_Disrupto Art",
+     "winner": "A:D12Brel mk2",
+     "reason": "defender destroyed",
+     "dealt": 10888,
+     "taken": 896,
+     "seconds": 20.8
+    }
+   ],
+   "record": {
+    "a_kills": 0,
+    "b_kills": 4,
+    "a_damage": 7617,
+    "b_damage": 47588,
+    "flights": 4,
+    "verdict": "b"
+   }
+  },
+  {
+   "hull": "Kling_D12Brel",
+   "a": {
+    "name": "KL 001 Kling_D12Brel HvyAMCannon Art",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "plasma",
+    "dps": 7200,
+    "families": {
+     "plasma": 7200
+    },
+    "share": 1.0,
+    "cells_used": 41,
+    "hull_cells": 48,
+    "research": 750,
+    "deepest": 400,
+    "combat": true,
+    "ours": true
+   },
+   "b": {
+    "name": "D12Brel mk2",
+    "hull": "Kling_D12Brel",
+    "role": "corvette",
+    "school": "torpedoes",
+    "dps": 3412,
+    "families": {
+     "torpedo": 3188,
+     "energy": 224
+    },
+    "share": 0.93,
+    "cells_used": 48,
+    "hull_cells": 48,
+    "research": 1120,
+    "deepest": 560,
+    "combat": true,
+    "ours": false
+   },
+   "flights": [
+    {
+     "attacker": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "defender": "D12Brel mk2",
+     "winner": "B:D12Brel mk2",
+     "reason": "attacker destroyed",
+     "dealt": 0,
+     "taken": 5750,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "D12Brel mk2",
+     "defender": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "winner": "A:D12Brel mk2",
+     "reason": "defender destroyed",
+     "dealt": 8017,
+     "taken": 0,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "defender": "D12Brel mk2",
+     "winner": "B:D12Brel mk2",
+     "reason": "attacker destroyed",
+     "dealt": 0,
+     "taken": 9319,
+     "seconds": 20.8
+    },
+    {
+     "attacker": "D12Brel mk2",
+     "defender": "KL 001 Kling_D12Brel HvyAMCannon Art",
+     "winner": "A:D12Brel mk2",
+     "reason": "defender destroyed",
+     "dealt": 5674,
+     "taken": 0,
+     "seconds": 20.8
+    }
+   ],
+   "record": {
+    "a_kills": 0,
+    "b_kills": 4,
+    "a_damage": 0,
+    "b_damage": 28760,
+    "flights": 4,
+    "verdict": "b"
+   }
+  }
+ ],
+ "fought": 24,
+ "champion": "beams",
+ "sources": [
+  "stardrives/stardrive1/combat-data/arena-20261130-010229.json",
+  "stardrives/stardrive2/combat-data/arena-20261130-010227.json",
+  "stardrives/stardrive3/combat-data/arena-20261130-010227.json"
+ ]
+}

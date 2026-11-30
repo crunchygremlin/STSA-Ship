@@ -1,0 +1,25 @@
+# klingon schools, same hull, both directions, 2 reps
+BirdOfDeath mk3|BirdOfDeath mk2|beams-torpedoes-a
+BirdOfDeath mk2|BirdOfDeath mk3|beams-torpedoes-b
+BirdOfDeath mk3|BirdOfDeath mk2|beams-torpedoes-a
+BirdOfDeath mk2|BirdOfDeath mk3|beams-torpedoes-b
+C9Warblood mk1|C9Warblood mk2|beams-torpedoes-a
+C9Warblood mk2|C9Warblood mk1|beams-torpedoes-b
+C9Warblood mk1|C9Warblood mk2|beams-torpedoes-a
+C9Warblood mk2|C9Warblood mk1|beams-torpedoes-b
+D11OneWing mk1|D11OneWing mk3|cannons-torpedoes-a
+D11OneWing mk3|D11OneWing mk1|cannons-torpedoes-b
+D11OneWing mk1|D11OneWing mk3|cannons-torpedoes-a
+D11OneWing mk3|D11OneWing mk1|cannons-torpedoes-b
+KL 002 Kling_D12Brel Kling_Disrupto Art|KL 001 Kling_D12Brel HvyAMCannon Art|cannons-plasma-a
+KL 001 Kling_D12Brel HvyAMCannon Art|KL 002 Kling_D12Brel Kling_Disrupto Art|cannons-plasma-b
+KL 002 Kling_D12Brel Kling_Disrupto Art|KL 001 Kling_D12Brel HvyAMCannon Art|cannons-plasma-a
+KL 001 Kling_D12Brel HvyAMCannon Art|KL 002 Kling_D12Brel Kling_Disrupto Art|cannons-plasma-b
+KL 002 Kling_D12Brel Kling_Disrupto Art|D12Brel mk2|cannons-torpedoes-a
+D12Brel mk2|KL 002 Kling_D12Brel Kling_Disrupto Art|cannons-torpedoes-b
+KL 002 Kling_D12Brel Kling_Disrupto Art|D12Brel mk2|cannons-torpedoes-a
+D12Brel mk2|KL 002 Kling_D12Brel Kling_Disrupto Art|cannons-torpedoes-b
+KL 001 Kling_D12Brel HvyAMCannon Art|D12Brel mk2|plasma-torpedoes-a
+D12Brel mk2|KL 001 Kling_D12Brel HvyAMCannon Art|plasma-torpedoes-b
+KL 001 Kling_D12Brel HvyAMCannon Art|D12Brel mk2|plasma-torpedoes-a
+D12Brel mk2|KL 001 Kling_D12Brel HvyAMCannon Art|plasma-torpedoes-b

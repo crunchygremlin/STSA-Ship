@@ -30,7 +30,10 @@ Full detail: [`docs/roster.md`](docs/roster.md) (clusters x eras, gaps) and
 `docs/stsa-data.json`.
 
 **Status page:** https://crunchygremlin.github.io/STSA-Ship/ — the same survey as
-one page, rendered from the dataset by `tools/build-page.py`.
+one page, rendered from the dataset by `tools/build-page.py`. The Klingon weapon-type
+tracker (four groups, their best ships, and the fights between them) is
+[klingon.html](https://crunchygremlin.github.io/STSA-Ship/klingon.html), built from
+`specs/klingon-clusters.json` by `tools/build-cluster-page.py`.
 
 ### What needs work
 
