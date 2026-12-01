@@ -1,0 +1,55 @@
+# LLM-Qeh'Ral Vanguard mk1 - Klingon capital, group key 28,700
+#
+# The step between G13b IRONCLAD (25,870) and G14 TALON (43,690).  The Ironclad's
+# hull, canopy and bioplate are already paid; the Vanguard adds the Mk2 heavy
+# photon (3x7, 180 degrees) while keeping the Mk1 tri-tube bay.  What is left for
+# the Talon is prototype platform armour (5,100) and the Mk2 tri-tube (6,860).
+Name: LLM-Qeh'Ral Vanguard mk1
+Hull: Klingon/Kling_QehRal
+Role: capital
+Style: Klingon
+Combat: Artillery
+Fill: Kli_Organic_Bioplates_Small NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+C Kli_CanopyShield
+T Kling_HeavyPhotonTorpedoMk2
+t Kling_TriTorpedoMk1
+S Kli_ArmoredShield4x4
+P EnergyPDHeavy
+E CombatEngine_2x1
+r NuclearReactorSmall
+p PowerSolar
+
+blocks:
+# --- command
+c 22 20
+s 19-20 1
+# --- bow: canopy on the centreline, a Mk2 heavy photon tube either side
+T 19-21 2-8
+T 24-26 2-8
+C 21-23 13-18
+# --- spine tri-tube bays, two per side
+t 19-20 26-28
+t 19-20 29-31
+t 24-25 26-28
+t 24-25 29-31
+# --- shield spine
+S 14-17 36-39
+S 28-31 36-39
+# --- wing batteries: Mk2 heavy tubes on the outboard bands
+T 3-5 37-43
+T 6-8 37-43
+T 36-38 37-43
+T 39-41 37-43
+# --- point defence on the outboard edge
+P 9-10 43-44
+P 40-41 44-45
+P 9-10 46-47
+# --- nacelles
+E 12-13 28-59
+E 32-33 28-59
+E 0-1 34-54
+E 43-44 34-54

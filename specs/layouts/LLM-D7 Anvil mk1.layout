@@ -1,0 +1,55 @@
+# LLM D7 Anvil mk1 - Klingon frigate, rung 8,350
+#
+# The step between the K'vort line (6,320) and the Hammer (11,210).  It is the
+# Hammer's hull and its wide-body torpedo bank, fitted with the two things that
+# actually decide a frigate fight and cost less than the heavy tube: the Mk2
+# photon torpedo (3,530 dps, 7,200 range, already 180 degrees) and the heavy
+# shield - 3x3 10KW cells in the tail wings, frigate shealds beside them, and a
+# 2x2 1KW pair over the reactor.  It does not buy the 4,480-reach bomb tube or
+# the 11,250-dps heavy photon battery, which is what the Hammer's last 2,860
+# points are for.
+Name: LLM-D7 Anvil mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: frigate
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+T Kling_PhotonTorpedoMk2
+A auto_turets_mk2
+C Kling_DisruptorCannonMk1
+W Kli_Shield_10KW
+S Kli_frigate_shealds
+V Kli_Shield_1KW
+E CombatEngine_2x1
+
+blocks:
+# --- command deck
+c 10 12
+s 8-9 12
+# --- bow battery: three Mk2 photon tubes in the all-outer wing bands
+T 4-5 14-18
+T 14-15 14-18
+T 16-17 18-22
+# --- flak on the neck
+A 8-9 0-4
+# --- disruptor cannons on the neck and one pair aft of the bridge
+C 8-9 5-6
+C 10-11 5-6
+C 8-9 8-9
+C 10-11 8-9
+# --- heavy 3x3 shields in the two tail wings
+W 2-4 20-22
+W 13-15 19-21
+# --- frigate sheald and the 1KW pair
+S 6-7 21-22
+V 6-7 19-20
+V 12-13 17-18
+# --- nacelles
+E 0-1 18-27
+E 18-19 18-27
+E 8-9 20-23
+E 10-11 20-23

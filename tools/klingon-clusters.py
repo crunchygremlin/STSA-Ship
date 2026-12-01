@@ -107,7 +107,7 @@ def analyse(repo, mod_name):
             share=round(fam[top] / total, 2), cells_used=round(d['cells_used']),
             hull_cells=round(d['hull_cells']), research=round(d['bill']),
             deepest=round(d['last']), combat=d['role'] in COMBAT_ROLES,
-            ours=d['name'].startswith('KL '),
+            ours=d['name'].startswith(('LLM ', 'KL ')),
         ))
 
     # Same-hull matchups: the mod already ships two schools on one hull, so the

@@ -1,0 +1,37 @@
+# LLM-D12 Buckler mk1 - Klingon corvette, group key 350
+#
+# The first defensive step, between the free B'rel (G0) and the Sting (710).
+# Energy_Shielding is 350 reach and gives the 2x2 1KW cell: 10,800 shield points
+# on a hull that costs nothing, which is more than the whole corvette's armour.
+# Nothing here is a side branch - the Sentinel (G10a) also buys Energy_Shielding,
+# so this moves that node forward and the Sentinel's step falls by 350.
+#
+# The filler is free steel plate (ArmorTheory), not the yard's laminate, so the
+# design's bill is the shield and nothing else.
+Name: LLM-D12 Buckler mk1
+Hull: Klingon/Kling_D12Brel
+Role: corvette
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_SteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+W Kli_Shield_1KW
+L LaserBeamTurret2x2
+E Engine
+
+blocks:
+# --- command
+c 4 5
+s 4-5 4
+# --- the 1KW cell, bow centre
+W 4-5 0-1
+# --- free laser turrets, wing roots
+L 0-1 4-5
+L 8-9 4-5
+# --- engines
+E 2-3 7-8
+E 4-5 7-8
+E 6-7 7-8

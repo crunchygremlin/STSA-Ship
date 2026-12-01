@@ -1,0 +1,11 @@
+# LLM Qeh'Ral Iron Talon mk1 (rung 14,781) against the mod at the same research.
+LLM-Qeh'Ral Iron Talon mk1|LLM-Qeh'Ral Class carrier mk1|qeh-14781
+LLM-Qeh'Ral Class carrier mk1|LLM-Qeh'Ral Iron Talon mk1|qeh-14781-r
+LLM-Qeh'Ral Iron Talon mk1|Terran-AssaultCarrier MK2|qeh-14400
+Terran-AssaultCarrier MK2|LLM-Qeh'Ral Iron Talon mk1|qeh-14400-r
+LLM-Qeh'Ral Iron Talon mk1|Light Carrier MK4a TYPE 2|qeh-15200
+Light Carrier MK4a TYPE 2|LLM-Qeh'Ral Iron Talon mk1|qeh-15200-r
+LLM-Qeh'Ral Iron Talon mk1|Ralyeh-Prototype|qeh-15200r
+Ralyeh-Prototype|LLM-Qeh'Ral Iron Talon mk1|qeh-15200r-r
+LLM-Qeh'Ral Iron Talon mk1|Kulrathi-Prototype|qeh-15200k
+Kulrathi-Prototype|LLM-Qeh'Ral Iron Talon mk1|qeh-15200k-r

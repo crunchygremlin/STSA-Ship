@@ -1,0 +1,58 @@
+# LLM Fek'Lhr Bloodwing mk2 - Klingon raider-capital, group key ~22,690
+#
+# The Bloodwing's own hull, a rung later.  The hull is the point: it costs 6,600
+# with a 4,000-point Cruisers_2 gate that nothing else on the line mounts, so the
+# mk1 makes that whole chain a dead end.  A second Fek'Lhr carries it again, and
+# this one buys a node the line already needs further up: the Mk2 tri-tube bay
+# (6,860), which the Iron Talon otherwise buys at 43,690.  Moving it here means
+# the four tri-tube slots fire a 180-degree three-shot bay at 22,690, and every
+# later capital's step falls by the same 6,860.
+#
+# Nothing else changes: the kinetic disruptors and the bow Mk1 bays are already
+# bought, so the group is the Mk2 tri-tube and the hull reuse alone.
+#
+# The Fek'Lhr hull is a bird-of-prey wedge: a long thin bow, a pinched neck, and
+# a pair of wings that carry the batteries.  Everything the tree allows at 6,600
+# is mounted here - the kinetic disruptor beams (4,540) for the attack run, the
+# 360-degree disruptor cannon (6,070) that answers an attack from astern, the
+# bow torpedo tubes for the Klingon signature, and point defence.
+Name: LLM-Fek'Lhr Bloodwing mk2
+Hull: Klingon/Kling_FekLhr
+Role: cruiser
+Style: Klingon
+Combat: Artillery
+
+legend:
+c Cockpit
+s Sensor1x2
+S Kli_ArmoredShield4x4
+T Kling_TriTorpedoMk1
+K Klingon_kenetic_disrupter
+t Kling_TriTorpedoMk2
+P EnergyPDHeavy
+E CombatEngine_2x1
+r NuclearReactorSmall
+p PowerSolar
+
+blocks:
+# --- command
+c 12 12
+s 9-10 1
+# --- bow armour plate, then the torpedo tubes either side of it
+S 11-14 2-5
+T 11-12 6-8
+T 14-15 6-8
+# --- bow tri-tube bays, on the shoulder of the wedge
+T 6-7 4-6
+T 18-19 4-6
+# --- neck point defence
+P 10-11 10-11
+P 14-15 10-11
+# --- wing battery: beam on the root, a heavy photon tube outboard of it
+K 3-6 20-25
+t 7-9 19-24
+K 19-22 20-25
+t 16-18 19-24
+# --- nacelles
+E 0-1 16-28
+E 23-24 16-28

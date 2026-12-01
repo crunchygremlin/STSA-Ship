@@ -1,0 +1,40 @@
+# LLM-D12 Flak mk1 - Klingon corvette, group key 520
+#
+# The point-defence step. Point Defense (520) gives the 1x1 LaserCannon, which is
+# the cheapest interceptor on the tree and the node the Warden buys anyway at
+# G11b - so this group moves it from 16,360 down to 520 and the Warden's step
+# falls by 520. Six mounts cover the bow, both flanks and the stern quarter of a
+# hull that carries no other defence.
+#
+# Free steel filler keeps the bill at the PD node alone; laminate would add 450.
+Name: LLM-D12 Flak mk1
+Hull: Klingon/Kling_D12Brel
+Role: corvette
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_SteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+P LaserCannon
+L LaserBeamTurret2x2
+E Engine
+
+blocks:
+# --- command
+c 4 5
+s 4-5 4
+# --- six interceptor mounts, outer rim
+P 0 3
+P 9 3
+P 0 4
+P 9 4
+P 1 6
+P 8 6
+# --- free laser turrets for token ship-to-ship fire
+L 4-5 0-1
+# --- engines
+E 2-3 7-8
+E 4-5 7-8
+E 6-7 7-8

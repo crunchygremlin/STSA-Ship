@@ -48,19 +48,19 @@ comes entirely from the hull.
 
 | design | race | hull | role | cells | cost | hp |
 |---|---|---|---|---|---:|---:|
-| `Qeh'Ral Class carrier mk1` | Klingon | `Kling_QehRal` | carrier | 1,060/1,188 | 8,312 | 2.37 M |
-| `Brinock mk1` | Cardassia | `Car_Brinok` | capital | 861/1,000 | 6,452 | 2.46 M |
-| `Demolisher Class mk1` | Dominion | `Dom_Demolisher` | battleship | 584/708 | 4,357 | 1.15 M |
-| `Vultres Class mk1` | vulcan | `Vul_Vultres` | battleship | 657/762 | 6,631 | 2.71 M |
+| `LLM-Qeh'Ral Class carrier mk1` | Klingon | `Kling_QehRal` | carrier | 1,060/1,188 | 8,312 | 2.37 M |
+| `LLM-Brinock mk1` | Cardassia | `Car_Brinok` | capital | 861/1,000 | 6,452 | 2.46 M |
+| `LLM-Demolisher Class mk1` | Dominion | `Dom_Demolisher` | battleship | 584/708 | 4,357 | 1.15 M |
+| `LLM-Vultres Class mk1` | vulcan | `Vul_Vultres` | battleship | 657/762 | 6,631 | 2.71 M |
 
 Battery, all existing modules:
 
 | design | main guns | torpedoes | PD | hangar |
 |---|---|---|---|---:|---|
 | Qeh'Ral mk1 | 6× `Kling_DisruptorBeamMk3`, 4× `Kling_DisruptorCannonMk3` | 4× `Kling_TriTorpedoMk2` | 8 | 6× `FighterBay` |
-| Brinock mk1 | 8× `Car_DisruptorBeamMk3`, 6× `Car_DisruptorCannonMk2` | 4× `Car_PhotonTorpedoMk4` | 4 | 4× `FighterBay` |
-| Demolisher Class mk1 | 2× `dom_particalPhasor_beam_mk4`, 2× `dom_phased_cannon_mk3` | 3× `dom_hevey_torpedo_mk2` | 5 | 2× `Raider_Bay` |
-| Vultres Class mk1 | 4× `vul_particalPhasor_beam_mk4`, 2× `vul_phased_cannon_mk3` | 3× `vul_advanced_energy_torpoedo_mk2` | 6 | `Shuttlebay_5x9` |
+| LLM-Brinock mk1 | 8× `Car_DisruptorBeamMk3`, 6× `Car_DisruptorCannonMk2` | 4× `Car_PhotonTorpedoMk4` | 4 | 4× `FighterBay` |
+| LLM-Demolisher Class mk1 | 2× `dom_particalPhasor_beam_mk4`, 2× `dom_phased_cannon_mk3` | 3× `dom_hevey_torpedo_mk2` | 5 | 2× `Raider_Bay` |
+| LLM-Vultres Class mk1 | 4× `vul_particalPhasor_beam_mk4`, 2× `vul_phased_cannon_mk3` | 3× `vul_advanced_energy_torpoedo_mk2` | 6 | `Shuttlebay_5x9` |
 
 Why these weapons: each is the race's own line at the top of E3, so the ship is
 the best hull the race can field with everything it could already research — the
@@ -109,7 +109,7 @@ the mod *as shipped*.
 
 - **StarFleet E4 is carriers only.** `Terran-Fed-Nebula mk2`/`mk2a` carry fighters;
   a gunship variant would need a layout that fits `Fed_Photonstorm` (6x6).
-- **Cardassia has no battleship at any era.** `Brinock mk1` is a capital; the
+- **Cardassia has no battleship at any era.** `LLM-Brinock mk1` is a capital; the
   class gap is older than the era gap.
 - **Dominion and vulcan E4 are thin light.** One design each, and the Demolisher
   carries only two beams at 3x5 — the hull's shape limits how many fit (see

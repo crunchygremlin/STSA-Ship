@@ -43,7 +43,8 @@ a fleet he cannot replace. Individual rungs swing either way by an order of magn
 - `LLM-Plasma Bird mk2` - research 2,880, build **130**. A refit of a hull already
   owned, mounting modules already paid for. Cheap to research, free to build.
 - `LLM-SuQ'Jagh Rook mk1` - research 820, build **1,071**. A poor rung with a rich
-  ship: the build bill exceeds the research bill.
+  ship: the build bill exceeds the research bill. (Cut on 2026-12-01, section 7.1 -
+  the example stands, the design does not.)
 - `LLM-Qeh'Ral Iron Talon mk1` - research 5,100, build **8,703** (1.71x).
 - `LLM-Negh'Var Warbringer mk1` - research 19,570, build **12,656** (0.65x, and
   **10,125** after Naval Tradition). 54% of it is armour filler.
@@ -174,7 +175,8 @@ Findings, not fixes - each is a table edit in `klingon-line-groups.md`'s source:
    the bridge rule: the D7 rung must ship a complete D7 (guns already paid at G0d/G2),
    not a hull refit waiting for the G4/G5 armament.
 2. **G4b Rook is a rich ship at a poor rung** (build 1,071 against a 820 bill). Lean or
-   move it: a 1,071-credit ship at rung 4b is the wrong side of the concept.
+   move it: a 1,071-credit ship at rung 4b is the wrong side of the concept. (Cut on
+   2026-12-01 - 7.1.)
 3. **G13c/G14 are Gilded in a House line** (build 7,887 and 8,703 against 5,860 and
    5,100). Fine as the showcase pair, but then G13b and G15 must be Lean.
 4. **G11a Hive is 5,129 of build for one design** and 11,300 of its research is a dead
@@ -208,7 +210,8 @@ research bill is a step and its build bill is a ship the empire can lose.
 
 Line total did not move: **130,691 over 34 groups / 36 designs** (was 32/34). G2's
 marginal fell 1,010 -> 600 because the bomber rung now pays `Ace Training`; G1's dead
-end fell 360 -> 140 because the bay uses `FigateEngines`.
+end fell 360 -> 140 because the bay uses `FigateEngines`. After the retune in 7.1 the
+counts are 33 groups and 35 designs, for the same 130,691.
 
 Two lessons from the hulls, both power:
 
@@ -223,9 +226,10 @@ Two lessons from the hulls, both power:
 
 `tools/build-bill.py --md` prints this table: build bill per design (module sum, before
 Naval Tradition), the rung's research marginal, and the posture the two numbers imply.
-36 designs, build **79,226**; the research column sums to 134,031 only because the two
+**35 designs, build 79,155**; the research column sums to 134,031 only because the two
 two-ship rungs (G6 1,740, G10 1,600) count their bill twice - the line is still
-**130,691 over 34 groups**.
+**130,691 over 33 groups**. Reworked 2026-12-01: Rook cut, the two hull-payers made
+complete, Sentinel and Rampage brought back to House (section 7.1).
 
 | rung | ship | research | build | b/r | posture | note |
 |:--|:--|--:|--:|--:|:--|:--|
@@ -236,20 +240,19 @@ two-ship rungs (G6 1,740, G10 1,600) count their bill twice - the line is still
 | G0d STING | D12 Sting mk1 | 710 | 235 | 0.33 | **Lean** | |
 | G1 SABRE | Riskadh Sabre mk1 | 1,310 | 945 | 0.72 | **House** | |
 | G1a TROOP | D10Riskadh Legion mk1 | 1,100 | 573 | 0.52 | **House** | |
-| **G1b BOMBER** | **B'rel Bomber mk1** | **410** | **167** | **0.41** | **Lean** | new; bridge node |
+| **G1b BOMBER** | **B'rel Bomber mk1** | **410** | **167** | **0.41** | **Lean** | bridge node |
 | G2 TORCH | Komo Val Torch mk1 | 600\* | 812 | 1.35\* | **House**\* | \*own 1,010 = 0.80 |
-| G3 K'TINGA | D7 K'tinga mk1 | 4,800 | 814 | 0.17 | **Lean** | hull-payer, guns late |
-| **G3b BOMBER** | **D7 Bomber mk1** | **0** | **561** | **-** | **Lean** | new; free rung |
+| **G3 K'TINGA** | **D7 K'tinga mk1** | **4,800** | **2,752** | **0.57** | **House** | rebuilt 2026-12-01 |
+| **G3b BOMBER** | **D7 Bomber mk1** | **0** | **561** | **-** | **Lean** | free rung |
 | G4 BIRD | Plasma Bird mk4 | 890 | 137 | 0.15 | **Lean** | |
-| G4b ROOK | SuQ'Jagh Rook mk1 | 820 | 1,071 | **1.31** | **Gilded** | detour + gilded |
 | G5 BLAZE | SuQ'Jagh Blaze mk1 | 1,220 | 849 | 0.70 | **House** | |
 | G6 PURPLE | B'rel mk1 / Plasma Bird mk3 | 1,740 | 157 / 147 | 0.09 | **Lean** | |
-| G7 MISSILE | D4 Missile Bird mk1 | 2,000 | 143 | 0.07 | **Lean** | |
+| G7 MISSILE | D4 Missile Bird mk1 | 2,820 | 143 | 0.05 | **Lean** | now pays `MissileTurret` |
 | G8 PREDATOR | D4 Predator mk1 | 2,000 | 357 | 0.18 | **Lean** | |
 | G8b HARRIER | D7 Harrier mk1 | 4,920 | 1,318 | 0.27 | **Lean** | tech-payer, no guns |
 | G9 BLUE | Plasma Bird mk2 | 2,880 | 130 | 0.05 | **Lean** | |
 | G10 KVORT | K'vort mk1 / Plasma Bird mk1 | 1,600 | 595 / 161 | 0.37 | **Lean** | |
-| G10a SENTINEL | D7 Sentinel mk1 | 1,500 | 1,625 | **1.08** | **Gilded** | mid-line, wrong |
+| **G10a SENTINEL** | **D7 Sentinel mk1** | **1,500** | **1,003** | **0.67** | **House** | leaned 2026-12-01 |
 | G10b ANVIL | D7 Anvil mk1 | 2,650 | 1,564 | 0.59 | **House** | |
 | G10c AEGIS | D7 Aegis mk1 | 8,600 | 779 | 0.09 | **Lean** | same job, done lean |
 | G11 HAMMER | D7 Hammer mk1 | 2,860 | 1,796 | 0.63 | **House** | |
@@ -258,40 +261,87 @@ two-ship rungs (G6 1,740, G10 1,600) count their bill twice - the line is still
 | G12 KRON | Kron Warhammer mk1 | 0 | 4,540 | - | - | free refit, all build |
 | G13 BLOODWING | Fek'Lhr Bloodwing mk1 | 4,000 | 2,697 | 0.67 | **House** | |
 | G13a BLOODWING2 | Fek'Lhr Bloodwing mk2 | 6,860 | 2,904 | 0.42 | **Lean** | |
-| G13b IRONCLAD | Qeh'Ral Ironclad mk1 | 13,601 | 7,899 | 0.58 | **House** | hull-payer, 0 guns |
-| G13c VANGUARD | Qeh'Ral Vanguard mk1 | 5,860 | 7,887 | **1.35** | **Gilded** | bring down |
+| G13b IRONCLAD | Qeh'Ral Ironclad mk1 | 13,601 | 7,899 | 0.58 | **House** | complete hull-payer |
+| G13c VANGUARD | Qeh'Ral Vanguard mk1 | 5,860 | 7,887 | **1.35** | **Gilded** | shared-node reading, 7.1 |
 | G14 TALON | Qeh'Ral Iron Talon mk1 | 5,100 | 8,703 | **1.71** | **Gilded** | the showcase |
-| G15 RAMPAGE | C9 Warblood Rampage mk1 | 7,520 | 7,726 | **1.03** | **Gilded** | trim to House |
+| **G15 RAMPAGE** | **C9 Warblood Rampage mk1** | **7,520** | **7,410** | **0.99** | **House** | trimmed 2026-12-01 |
 | G16 WARBRINGER | Negh'Var Warbringer mk1 | 19,570 | 12,656 | 0.65 | **House** | |
 
 ### What the labels say
 
-1. **Six rungs read Gilded and the rule allows one.** The line has drifted exactly the
-   way the spec warned: efficient designs with rich fittings. Torch is the shared-node
-   artifact above (0.80 against its own bill). The other five are real: Rook 1.31,
-   Sentinel 1.08, Vanguard 1.35, Talon 1.71, Rampage 1.03.
-2. **Rook is the one forbidden combination** - a dead-end node (820, `MissileTurret`,
-   no later design mounts it) *and* a Gilded ship (1.31). Cut it: it saves its own 820,
-   removes a 1,071-credit ship from rung 4b, and `MissileTheory` (380, G1) already
-   opens missiles for the Missile Bird at G7.
-3. **Talon is the showcase; Vanguard and Rampage are not.** Keep Talon at 1.71 - it is
-   the line's best record (10W 2D 0L) and it is what the empire fields after winning the
-   research race. Vanguard is the same hull refit that Talon is, one step earlier and
-   with less gun; it should be the *lean* partner (~5,500 build, 0.94 House). Rampage is 73%
-   weapons, so its 1.03 is guns not luxury - a 250-point trim (or treat 1.0-1.05 as
-   House) settles it.
-4. **Sentinel is a Gilded refit at a defensive rung.** 1,625 build for a 1,500 shield
-   rung, while G10c Aegis does the same job at 779 on 8,600. Lean it to ~800: one 10KW
-   cell and the free plate, not two tiers of shield at once.
-5. **The Lean middle is correct, not a gap.** Fourteen of the 36 are under 0.5 because
-   the G4-G10 band is refits of hulls already paid for - 137, 130, 143 build on bills of
-   890-2,880. That is the Klingon concept working: cheap ships, many of them.
-6. **Two hull-payers are not complete ships.** G3 K'tinga pays the 4,400 D7 hull and
-   builds 814 with no gun but a filler cannon (1W 0D 5L); G13b Ironclad pays the 10,001
-   Qeh'Ral hull and builds 7,899 with no gun either (0W 2D 0L). Dial A's anti-jump rule
-   says the rung that pays the hull must be a complete ship on it: mount the Sting's
-   photon and disruptor on the K'tinga, and the already-paid heavy photons on the
-   Ironclad. Both will read House afterwards - that is the intended fix.
-7. **A zero-research rung has no ratio.** G12 Warhammer is 4,540 build for no new
+1. **One Gilded rung is left, and it is the one the rule allows.** Talon 1.71 is the
+   line's best record (10W 2D 0L) and the ship the empire fields after winning the
+   research race. Torch and Vanguard still read over 1.0, but both are the shared-node
+   artifact in section 3 rather than luxury: Torch is 0.80 against its own 1,010, and
+   Vanguard 0.25 against its own 31,730.
+2. **The Lean middle is correct, not a gap.** Fifteen of the 35 read under 0.5, and
+   three more have no ratio at all, because the G4-G10 band is refits of hulls already
+   paid for - 137, 130, 143 build on bills of 890-2,880. That is the Klingon concept
+   working: cheap ships, many of them.
+3. **Both hull-payers are complete ships now.** K'tinga is 2,752 on a 4,800 bill (0.57)
+   with eighteen Mk1 photon tubes and four cannons at 100% fill; Ironclad 7,899 on
+   13,601 (0.58) already carried six heavy photons, four tri-tubes and three PD. The
+   earlier audit called the Ironclad unarmed and it never was - see 7.1.
+4. **A zero-research rung has no ratio.** G12 Warhammer is 4,540 build for no new
    research - the line's reward for reuse. G3b Bomber is 561 for the same reason.
    Neither is Lean or Gilded; they are the line paying out.
+5. **The line is still cheap in the lab and dear in the yard at the top.** 79,155 build
+   against 130,691 research (0.59) for the whole line, but the top rung is 12,656 build
+   on 19,570 - which is what section 1's band table said it would be.
+
+## 7.1 What the retune changed, and what it refused
+
+The section 7 list, applied on 2026-12-01. Two builds changed, one design cut, one
+request refused with the reason.
+
+| rung | ship | was | now | change |
+|:--|:--|--:|--:|:--|
+| G3 K'TINGA | `LLM-D7 K'tinga mk1` | 814 (0.17 Lean) | **2,752 (0.57 House)** | rebuilt: 18 Mk1 photon tubes + 4 cannons, 100% fill |
+| G4b ROOK | `LLM-SuQ'Jagh Rook mk1` | 1,071 (1.31 Gilded) | **cut** | dead-end node *and* Gilded ship |
+| G10a SENTINEL | `LLM-D7 Sentinel mk1` | 1,625 (1.08 Gilded) | **1,003 (0.67 House)** | one 10KW cell, one tri-tube |
+| G15 RAMPAGE | `LLM-C9 Warblood Rampage mk1` | 7,726 (1.03 Gilded) | **7,410 (0.99 House)** | two dead `AdvAmplifier` removed |
+| G13c VANGUARD | `LLM-Qeh'Ral Vanguard mk1` | 7,887 (1.35) | **unchanged** | refused - see below |
+
+**Rook, cut.** The 820 did not leave the line: `MissileTurret` is in the Missile
+Bird's own chain, so G7's marginal rose 2,000 -> 2,820 and the total stayed 130,691.
+What left is a 1,071-credit cruiser at rung 4b and the group itself - the line is 33
+groups and 35 designs, not 34/36. `MissileTheory` (380, G1) still opens missiles; the
+turret is now bought at the rung that mounts it, which is where it belongs.
+
+**Sentinel, leaned.** It carried four tri-tube bays and two 10KW cells, `def 583K`, for
+1,625 on a 1,500 bill - a Gilded ship at a defensive rung, while the Aegis does the same
+job at 779. One cell and one bay is 1,003 (0.67): still a ship with a gun, no longer the
+richest thing below the Anvil.
+
+**Rampage, trimmed.** The 384 was two `AdvAmplifier` at 192 each, and `design-bill.py`
+flags the module `DEAD` - no tech in the content unlocks it. Removing them bought
+nothing and cost nothing; the eight cells became crystal plate, 7,726 -> 7,410 (0.99).
+That is a better fix than treating 1.0-1.05 as House, because the module was dead.
+
+**Vanguard, refused.** The list asked for ~5,500 (0.94). It cannot be done without
+making the line worse. G13b Ironclad is the same hull, the same canopy, the same
+bioplate and the same 2x armored cells, and it builds **7,899**; a 5,500 Vanguard would
+be the weaker ship at the deeper rung, bought for 5,860 of new research. The Vanguard's
+only difference from the Ironclad is the Mk2 tube (243 against 230 - thirteen credits a
+tube), and its job is to pull `HeavyPhotonTorpedo_Mk2` forward so the Talon's step is
+5,100 instead of 11,960. Its 1.35 is the section 3 artifact in its purest form: the
+Ironclad pre-paid the hull and almost every node, so the marginal it is divided by is
+one node. Read against its own closure it is **0.25**. Leave it, and read the pair -
+Ironclad 0.58 against its 13,601, Vanguard 7,887 - as House.
+
+**The hull-payers.** The K'tinga was the real defect: 814 build on a rung that pays
+4,400 for the D7 hull, with two photon tubes and four cannons on a 262-cell hull. It is
+now a complete D7 - eighteen tubes down the neck and out along the wings, four cannons
+at the wing roots and stern tips, 100% fill, 0 errors - at 2,752, House. Two details:
+the plate stays **steel**, not laminate, because laminate's +10% hp/cell (1,791 against
+1,628) is not worth pulling `Advanced Materials` into the closure and moving the group
+key 1,520 -> 1,970, which would sort the D7 rung after the Bird; and the neck's six
+`BosonTransmiter` relays are what gives the bow its power (radius 4), which is also why
+the group still buys `WirelessPower` (400) as the Bird's bridge.
+
+The Ironclad needed nothing. It carries six `Kling_HeavyPhotonTorpedoMk1`, four
+tri-tube bays and three PD mounts - thirteen weapons in the flight log, 5,199,996 hull
+points, 895 placements into 1,180 of 1,188 cells. The audit's "no gun" and its
+`0W 2D 0L` were two different mistakes: the first was wrong about the file, and the
+second is two 60-second standoffs against the Vanguard and the Talon, not an unarmed
+ship. Its 0.58 was already House.

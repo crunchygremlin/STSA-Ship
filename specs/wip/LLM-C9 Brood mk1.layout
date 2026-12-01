@@ -1,0 +1,86 @@
+# LLM-C9 Brood mk1 - Klingon carrier, group key ~35,000
+#
+# The Hive's hull and hangar set, a rung and a half later.  This is the "old hull,
+# new tech" ship: the C9 hull chain (11,280) and the whole carrier branch
+# (FighterTheory, BattleRaiders, Shuttlebay_5x9, crusier_dock - 11,300) are already
+# bought at G11a, so the Brood adds no hull and no hangar node.  What it adds is
+# bought anyway by the groups either side of it: the Mk2 heavy photon (5,860, the
+# Vanguard's own step) and organic crystal armour (9,150, the Talon's).
+#
+# The point of the rung is the wing.  A 6x12 cruiser dock takes a cruiser up to
+# 390 cells, which a SuQ'Jagh (280) fits and a D1 Raptor does not - so the hangar
+# that launches an 8x10 fighter at G11a launches a full cruiser at G13d.  Four
+# Mk2 heavy tubes, a tri-tube bay and the canopy give the tender its own teeth;
+# it should not need the wing to save it.
+Name: LLM-C9 Brood mk1
+Hull: Klingon/Kling_C9Warblood
+Role: carrier
+Style: Klingon
+Combat: Artillery
+Fill: Kli_Organic_cristal_Small NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+D crusier_dock
+B Shuttlebay_5x9
+F FighterBay
+r Raider_Bay
+T Kling_HeavyPhotonTorpedoMk2
+t Kling_TriTorpedoMk1
+C Kli_CanopyShield
+S Kli_ArmoredShield4x4
+P LaserCannon
+p PowerSolar
+E CombatEngine_2x1
+
+blocks:
+# --- two Mk2 heavy photon tubes in the bow, either side of the centreline
+T 22-24 1-7
+T 26-28 1-7
+# --- command
+c 23 8
+s 24-25 8
+# --- the dock, on the centreline spine
+D 21-26 17-28
+# --- wing battery: a Mk2 tube outboard, then raider bay and shuttlebay inboard
+T 6-8 26-32
+r 9-11 28-32
+B 7-12 33-38
+F 14-16 28-31
+F 14-16 33-36
+T 41-43 27-33
+r 38-40 28-32
+B 35-40 33-38
+F 32-34 28-31
+# --- tri-tube bays either side of the dock
+# (the dock occupies the spine from y17 to y28, so these sit above it)
+t 17-18 27-29
+t 30-31 27-29
+# --- canopy shields in the tender middle
+C 17-19 36-41
+C 28-30 36-41
+# --- shield spine
+S 21-24 32-35
+S 25-28 32-35
+# --- point defence on the flanks
+P 10 39
+P 12 39
+P 38 39
+P 40 39
+# --- nacelles, end to end
+E 3-4 25-42
+E 3-4 43-54
+E 44-45 25-42
+E 44-45 43-46
+E 45-46 47-54
+# --- stern engine block
+E 20-21 43
+E 22-23 43
+E 24-25 43
+E 26-27 43
+E 28-29 43
+E 20-21 44-46
+E 22-23 44-46
+E 26-27 44-46
+E 28-29 44-46

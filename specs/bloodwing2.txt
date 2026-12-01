@@ -1,0 +1,4 @@
+# The Fek'Lhr hull reused a rung later, with the Mk2 tri-tube bay already on the line.
+LLM-Fek'Lhr Bloodwing mk2|LLM-Qeh'Ral Ironclad mk1|oldhull-bloodwing2-r25870
+LLM-Qeh'Ral Ironclad mk1|LLM-Fek'Lhr Bloodwing mk2|oldhull-bloodwing2-r25870-r
+LLM-Fek'Lhr Bloodwing mk2|LLM-Fek'Lhr Bloodwing mk1|oldhull-bloodwing2-r21310

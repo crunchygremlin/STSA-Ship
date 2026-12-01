@@ -1,0 +1,17 @@
+# step 9: budget 380, defender Kulrathi
+KL 009 Kling_D10Riskadh MissileLaunche Art|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Art|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Art|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Art|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Sho|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Sho|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Sho|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_D10Riskadh MissileLaunche Sho|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Art|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Art|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Art|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Art|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Sho|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Sho|DF Kulrat 009 Claw MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Sho|DF Kulrat 009 Talon MissileLaunche Art|s009
+KL 009 Kling_Kvek MissileLaunche Sho|DF Kulrat 009 Talon MissileLaunche Art|s009

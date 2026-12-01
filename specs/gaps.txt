@@ -1,0 +1,39 @@
+# The seven intermediates added 2026-11-30, each against the group before it and
+# the group after it, both directions.  A win against the cheaper neighbour and a
+# loss against the dearer one is the expected shape; anything else is the finding.
+#
+# G0b STING (970)
+LLM-D12 Sting mk1|LLM-B'rel Ember mk1|gap-sting-r0
+LLM-B'rel Ember mk1|LLM-D12 Sting mk1|gap-sting-r0-r
+LLM-D12 Sting mk1|LLM-Riskadh Sabre mk1|gap-sting-r1080
+LLM-Riskadh Sabre mk1|LLM-D12 Sting mk1|gap-sting-r1080-r
+# G4b ROOK (2,620)
+LLM-SuQ'Jagh Rook mk1|LLM-Plasma Bird mk4|gap-rook-r1700
+LLM-Plasma Bird mk4|LLM-SuQ'Jagh Rook mk1|gap-rook-r1700-r
+LLM-SuQ'Jagh Rook mk1|LLM-SuQ'Jagh Blaze mk1|gap-rook-r2970
+LLM-SuQ'Jagh Blaze mk1|LLM-SuQ'Jagh Rook mk1|gap-rook-r2970-r
+# G8b HARRIER (5,630)
+LLM-D7 Harrier mk1|LLM-D4 Predator mk1|gap-harrier-r4200
+LLM-D4 Predator mk1|LLM-D7 Harrier mk1|gap-harrier-r4200-r
+LLM-D7 Harrier mk1|LLM-Plasma Bird mk2|gap-harrier-r5920
+LLM-Plasma Bird mk2|LLM-D7 Harrier mk1|gap-harrier-r5920-r
+# G10a SENTINEL (8,190)
+LLM-D7 Sentinel mk1|LLM-K'vort mk1|gap-sentinel-r6320
+LLM-K'vort mk1|LLM-D7 Sentinel mk1|gap-sentinel-r6320-r
+LLM-D7 Sentinel mk1|LLM-D7 Anvil mk1|gap-sentinel-r8350
+LLM-D7 Anvil mk1|LLM-D7 Sentinel mk1|gap-sentinel-r8350-r
+# G10c AEGIS (10,760)
+LLM-D7 Aegis mk1|LLM-D7 Anvil mk1|gap-aegis-r8350
+LLM-D7 Anvil mk1|LLM-D7 Aegis mk1|gap-aegis-r8350-r
+LLM-D7 Aegis mk1|LLM-D7 Hammer mk1|gap-aegis-r11210
+LLM-D7 Hammer mk1|LLM-D7 Aegis mk1|gap-aegis-r11210-r
+# G11b WARDEN (16,360)
+LLM-Kron Warden mk1|LLM-D7 Hammer mk1|gap-warden-r11210
+LLM-D7 Hammer mk1|LLM-Kron Warden mk1|gap-warden-r11210-r
+LLM-Kron Warden mk1|LLM-Kron Warhammer mk1|gap-warden-r18850
+LLM-Kron Warhammer mk1|LLM-Kron Warden mk1|gap-warden-r18850-r
+# G13c VANGUARD (31,730)
+LLM-Qeh'Ral Vanguard mk1|LLM-Qeh'Ral Ironclad mk1|gap-vanguard-r25870
+LLM-Qeh'Ral Ironclad mk1|LLM-Qeh'Ral Vanguard mk1|gap-vanguard-r25870-r
+LLM-Qeh'Ral Vanguard mk1|LLM-Qeh'Ral Iron Talon mk1|gap-vanguard-r43690
+LLM-Qeh'Ral Iron Talon mk1|LLM-Qeh'Ral Vanguard mk1|gap-vanguard-r43690-r

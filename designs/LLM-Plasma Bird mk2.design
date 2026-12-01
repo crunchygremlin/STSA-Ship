@@ -1,0 +1,45 @@
+Version=1
+Name=LLM-Plasma Bird mk2
+Hull=Klingon/Kling_D12Brel
+Role=corvette
+ModName=Star Trek
+Style=Klingon
+Size=10,9
+GridCenter=5,5
+DefaultAIState=DoNothing
+DefaultCombatState=ShortRange
+ShipCategory=Unclassified
+HangarDesignation=General
+IsShipyard=false
+IsOrbitalDefense=false
+IsCarrierOnly=false
+# Maps module UIDs to Index, first UID has index 0
+ModuleUIDs=NuclearReactorMed;PowerSolar;CombatEngine_2x1;Sensor1x2;Cockpit;Plasma_Thrower_Blue;Kli_Fighter_Shield;OrdnanceLockerSmall;BasicFuelCell;Kli_SteelArmorSmall
+Modules=27
+4,0;0;2,2
+4,2;1
+5,2;1
+4,4;1
+5,4;1
+2,7;2;2,1
+2,6;1
+2,5;3;2,1
+4,5;4
+0,4;5;2,2
+0,3;1
+8,4;5;2,2
+9,3;1
+5,5;6
+6,5;7
+7,5;7
+3,6;7
+4,6;7
+5,6;7
+6,6;7
+7,6;7
+0,2;7
+9,2;8
+4,3;8
+5,3;8
+1,6;9
+8,6;9

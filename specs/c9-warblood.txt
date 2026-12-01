@@ -1,0 +1,24 @@
+# LLM C9 Warblood Rampage mk1 (rung 11,280, 1,124 cells) against what the mod has.
+# Every pair flies both directions; the tag carries the rung and the opponent's
+# era-scan bill.
+#
+# era-scan bills 9,810-13,660, but tech-line rungs are 1,850-3,210 (Leviathan mk2
+# is a 1,850-rung design with nine dead modules), so these are floor tests, not
+# peer tests. Read the rung column from tools/aar.py, not the tag.
+LLM-C9 Warblood Rampage mk1|Romulan-Rom-Hveik mk2|c9-bill12770
+Romulan-Rom-Hveik mk2|LLM-C9 Warblood Rampage mk1|c9-bill12770-r
+LLM-C9 Warblood Rampage mk1|dominion LIGHT CRUISER MK1|c9-bill13660
+dominion LIGHT CRUISER MK1|LLM-C9 Warblood Rampage mk1|c9-bill13660-r
+LLM-C9 Warblood Rampage mk1|Leviathan mk2|c9-bill9810
+Leviathan mk2|LLM-C9 Warblood Rampage mk1|c9-bill9810-r
+# Same hull, the mod's own C9. Tech-line rung 12,150/28,350 against our 11,280
+# (bills 147,540/239,730 against 119,330) - the mk1 is a near-peer, not 7x.
+LLM-C9 Warblood Rampage mk1|C9Warblood mk1|c9-stockC9-81540
+C9Warblood mk1|LLM-C9 Warblood Rampage mk1|c9-stockC9-81540-r
+LLM-C9 Warblood Rampage mk1|C9Warblood mk2|c9-stockC9mk2-128731
+C9Warblood mk2|LLM-C9 Warblood Rampage mk1|c9-stockC9mk2-128731-r
+# The mod's battleships, all far dearer: a scaling check, not a fair fight.
+LLM-C9 Warblood Rampage mk1|BirdOfDeath mk4|c9-bod4-97341
+BirdOfDeath mk4|LLM-C9 Warblood Rampage mk1|c9-bod4-97341-r
+LLM-C9 Warblood Rampage mk1|Kulrathi-Protector MK1|c9-protector-71961
+Kulrathi-Protector MK1|LLM-C9 Warblood Rampage mk1|c9-protector-71961-r

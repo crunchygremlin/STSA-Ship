@@ -1,0 +1,14 @@
+# LLM Negh'Var Warbringer mk1 (rung 23,781), the top of the Klingon line.
+LLM-Negh'Var Warbringer mk1|Terran-Dreadnought  ARTILERY MK2D|neg-22600
+Terran-Dreadnought  ARTILERY MK2D|LLM-Negh'Var Warbringer mk1|neg-22600-r
+LLM-Negh'Var Warbringer mk1|Aferka MK3|neg-22910a
+Aferka MK3|LLM-Negh'Var Warbringer mk1|neg-22910a-r
+LLM-Negh'Var Warbringer mk1|Terran-BattleCruiser MK3 TYPE 2|neg-22910b
+Terran-BattleCruiser MK3 TYPE 2|LLM-Negh'Var Warbringer mk1|neg-22910b-r
+LLM-Negh'Var Warbringer mk1|Draylok-Warbird mk4|neg-22910d
+Draylok-Warbird mk4|LLM-Negh'Var Warbringer mk1|neg-22910d-r
+# the mod's own flagships, both priced 28,350 by warpcore_5x5
+LLM-Negh'Var Warbringer mk1|NeghVar mk1|neg-28350
+NeghVar mk1|LLM-Negh'Var Warbringer mk1|neg-28350-r
+LLM-Negh'Var Warbringer mk1|Qeh'Ral Class carrier mk2|neg-28350q
+Qeh'Ral Class carrier mk2|LLM-Negh'Var Warbringer mk1|neg-28350q-r

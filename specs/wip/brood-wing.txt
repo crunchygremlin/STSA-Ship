@@ -1,0 +1,4 @@
+# Does the arena honour a stronger fighter wing?  Same Brood, three wings.
+LLM-C9 Brood mk1|LLM-Qeh'Ral Iron Talon mk1|wing-d1|D1 Raptor mk3
+LLM-C9 Brood mk1|LLM-Qeh'Ral Iron Talon mk1|wing-fang8|Fang Fighte mk8
+LLM-C9 Brood mk1|LLM-Qeh'Ral Iron Talon mk1|wing-fang6|Fang Fighte mk6

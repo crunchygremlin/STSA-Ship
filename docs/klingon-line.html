@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klingon line — the roster</title>
+<meta name="description" content="The hand-built Klingon ship line for Star Trek: Shattered Alliance StarDrive: weapons, research rung, flight record and a download for every design.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<style>
+:root{
+  --bg:#05080f; --panel:#0b1220; --panel-2:#0e1728; --line:#1b2a42; --line-soft:#152236;
+  --ink:#dce8f7; --muted:#7f93ad; --cyan:#6ee7ff; --cyan-dim:#2a7f96;
+  --amber:#fbbf24; --red:#fb7185; --green:#4ade80; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--cyan); text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.84em; color:#b9d5ef; background:#0c1728;
+  border:1px solid var(--line-soft); border-radius:4px; padding:.05em .3em}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+header.hero{border-bottom:1px solid var(--line); background:
+  radial-gradient(900px 380px at 12% -10%, rgba(110,231,255,.16), transparent 70%),
+  radial-gradient(700px 320px at 92% 0%, rgba(157,110,255,.14), transparent 70%),
+  linear-gradient(180deg,#070d18,#05080f)}
+.hero-inner{padding:56px 0 34px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cyan); opacity:.85; margin:0 0 12px}
+h1{font-size:clamp(30px,4.6vw,50px); line-height:1.06; margin:0; letter-spacing:-.02em; font-weight:750}
+h1 .accent{background:linear-gradient(100deg,#6ee7ff,#9d7bff 60%,#f0abfc);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:70ch; color:#a9bdd6; font-size:16.5px; margin:16px 0 20px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-family:var(--mono); font-size:12px; color:#a9c6e2; background:#0a1422;
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px; white-space:nowrap}
+main{padding:40px 0 30px}
+section{margin:0 0 44px}
+h2{font-size:22px; margin:0 0 4px; font-weight:680; letter-spacing:-.01em}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 18px; max-width:80ch}
+table.roster{width:100%; border-collapse:collapse; font-size:13.5px}
+table.roster th{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  text-align:left; font-weight:600; padding:0 10px 8px; border-bottom:1px solid var(--line)}
+table.roster td{padding:12px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+table.roster tr:hover td{background:#0a1322}
+.ship{font-size:15px; font-weight:640; white-space:nowrap}
+.ship a{color:#e8f4ff}
+.ship .dn{display:block; font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px}
+.num{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:12.5px; color:#bfd4e9}
+.rung{font-variant-numeric:tabular-nums; font-family:var(--mono); color:var(--amber); font-weight:600}
+.muted{color:var(--muted)}
+.gun{display:block; margin:0 0 3px; line-height:1.45}
+.gun b{color:#cfe4f7}
+.gl{color:var(--muted); font-size:11.5px; margin-left:6px}
+.rec{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; white-space:nowrap}
+.rec .w{color:var(--green)} .rec .d{color:var(--muted)} .rec .l{color:var(--red)}
+.rec .pct{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.note{color:#a9bdd6; font-size:12.5px; line-height:1.5}
+.warn{color:var(--amber)}
+.box{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line);
+  border-radius:14px; padding:16px 20px; margin:0 0 14px}
+.box h3{margin:0 0 8px; font-size:15px}
+.box p{margin:0 0 8px; color:#9db2cb; font-size:13.5px}
+.box ol{margin:0; padding-left:20px; color:#9db2cb; font-size:13.5px}
+.box li{margin:0 0 5px}
+footer{border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; padding:22px 0 40px}
+@media (max-width:900px){table.roster{font-size:12.5px} .note{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hero-inner">
+  <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
+  <h1>Klingon line <span class="accent">&#8212; the roster</span></h1>
+  <p class="lede">Every ship built for the Klingon line, from the rung-0 turret boat to the
+  23,781-point Negh'Var. Each row carries the guns it actually mounts, the research it actually
+  costs, the record from its flights, and a download of the <code>.design</code> file.</p>
+  <div class="chips">
+    <span class="chip">34 designs</span>
+    <span class="chip">9 from the cruiser rung up</span>
+    <span class="chip">360 flights scored</span>
+    <span class="chip">174W &#183; 62D &#183; 124L</span>
+    <span class="chip">built 2026-11-29/30</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Ships, by research rung</h2>
+<p class="sec-note">Rung is the price of the design, not of the hull: the deepest tech in the
+hull's closure plus every module it mounts, each paid once
+(<code>design-bill.py</code>). Record is W/D/L on the last sample's <code>HealthPercent</code>
+of each flight, a margin inside &#177;5% counting as a draw; only flights of that ship's
+last flight batch are counted, and only its most-flown duration &#8212; a 10&#160;s probe is never
+scored as a win. Mirror duels (the Plasma Birds against each other) are included, because
+they are the fights those ships actually had.</p>
+<table class="roster">
+<thead><tr><th>Ship</th><th>Rung / role</th><th>Hull points</th><th>Armament</th>
+<th>Record</th><th>Character</th></tr></thead>
+<tbody>
+<tr>
+<td class="ship"><a href="designs/LLM-B%27rel%20Ember%20mk1.design" download>LLM-B&#x27;rel Ember mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 29 modules</span></td>
+<td><span class="rung">0</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">20.2k<div class="muted" style="font-size:11.5px">726 STL</div></td>
+<td><span class="gun"><b>5&#215;</b> <code>LaserBeamTurret2x2</code><span class="gl">turret &#183; 90&#176; &#183; 3,500 rng</span></span></td>
+<td><span class="rec"><span class="w">1W</span> <span class="d">0D</span> <span class="l">5L</span><span class="pct">17% win &#183; 6 flights at 90&#160;s &#183; 18 flown in all</span></span><div class="muted" style="font-size:11.5px">31.7k dealt / 47.1k taken</div></td>
+<td class="note">Turret boat and the only ship here that costs nothing: five 90&#176; laser turrets rebuilt onto radius-3 reactors after the first build came out with Thrust 0. Flown as a probe hull, and it lost most of those.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D12%20Buckler%20mk1.design" download>LLM-D12 Buckler mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 38 modules</span></td>
+<td><span class="rung">350</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">26.4k<div class="muted" style="font-size:11.5px">554 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>LaserBeamTurret2x2</code><span class="gl">turret &#183; 90&#176; &#183; 3,500 rng</span></span></td>
+<td><span class="rec"><span class="w">4W</span> <span class="d">0D</span> <span class="l">0L</span><span class="pct">100% win &#183; 4 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">39.0k dealt / 4.5k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Riskadh%20Sabre%20mk1.design" download>LLM-Riskadh Sabre mk1</a>
+  <span class="dn">Klingon/Kling_D10Riskadh &#183; 48 modules</span></td>
+<td><span class="rung">380</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">117.8k<div class="muted" style="font-size:11.5px">371 STL</div></td>
+<td><span class="gun"><b>3&#215;</b> <code>Kling_DisruptorBeamMk1</code><span class="gl">beam &#183; 15&#176; &#183; 5,400 rng</span></span><span class="gun"><b>6&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>3&#215;</b> <code>MissileLauncher1x3</code><span class="gl">torpedo &#183; 15&#176; &#183; 13,000 rng</span></span></td>
+<td><span class="rec"><span class="w">12W</span> <span class="d">0D</span> <span class="l">0L</span><span class="pct">100% win &#183; 12 flights at 90&#160;s &#183; 18 flown in all</span></span><div class="muted" style="font-size:11.5px">341.3k dealt / 124.6k taken</div></td>
+<td class="note">Bow-runner. Three 15&#176; disruptor beams and three 13,000-range missile racks all point forward; nothing on it can answer a stern attack.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D12%20Rampart%20mk1.design" download>LLM-D12 Rampart mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 44 modules</span></td>
+<td><span class="rung">450</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">19.9k<div class="muted" style="font-size:11.5px">548 STL</div></td>
+<td><span class="gun"><b>1&#215;</b> <code>LaserBeamTurret2x2</code><span class="gl">turret &#183; 90&#176; &#183; 3,500 rng</span></span></td>
+<td><span class="rec"><span class="w">1W</span> <span class="d">1D</span> <span class="l">2L</span><span class="pct">25% win &#183; 4 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">11.5k dealt / 27.1k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D12%20Flak%20mk1.design" download>LLM-D12 Flak mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 44 modules</span></td>
+<td><span class="rung">520</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">21.2k<div class="muted" style="font-size:11.5px">586 STL</div></td>
+<td><span class="gun"><b>6&#215;</b> <code>LaserCannon</code><span class="gl">cannon &#183; 90&#176; &#183; 3,200 rng</span></span><span class="gun"><b>1&#215;</b> <code>LaserBeamTurret2x2</code><span class="gl">turret &#183; 90&#176; &#183; 3,500 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">1D</span> <span class="l">3L</span><span class="pct">0% win &#183; 4 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">12.3k dealt / 28.2k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D12%20Sting%20mk1.design" download>LLM-D12 Sting mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 31 modules</span></td>
+<td><span class="rung">560</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">29.4k<div class="muted" style="font-size:11.5px">825 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>1&#215;</b> <code>Kling_PhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 4,500 rng</span></span></td>
+<td><span class="rec"><span class="w">2W</span> <span class="d">0D</span> <span class="l">4L</span><span class="pct">33% win &#183; 6 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">22.8k dealt / 57.1k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Komo%20Val%20Torch%20mk1.design" download>LLM-Komo Val Torch mk1</a>
+  <span class="dn">Klingon/Kling_L24KomoVal &#183; 59 modules</span></td>
+<td><span class="rung">600</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">156.0k<div class="muted" style="font-size:11.5px">653 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_PhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 4,500 rng</span></span></td>
+<td><span class="rec"><span class="w">11W</span> <span class="d">1D</span> <span class="l">0L</span><span class="pct">92% win &#183; 12 flights at 90&#160;s &#183; 16 flown in all</span></span><div class="muted" style="font-size:11.5px">854.0k dealt / 107.5k taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">Cheap photon frigate on a corvette hull: four 180&#176; photon tubes are the whole ship, so it fights at 4,500 and not before.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Plasma%20Bird%20mk4.design" download>LLM-Plasma Bird mk4</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 32 modules</span></td>
+<td><span class="rung">890</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">14.3k<div class="muted" style="font-size:11.5px">1,131 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Plasma_Thrower_Red</code><span class="gl">cannon &#183; 120&#176; &#183; 1,400 rng</span></span></td>
+<td><span class="rec"><span class="w">1W</span> <span class="d">0D</span> <span class="l">7L</span><span class="pct">12% win &#183; 8 flights at 10&#8211;60&#160;s</span></span><div class="muted" style="font-size:11.5px">87.4k dealt / 244.3k taken</div></td>
+<td class="note">The red-plasma variant, kept for comparison: 1,400 reach for 1,800 dps. The cheapest plasma thrower and the least useful one.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D10Riskadh%20Legion%20mk1.design" download>LLM-D10Riskadh Legion mk1</a>
+  <span class="dn">Klingon/Kling_D10Riskadh &#183; 145 modules</span></td>
+<td><span class="rung">1,100</span><div class="muted" style="font-size:11px">
+  troopShip</div></td>
+<td class="note">116.9k<div class="muted" style="font-size:11.5px">390 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>LaserBeamTurret2x2</code><span class="gl">turret &#183; 90&#176; &#183; 3,500 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">0D</span> <span class="l">2L</span><span class="pct">0% win &#183; 2 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">7.0k dealt / 132.1k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-SuQ%27Jagh%20Blaze%20mk1.design" download>LLM-SuQ&#x27;Jagh Blaze mk1</a>
+  <span class="dn">Klingon/Kling_SuQJagh &#183; 140 modules</span></td>
+<td><span class="rung">1,280</span><div class="muted" style="font-size:11px">
+  cruiser</div></td>
+<td class="note">217.1k<div class="muted" style="font-size:11.5px">839 STL</div></td>
+<td><span class="gun"><b>8&#215;</b> <code>Plasma_Thrower_Red</code><span class="gl">cannon &#183; 120&#176; &#183; 1,400 rng</span></span><span class="gun"><b>2&#215;</b> <code>auto_turets_mk2</code><span class="gl">turret &#183; 180&#176; &#183; 6,500 rng</span></span></td>
+<td><span class="rec"><span class="w">4W</span> <span class="d">0D</span> <span class="l">2L</span><span class="pct">67% win &#183; 6 flights at 90&#160;s &#183; 16 flown in all</span></span><div class="muted" style="font-size:11.5px">467.9k dealt / 629.2k taken</div></td>
+<td class="note">Knife-fighter. Eight red plasma throwers and two flak turrets; it wins only against something that closes to 1,400.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-SuQ%27Jagh%20Rook%20mk1.design" download>LLM-SuQ&#x27;Jagh Rook mk1</a>
+  <span class="dn">Klingon/Kling_SuQJagh &#183; 228 modules</span></td>
+<td><span class="rung">1,280</span><div class="muted" style="font-size:11px">
+  cruiser</div></td>
+<td class="note">246.4k<div class="muted" style="font-size:11.5px">466 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>LRMmk1</code><span class="gl">missile &#183; 120&#176; &#183; 13,000 rng</span></span><span class="gun"><b>1&#215;</b> <code>Kling_PhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 4,500 rng</span></span></td>
+<td><span class="rec"><span class="w">5W</span> <span class="d">0D</span> <span class="l">3L</span><span class="pct">62% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">386.3k dealt / 633.6k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-B%27rel%20mk1.design" download>LLM-B&#x27;rel mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 32 modules</span></td>
+<td><span class="rung">2,630</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">14.4k<div class="muted" style="font-size:11.5px">1,057 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Plasma_Thrower_Purple</code><span class="gl">cannon &#183; 180&#176; &#183; 1,300 rng</span></span></td>
+<td><span class="rec"><span class="w">17W</span> <span class="d">0D</span> <span class="l">7L</span><span class="pct">71% win &#183; 24 flights at 90&#160;s</span></span><div class="muted" style="font-size:11.5px">673.4k dealt / 485.0k taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">The original plasma bird: two purple throwers, 1,057 STL. Fast enough to choose the range, which is the only way plasma works.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Plasma%20Bird%20mk3.design" download>LLM-Plasma Bird mk3</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 32 modules</span></td>
+<td><span class="rung">2,630</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">14.4k<div class="muted" style="font-size:11.5px">1,098 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Plasma_Thrower_Purple</code><span class="gl">cannon &#183; 180&#176; &#183; 1,300 rng</span></span></td>
+<td><span class="rec"><span class="w">2W</span> <span class="d">2D</span> <span class="l">0L</span><span class="pct">50% win &#183; 4 flights at 10&#160;s</span></span><div class="muted" style="font-size:11.5px">61.0k dealt / 58.8k taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">Same hull as mk1 with purple throwers and more armour; the middle of the plasma argument, and it drew with mk1 in their short tests.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D4%20Missile%20Bird%20mk1.design" download>LLM-D4 Missile Bird mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 32 modules</span></td>
+<td><span class="rung">3,200</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">15.2k<div class="muted" style="font-size:11.5px">1,082 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>MRM mk1</code><span class="gl">missile &#183; 90&#176; &#183; 5,000 rng</span></span></td>
+<td><span class="rec"><span class="w">4W</span> <span class="d">0D</span> <span class="l">8L</span><span class="pct">33% win &#183; 12 flights at 90&#160;s &#183; 13 flown in all</span></span><div class="muted" style="font-size:11.5px">122.9k dealt / 473.3k taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">First Klingon missile boat. Two 90&#176; MRM racks at 5,000 range: beats cannon ships, loses to anything with torpedoes.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D4%20Predator%20mk1.design" download>LLM-D4 Predator mk1</a>
+  <span class="dn">Klingon/Kling_D4Predator &#183; 59 modules</span></td>
+<td><span class="rung">3,200</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">53.7k<div class="muted" style="font-size:11.5px">545 STL</div></td>
+<td><span class="gun"><b>1&#215;</b> <code>Kling_DisruptorBeamMk1</code><span class="gl">beam &#183; 15&#176; &#183; 5,400 rng</span></span><span class="gun"><b>2&#215;</b> <code>MRM mk1</code><span class="gl">missile &#183; 90&#176; &#183; 5,000 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">0D</span> <span class="l">24L</span><span class="pct">0% win &#183; 24 flights at 90&#160;s &#183; 28 flown in all</span></span><div class="muted" style="font-size:11.5px">264.4k dealt / 2.2M taken</div></td>
+<td class="note">The D4 hull with a 15&#176; disruptor beam and a pair of MRM racks. Built to test the walk's own rung and did not survive it.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20Anvil%20mk1.design" download>LLM-D7 Anvil mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 160 modules</span></td>
+<td><span class="rung">4,780</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">255.3k<div class="muted" style="font-size:11.5px">763 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>3&#215;</b> <code>Kling_PhotonTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 7,200 rng</span></span><span class="gun"><b>1&#215;</b> <code>auto_turets_mk2</code><span class="gl">turret &#183; 180&#176; &#183; 6,500 rng</span></span></td>
+<td><span class="rec"><span class="w">8W</span> <span class="d">0D</span> <span class="l">0L</span><span class="pct">100% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">2.7M dealt / 692.4k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20Hammer%20mk1.design" download>LLM-D7 Hammer mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 115 modules</span></td>
+<td><span class="rung">4,780</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">296.7k<div class="muted" style="font-size:11.5px">662 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>torpedo_bomb_mk1</code><span class="gl">torpedo &#183; 30&#176; &#183; 7,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>auto_turets_mk2</code><span class="gl">turret &#183; 180&#176; &#183; 6,500 rng</span></span></td>
+<td><span class="rec"><span class="w">5W</span> <span class="d">2D</span> <span class="l">3L</span><span class="pct">50% win &#183; 10 flights at 60&#160;s &#183; 16 flown in all</span></span><div class="muted" style="font-size:11.5px">20.8M dealt / 2.4M taken</div></td>
+<td class="note">Four 30&#176; bomb tubes in the wide body, after the first build hung them off the narrow top where no reactor reached and they never fired. Six wins from six once the power was fixed.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20K%27tinga%20mk1.design" download>LLM-D7 K&#x27;tinga mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 185 modules</span></td>
+<td><span class="rung">4,780</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">216.2k<div class="muted" style="font-size:11.5px">537 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_PhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 4,500 rng</span></span></td>
+<td><span class="rec"><span class="w">2W</span> <span class="d">0D</span> <span class="l">10L</span><span class="pct">17% win &#183; 12 flights at 90&#160;s</span></span><div class="muted" style="font-size:11.5px">875.8k dealt / 3.0M taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">Photon frigate: two 180&#176; photon tubes and four cannon. The tubes land, the cannon rarely do.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Kron%20Warhammer%20mk1.design" download>LLM-Kron Warhammer mk1</a>
+  <span class="dn">Klingon/Kling_Kron &#183; 337 modules</span></td>
+<td><span class="rung">4,950</span><div class="muted" style="font-size:11px">
+  battleship</div></td>
+<td class="note">843.3k<div class="muted" style="font-size:11.5px">596 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Klingon_kenetic_disrupter</code><span class="gl">beam &#183; 60&#176; &#183; 10,800 rng</span></span><span class="gun"><b>6&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>8&#215;</b> <code>torpedo_bomb_mk1</code><span class="gl">torpedo &#183; 30&#176; &#183; 7,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>auto_turets_mk2</code><span class="gl">turret &#183; 180&#176; &#183; 6,500 rng</span></span></td>
+<td><span class="rec"><span class="w">6W</span> <span class="d">0D</span> <span class="l">4L</span><span class="pct">60% win &#183; 10 flights at 21&#8211;60&#160;s</span></span><div class="muted" style="font-size:11.5px">3.7M dealt / 6.8M taken</div></td>
+<td class="note">Battleship built at the 4,780 hull: eight bomb tubes in two broadsides, two 60&#176; kinetic disrupters, six cannon and two flak. Undefeated at its bill.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20Harrier%20mk1.design" download>LLM-D7 Harrier mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 205 modules</span></td>
+<td><span class="rung">5,480</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">94.8k<div class="muted" style="font-size:11.5px">824 STL</div></td>
+<td><span class="gun"><b>3&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">8D</span> <span class="l">0L</span><span class="pct">0% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">&#8212; dealt / &#8212; taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20Sentinel%20mk1.design" download>LLM-D7 Sentinel mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 191 modules</span></td>
+<td><span class="rung">5,480</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">244.4k<div class="muted" style="font-size:11.5px">268 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">4W</span> <span class="d">0D</span> <span class="l">4L</span><span class="pct">50% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">2.4M dealt / 1.8M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Kron%20Warden%20mk1.design" download>LLM-Kron Warden mk1</a>
+  <span class="dn">Klingon/Kling_Kron &#183; 557 modules</span></td>
+<td><span class="rung">5,480</span><div class="muted" style="font-size:11px">
+  battleship</div></td>
+<td class="note">668.5k<div class="muted" style="font-size:11.5px">218 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Klingon_kenetic_disrupter</code><span class="gl">beam &#183; 60&#176; &#183; 10,800 rng</span></span><span class="gun"><b>2&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_HeavyPhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 10,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">7W</span> <span class="d">1D</span> <span class="l">0L</span><span class="pct">88% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">8.4M dealt / 2.9M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-K%27vort%20mk1.design" download>LLM-K&#x27;vort mk1</a>
+  <span class="dn">Klingon/Kling_Kvort &#183; 180 modules</span></td>
+<td><span class="rung">5,510</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">168.9k<div class="muted" style="font-size:11.5px">588 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Plasma_Thrower_Blue</code><span class="gl">cannon &#183; 180&#176; &#183; 900 rng</span></span></td>
+<td><span class="rec"><span class="w">8W</span> <span class="d">0D</span> <span class="l">4L</span><span class="pct">67% win &#183; 12 flights at 90&#160;s &#183; 16 flown in all</span></span><div class="muted" style="font-size:11.5px">1.7M dealt / 1.6M taken</div></td>
+<td class="note">Four 180&#176; blue plasma throwers on a frigate. 900 reach means the target has to come to it.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Plasma%20Bird%20mk1.design" download>LLM-Plasma Bird mk1</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 32 modules</span></td>
+<td><span class="rung">5,510</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">14.5k<div class="muted" style="font-size:11.5px">1,037 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Plasma_Thrower_Blue</code><span class="gl">cannon &#183; 180&#176; &#183; 900 rng</span></span></td>
+<td><span class="rec"><span class="w">10W</span> <span class="d">0D</span> <span class="l">2L</span><span class="pct">83% win &#183; 12 flights at 27&#160;s &#183; 31 flown in all</span></span><div class="muted" style="font-size:11.5px">179.3k dealt / 182.5k taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">The engine test that became a ship: five 2x1 combat engines give 1,037 STL on a 32-module corvette, and eight ordnance lockers give 336 shots. Most of its flights were against its own mk2&#8211;mk4, which is what made it the reference.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Plasma%20Bird%20mk2.design" download>LLM-Plasma Bird mk2</a>
+  <span class="dn">Klingon/Kling_D12Brel &#183; 27 modules</span></td>
+<td><span class="rung">5,510</span><div class="muted" style="font-size:11px">
+  corvette</div></td>
+<td class="note">12.4k<div class="muted" style="font-size:11.5px">237 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Plasma_Thrower_Blue</code><span class="gl">cannon &#183; 180&#176; &#183; 900 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">6D</span> <span class="l">3L</span><span class="pct">0% win &#183; 9 flights at 10&#8211;60&#160;s</span></span><div class="muted" style="font-size:11.5px">72.1k dealt / 66.9k taken</div></td>
+<td class="note">The control: one engine instead of five, 237 STL. It out-damaged mk1 slightly while losing their head-to-heads, which is why speed is not a win condition on this page.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Fek%27Lhr%20Bloodwing%20mk1.design" download>LLM-Fek&#x27;Lhr Bloodwing mk1</a>
+  <span class="dn">Klingon/Kling_FekLhr &#183; 290 modules</span></td>
+<td><span class="rung">6,600</span><div class="muted" style="font-size:11px">
+  cruiser</div></td>
+<td class="note">418.0k<div class="muted" style="font-size:11.5px">453 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Klingon_kenetic_disrupter</code><span class="gl">beam &#183; 60&#176; &#183; 10,800 rng</span></span><span class="gun"><b>2&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_HeavyPhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 10,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">12W</span> <span class="d">4D</span> <span class="l">12L</span><span class="pct">43% win &#183; 28 flights at 90&#160;s &#183; 29 flown in all</span></span><div class="muted" style="font-size:11.5px">17.9M dealt / 5.6M taken</div></td>
+<td class="note">The cruiser rung, and the only capital that cannot armour up: at a 6,600 hull every better plate in the tree is priced above it, so the hull itself is the hit pool. Four tri-torpedo tubes plus two 60&#176; beams.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-D7%20Aegis%20mk1.design" download>LLM-D7 Aegis mk1</a>
+  <span class="dn">Klingon/Kling_D7Ktinga &#183; 186 modules</span></td>
+<td><span class="rung">10,450</span><div class="muted" style="font-size:11px">
+  frigate</div></td>
+<td class="note">125.4k<div class="muted" style="font-size:11.5px">1,295 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>Kling_DisruptorCannonMk1</code><span class="gl">cannon &#183; 90&#176; &#183; 4,000 rng</span></span><span class="gun"><b>1&#215;</b> <code>auto_turets_mk1</code><span class="gl">turret &#183; 180&#176; &#183; 5,000 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">0D</span> <span class="l">8L</span><span class="pct">0% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">35.3k dealt / 8.2M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-C9%20Warblood%20Rampage%20mk1.design" download>LLM-C9 Warblood Rampage mk1</a>
+  <span class="dn">Klingon/Kling_C9Warblood &#183; 725 modules</span></td>
+<td><span class="rung">11,280</span><div class="muted" style="font-size:11px">
+  battleship</div></td>
+<td class="note">6.1M<div class="muted" style="font-size:11.5px">505 STL</div></td>
+<td><span class="gun"><b>6&#215;</b> <code>Klingon_kenetic_disrupter</code><span class="gl">beam &#183; 60&#176; &#183; 10,800 rng</span></span><span class="gun"><b>4&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_HeavyPhotonTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 11,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span><span class="gun"><b>4&#215;</b> <code>auto_turets_mk4</code><span class="gl">turret &#183; 180&#176; &#183; 7,000 rng</span></span></td>
+<td><span class="rec"><span class="w">24W</span> <span class="d">0D</span> <span class="l">4L</span><span class="pct">86% win &#183; 28 flights at 90&#160;s &#183; 31 flown in all</span></span><div class="muted" style="font-size:11.5px">40.7M dealt / 13.8M taken</div><div class="warn" style="font-size:11.5px">dead module: AdvAmplifier</div></td>
+<td class="note">Eight shields and a canopy over an organic-crystal filler: 1,124 cells at 100% fill, 6.1&#8211;8.1M hull points. Two heavy photon tubes and four tri-torpedoes, all 180&#176;. It loses only to the mod's own C9, which costs seven times its research. Carries one dead module still to be swapped.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-C9%20Hive%20mk1.design" download>LLM-C9 Hive mk1</a>
+  <span class="dn">Klingon/Kling_C9Warblood &#183; 926 modules</span></td>
+<td><span class="rung">11,710</span><div class="muted" style="font-size:11px">
+  carrier</div></td>
+<td class="note">1.1M<div class="muted" style="font-size:11.5px">407 STL</div></td>
+<td><span class="gun"><b>4&#215;</b> <code>LaserCannon</code><span class="gl">cannon &#183; 90&#176; &#183; 3,200 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">1D</span> <span class="l">1L</span><span class="pct">0% win &#183; 2 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">294.4k dealt / 10.8M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Fek%27Lhr%20Bloodwing%20mk2.design" download>LLM-Fek&#x27;Lhr Bloodwing mk2</a>
+  <span class="dn">Klingon/Kling_FekLhr &#183; 290 modules</span></td>
+<td><span class="rung">12,340</span><div class="muted" style="font-size:11px">
+  cruiser</div></td>
+<td class="note">394.6k<div class="muted" style="font-size:11.5px">405 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>Klingon_kenetic_disrupter</code><span class="gl">beam &#183; 60&#176; &#183; 10,800 rng</span></span><span class="gun"><b>2&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_TriTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 13,500 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">1W</span> <span class="d">2D</span> <span class="l">0L</span><span class="pct">33% win &#183; 3 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">1.2M dealt / 199.5k taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Qeh%27Ral%20Iron%20Talon%20mk1.design" download>LLM-Qeh&#x27;Ral Iron Talon mk1</a>
+  <span class="dn">Klingon/Kling_QehRal &#183; 863 modules</span></td>
+<td><span class="rung">14,781</span><div class="muted" style="font-size:11px">
+  capital</div></td>
+<td class="note">6.5M<div class="muted" style="font-size:11.5px">632 STL</div></td>
+<td><span class="gun"><b>3&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>6&#215;</b> <code>Kling_HeavyPhotonTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 11,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_TriTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 13,500 rng</span></span></td>
+<td><span class="rec"><span class="w">17W</span> <span class="d">3D</span> <span class="l">0L</span><span class="pct">85% win &#183; 20 flights at 90&#160;s &#183; 30 flown in all</span></span><div class="muted" style="font-size:11.5px">29.2M dealt / 1.6M taken</div></td>
+<td class="note">Capital on the 14,781 hull: six heavy photon tubes, two tri-torpedoes, three PD. 632 STL, which is fast for a capital and is why it wins by position rather than by mass.</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Qeh%27Ral%20Ironclad%20mk1.design" download>LLM-Qeh&#x27;Ral Ironclad mk1</a>
+  <span class="dn">Klingon/Kling_QehRal &#183; 895 modules</span></td>
+<td><span class="rung">14,781</span><div class="muted" style="font-size:11px">
+  capital</div></td>
+<td class="note">5.2M<div class="muted" style="font-size:11.5px">632 STL</div></td>
+<td><span class="gun"><b>3&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>6&#215;</b> <code>Kling_HeavyPhotonTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 10,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">6D</span> <span class="l">0L</span><span class="pct">0% win &#183; 6 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">425.9k dealt / 3.1M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Qeh%27Ral%20Vanguard%20mk1.design" download>LLM-Qeh&#x27;Ral Vanguard mk1</a>
+  <span class="dn">Klingon/Kling_QehRal &#183; 877 modules</span></td>
+<td><span class="rung">14,781</span><div class="muted" style="font-size:11px">
+  capital</div></td>
+<td class="note">5.1M<div class="muted" style="font-size:11.5px">594 STL</div></td>
+<td><span class="gun"><b>3&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>6&#215;</b> <code>Kling_HeavyPhotonTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 11,000 rng</span></span><span class="gun"><b>4&#215;</b> <code>Kling_TriTorpedoMk1</code><span class="gl">torpedo &#183; 180&#176; &#183; 12,600 rng</span></span></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">8D</span> <span class="l">0L</span><span class="pct">0% win &#183; 8 flights at 60&#160;s</span></span><div class="muted" style="font-size:11.5px">3.1M dealt / 2.0M taken</div></td>
+<td class="note">&#8212;</td>
+</tr>
+<tr>
+<td class="ship"><a href="designs/LLM-Negh%27Var%20Warbringer%20mk1.design" download>LLM-Negh&#x27;Var Warbringer mk1</a>
+  <span class="dn">Klingon/Kling_NeghVar &#183; 1282 modules</span></td>
+<td><span class="rung">23,781</span><div class="muted" style="font-size:11px">
+  capital</div></td>
+<td class="note">23.1M<div class="muted" style="font-size:11.5px">0.5 STL</div></td>
+<td><span class="gun"><b>2&#215;</b> <code>EnergyPDHeavy</code><span class="gl">point defence &#183; 120&#176; &#183; 4,000 rng</span></span><span class="gun"><b>10&#215;</b> <code>Kling_HeavyPhotonTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 11,000 rng</span></span><span class="gun"><b>2&#215;</b> <code>Kling_TriTorpedoMk2</code><span class="gl">torpedo &#183; 180&#176; &#183; 13,500 rng</span></span></td>
+<td><span class="rec"><span class="w">6W</span> <span class="d">16D</span> <span class="l">2L</span><span class="pct">25% win &#183; 24 flights at 90&#160;s</span></span><div class="muted" style="font-size:11.5px">36.3M dealt / 17.6M taken</div><div class="muted" style="font-size:11px">design newer than its flights</div></td>
+<td class="note">The top of the line: 1,282 modules, 23.1M hull points of ablative plate, ten heavy photon tubes. 9.69M mass against 4.82M thrust makes it a stationary platform (0.497 STL); it wins standoffs because the fight opens inside its tube range and mostly draws.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Loading one up</h2>
+<div class="box">
+<h3>Every ship name is a download</h3>
+<ol>
+<li>Click the ship name to download its <code>.design</code> file.</li>
+<li>Drop it in <code>AppData/Roaming/StarDrive/Saved Designs/</code>. Under this rig that is
+  <code>stardrives/stardriveN/prefix/drive_c/users/&lt;you&gt;/AppData/Roaming/StarDrive/Saved Designs/</code>.</li>
+<li>Start the game with the Star Trek mod active and the design appears in the ship yard, at
+  the research in the Rung column.</li>
+</ol>
+<p style="margin-top:10px">The designs are also in the repo at
+<code>STSA-Ship/designs/</code>, which is the source these copies are made from.</p>
+</div>
+</section>
+
+<section>
+<h2>Caveats worth reading before you fly them</h2>
+<div class="box">
+<p><b>Paper dps lies about beams.</b> <code>DamageAmount &#215; Salvo / FireDelay</code> is honest
+for torpedoes and underrates beams by roughly 30&#215;, because a beam fires every step and the
+arena counts each tick. Rank a loadout by flight, never by that number.</p>
+<p><b>The Negh'Var barely moves.</b> 9.69M mass against 4.82M thrust is 0.497 STL: it is a
+platform, not a ship. It wins standoffs because the fight opens inside its tube range.</p>
+<p><b>One known defect.</b> The C9 bills 11,280 while carrying <code>AdvAmplifier</code>, which
+no tech in the tree unlocks: the arena flies it, a real yard cannot build it. Swapping it does
+not move the bill, since <code>Kli_CanopyShield</code> at 10,450 already sets the rung.</p>
+<p><b>Rung-0 is not free of caveats.</b> <code>LLM-B'rel Ember mk1</code> prices at 0 because
+every module on it is free at start; that is also why five weak laser turrets are all it has.</p>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<p>Generated 2026-11-30 19:47 by <code>tools/build-roster-page.py</code> from
+<code>designs/LLM-*.design</code>, <code>tools/design-bill.py</code> and
+<code>stardrives/stardrive*/combat-data/duel-*.json</code>. Each record is one duration: the
+ship's most-flown batch, 20&#160;s or longer. <code>Winner</code>/<code>EndReason</code> are not
+used: they contradict the samples.</p>
+</footer>
+</body>
+</html>

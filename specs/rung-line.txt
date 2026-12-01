@@ -1,0 +1,43 @@
+# Klingon rung line vs the mod's own designs from other races at the same bill.
+# One design per rung, ascending: 0 / 380 / 590-600 / 1,220 / 4,500 research points.
+# Every pair flies both directions; the tag carries the rung and the opponent's bill.
+#
+# rung 0 (bill 0) vs the cheapest combat designs in the mod
+LLM-B'rel Ember mk1|Thicket MK1|r0-pollops310
+Thicket MK1|LLM-B'rel Ember mk1|r0-pollops310-r
+LLM-B'rel Ember mk1|Hellis Class mk2|r0-vulcan350
+Hellis Class mk2|LLM-B'rel Ember mk1|r0-vulcan350-r
+LLM-B'rel Ember mk1|Terran-Hunter misile mk0|r0-human380
+Terran-Hunter misile mk0|LLM-B'rel Ember mk1|r0-human380-r
+#
+# rung 380 (bill 380) vs 560-640
+LLM-Riskadh Sabre mk1|Thicket MK2|r380-pollops560
+Thicket MK2|LLM-Riskadh Sabre mk1|r380-pollops560-r
+LLM-Riskadh Sabre mk1|Rasilak Corvette mk2|r380-cardassia600
+Rasilak Corvette mk2|LLM-Riskadh Sabre mk1|r380-cardassia600-r
+LLM-Riskadh Sabre mk1|Janissary mk2|r380-cardassia750
+Janissary mk2|LLM-Riskadh Sabre mk1|r380-cardassia750-r
+#
+# rung 600 (bill 590) vs 600-690
+LLM-Komo Val Torch mk1|Rasilak Corvette mk2|r600-cardassia600
+Rasilak Corvette mk2|LLM-Komo Val Torch mk1|r600-cardassia600-r
+LLM-Komo Val Torch mk1|Dominator mk3|r600-dominion600
+Dominator mk3|LLM-Komo Val Torch mk1|r600-dominion600-r
+LLM-Komo Val Torch mk1|V6GallantWing mk3a|r600-romulan690
+V6GallantWing mk3a|LLM-Komo Val Torch mk1|r600-romulan690-r
+#
+# rung 1,280 (bill 1,220) vs 1,160-1,750
+LLM-SuQ'Jagh Blaze mk1|Dominator mk4|r1280-dominion1160
+Dominator mk4|LLM-SuQ'Jagh Blaze mk1|r1280-dominion1160-r
+LLM-SuQ'Jagh Blaze mk1|Kulrathi-Pitsaw MK1|r1280-kulrathi1560
+Kulrathi-Pitsaw MK1|LLM-SuQ'Jagh Blaze mk1|r1280-kulrathi1560-r
+LLM-SuQ'Jagh Blaze mk1|Opteris-Soldier mk1|r1280-opteris1750
+Opteris-Soldier mk1|LLM-SuQ'Jagh Blaze mk1|r1280-opteris1750-r
+#
+# rung 4,780 (bill 4,500) vs 4,310-4,370
+LLM-D7 Hammer mk1|Kulrathi-Talon MK2A|r4780-kulrathi4370
+Kulrathi-Talon MK2A|LLM-D7 Hammer mk1|r4780-kulrathi4370-r
+LLM-D7 Hammer mk1|Romulan-Rom-Veles mk2|r4780-romulan4310
+Romulan-Rom-Veles mk2|LLM-D7 Hammer mk1|r4780-romulan4310-r
+LLM-D7 Hammer mk1|enterprise a mk1a|r4780-starfeet4310
+enterprise a mk1a|LLM-D7 Hammer mk1|r4780-starfeet4310-r

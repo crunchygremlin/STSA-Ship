@@ -1,0 +1,23 @@
+# The five designs added 2026-11-30: three defensive corvette increments under
+# the Sting, a troop transport, and the carrier.  Each fights its neighbour both
+# directions.  The carrier is the only one that needs a wing (4th column) - a
+# hangar with no wing in the spec never launches.
+#
+# G0a SHIELD
+LLM-D12 Buckler mk1|LLM-B'rel Ember mk1|def-buckler-r0
+LLM-B'rel Ember mk1|LLM-D12 Buckler mk1|def-buckler-r0-r
+# G0b ARMOUR
+LLM-D12 Rampart mk1|LLM-D12 Buckler mk1|def-rampart-r350
+LLM-D12 Buckler mk1|LLM-D12 Rampart mk1|def-rampart-r350-r
+# G0c FLAK
+LLM-D12 Flak mk1|LLM-D12 Rampart mk1|def-flak-r450
+LLM-D12 Rampart mk1|LLM-D12 Flak mk1|def-flak-r450-r
+# G0c FLAK vs the Sting it precedes
+LLM-D12 Flak mk1|LLM-D12 Sting mk1|def-flak-r710
+LLM-D12 Sting mk1|LLM-D12 Flak mk1|def-flak-r710-r
+# G1a TROOP
+LLM-D10Riskadh Legion mk1|LLM-Riskadh Sabre mk1|sup-legion-r1080
+LLM-Riskadh Sabre mk1|LLM-D10Riskadh Legion mk1|sup-legion-r1080-r
+# G11a HIVE
+LLM-C9 Hive mk1|LLM-D7 Hammer mk1|sup-hive-r11210|D1 Raptor mk3
+LLM-D7 Hammer mk1|LLM-C9 Hive mk1|sup-hive-r11210-r|D1 Raptor mk3

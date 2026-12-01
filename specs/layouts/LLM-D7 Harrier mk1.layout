@@ -1,0 +1,40 @@
+# LLM-D7 Harrier mk1 - Klingon frigate, group key 5,630
+#
+# The step between G8 PREDATOR (4,200) and G9 BLUE (5,920).  It takes the one node
+# family those two leave on the table until G13: Advanced_Torpedos (3,860), which
+# turns the Mk1 tri-tube bay (2x3, 5,480 in all) into a 180-degree three-shot
+# launcher.  On the D7 hull the line already owns, the Harrier pays 5,630 and the
+# Bloodwing's 10,480 step drops by the same 3,860.
+Name: LLM-D7 Harrier mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: frigate
+Style: Klingon
+Combat: Artillery
+Fill: Engine NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+t Kling_TriTorpedoMk1
+C Kling_DisruptorCannonMk1
+E Engine
+
+blocks:
+# --- command in the inner hull
+c 7 18
+s 8-9 18
+# --- bow: a tri-tube bay either side of the centreline
+t 8-9 0-2
+t 10-11 0-2
+# --- wing tri-tube bays
+t 4-5 14-16
+t 14-15 14-16
+# --- cannons on the shoulder
+C 8-9 12-13
+C 10-11 12-13
+C 3-4 17-18
+# --- engines
+E 0-1 20-22
+E 18-19 20-22
+E 8-9 20-21
+E 10-11 20-21

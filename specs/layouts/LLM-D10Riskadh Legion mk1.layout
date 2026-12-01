@@ -1,0 +1,42 @@
+# LLM-D10Riskadh Legion mk1 - Klingon troop transport, group key 1,100
+#
+# The first support vessel on the line, between the Sabre (1,080) and the Torch
+# (1,420). ShipboardAssault (1,100) gives the 2x3 TroopAssaultBay and the 2x2
+# MarineBarracks; two bays and two barracks make the hull a troop ship by the
+# game's own role rule (>10% of cells in bays with capacity).
+#
+# Free steel filler and free lasers keep the bill on the support node. The role
+# is deliberately not a combat rung: this ship exists to land troops, and its
+# duels are a floor test, not a peer test.
+Name: LLM-D10Riskadh Legion mk1
+Hull: Klingon/Kling_D10Riskadh
+Role: troopShip
+Style: Klingon
+Combat: Artillery
+Fill: Kli_SteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+T TroopAssaultBay
+M MarineBarracks2x2
+L LaserBeamTurret2x2
+E Engine
+
+blocks:
+# --- command
+c 6 14
+s 6-7 15
+# --- two assault bays in the bow
+T 6-7 0-2
+T 6-7 3-5
+# --- marine barracks, inner hull
+M 6-7 16-17
+M 6-7 18-19
+# --- free lasers on the bow shoulders
+L 2-3 13-14
+L 8-9 13-14
+# --- engines
+E 0-1 17-23
+E 12-13 17-23
+E 6-7 21-22

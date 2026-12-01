@@ -1,0 +1,17 @@
+# LLM Fek'Lhr Bloodwing mk1 (rung 6,600) against the mod at the same research.
+# Every pair flies both directions; the tag carries the rung.
+LLM-Fek'Lhr Bloodwing mk1|Klingon-S-5 'TuluH mk3|fek-6400
+Klingon-S-5 'TuluH mk3|LLM-Fek'Lhr Bloodwing mk1|fek-6400-r
+LLM-Fek'Lhr Bloodwing mk1|Terran-Dreadnought  ARTILERY MK1|fek-6390
+Terran-Dreadnought  ARTILERY MK1|LLM-Fek'Lhr Bloodwing mk1|fek-6390-r
+LLM-Fek'Lhr Bloodwing mk1|Draylok-Vulture mk3|fek-6390v
+Draylok-Vulture mk3|LLM-Fek'Lhr Bloodwing mk1|fek-6390v-r
+LLM-Fek'Lhr Bloodwing mk1|Terran-LightCruiser mk5|fek-6200
+Terran-LightCruiser mk5|LLM-Fek'Lhr Bloodwing mk1|fek-6200-r
+LLM-Fek'Lhr Bloodwing mk1|Klingon_Prototype|fek-6781
+Klingon_Prototype|LLM-Fek'Lhr Bloodwing mk1|fek-6781-r
+LLM-Fek'Lhr Bloodwing mk1|Draylok-Sentinel MK01|fek-6781s
+Draylok-Sentinel MK01|LLM-Fek'Lhr Bloodwing mk1|fek-6781s-r
+# scaling check: the mod's own Fek'Lhr-era carrier, 30% dearer
+LLM-Fek'Lhr Bloodwing mk1|Kron Class carier mk2|fek-8550
+Kron Class carier mk2|LLM-Fek'Lhr Bloodwing mk1|fek-8550-r

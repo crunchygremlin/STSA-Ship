@@ -1,0 +1,39 @@
+# LLM-D12 Rampart mk1 - Klingon corvette, group key 450
+#
+# The armour step. Advanced Materials (450) is the laminate every later design
+# already fills with; at 1,791 points a cell against the free steel's 1,628 it is
+# a small gain per cell, and the point of the group is that the first ship on the
+# line that pays for it is a corvette, not the Torch that used to buy it at G2.
+# Six free fighter shields (2,000 each, Fighter_Shields is free at start) give the
+# hull a shield pool without buying a shield node.
+Name: LLM-D12 Rampart mk1
+Hull: Klingon/Kling_D12Brel
+Role: corvette
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+f Kli_Fighter_Shield
+L LaserBeamTurret2x2
+E Engine
+
+blocks:
+# --- command
+c 4 5
+s 4-5 4
+# --- free fighter shields on the outer rim
+f 0 3
+f 9 3
+f 0 4
+f 9 4
+f 1 6
+f 8 6
+# --- free laser turrets
+L 4-5 0-1
+# --- engines
+E 2-3 7-8
+E 4-5 7-8
+E 6-7 7-8

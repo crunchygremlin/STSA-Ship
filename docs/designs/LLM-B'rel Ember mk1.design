@@ -1,0 +1,53 @@
+Version=1
+Name=LLM-B'rel Ember mk1
+Hull=Klingon/Kling_D12Brel
+Role=corvette
+ModName=Star Trek
+Style=Klingon
+Size=10,9
+GridCenter=5,4
+DefaultAIState=DoNothing
+DefaultCombatState=ShortRange
+ShipCategory=Unclassified
+HangarDesignation=General
+IsShipyard=false
+IsOrbitalDefense=false
+IsCarrierOnly=false
+# Maps module UIDs to Index, first UID has index 0
+ModuleUIDs=NuclearReactorMed;LaserBeamTurret2x2;Cockpit;Sensor1x2;Kli_SteelArmorSmall;Engine;PowerSolar;NuclearReactorSmall
+Modules=29
+# reactor over the command neck
+4,0;0;2,2
+5,5;2
+4,4;3;2,1
+# five laser turrets on the wing roots
+4,2;1;2,2
+0,4;1;2,2
+8,4;1;2,2
+2,5;1;2,2
+6,5;1;2,2
+# one solar cell lights each outboard turret
+0,3;6
+9,3;6
+# small reactors cover the aft turrets and the whole E block
+4,5;7
+4,6;7
+5,6;7
+# twelve engines
+2,7;5
+3,7;5
+4,7;5
+5,7;5
+6,7;5
+7,7;5
+2,8;5
+3,8;5
+4,8;5
+5,8;5
+6,8;5
+7,8;5
+# armour in the last outer cells
+0,2;4
+9,2;4
+1,6;4
+8,6;4

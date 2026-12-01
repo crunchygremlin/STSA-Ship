@@ -1,0 +1,9 @@
+# step 1: budget 0, defender Cardassia
+KL 001 Kling_D12Brel HvyAMCannon Art|DF Cardas 001 Car_Rasilak HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Art|DF Cardas 001 Car_Rasilak HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Art|DF Cardas 001 Car_Janissary HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Art|DF Cardas 001 Car_Janissary HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Sho|DF Cardas 001 Car_Rasilak HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Sho|DF Cardas 001 Car_Rasilak HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Sho|DF Cardas 001 Car_Janissary HvyAMCannon Art|s001
+KL 001 Kling_D12Brel HvyAMCannon Sho|DF Cardas 001 Car_Janissary HvyAMCannon Art|s001

@@ -1,0 +1,48 @@
+# LLM-Kron Warden mk1 - Klingon battleship, group key 12,880
+#
+# The step between G11 HAMMER (11,210) and G12 KRON (18,850).  The Kron's 7,450 is
+# three beam nodes and the armoured shield; the Warden buys none of that.  It takes
+# the kinetic disruptor (4,540), the Mk1 tri-tube bay (5,480) and the Mk1 heavy
+# photon (4,480), which is 12,880 of module and leaves the Kron's beam branch as
+# the next real step.
+Name: LLM-Kron Warden mk1
+Hull: Klingon/Kling_Kron
+Role: battleship
+Style: Klingon
+Combat: Artillery
+Fill: Kli_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+K Klingon_kenetic_disrupter
+t Kling_TriTorpedoMk1
+H Kling_HeavyPhotonTorpedoMk1
+P EnergyPDHeavy
+E CombatEngine_2x1
+
+blocks:
+# --- command
+c 16 19
+s 17-18 19
+# --- bow: two heavy photon tubes in the prow wings
+H 14-16 4-9
+H 18-20 6-11
+# --- spine tri-tube bays
+t 11-12 48-50
+t 21-22 48-50
+# --- main battery: a kinetic disruptor in each wing
+K 5-8 45-50
+K 25-28 45-50
+# --- point defence on the wing roots
+P 14-15 36-37
+P 18-19 36-37
+# --- engines
+E 1-2 45
+E 1-2 46
+E 1-2 47
+E 1-2 48
+E 30-31 45
+E 30-31 46
+E 30-31 47
+E 30-31 48

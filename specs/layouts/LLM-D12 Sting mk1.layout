@@ -1,0 +1,33 @@
+# LLM-D12 Sting mk1 - Klingon corvette, group key 710
+#
+# The step between G0 (the free B'rel) and G1 SABRE (1,080).  The Sabre spends its
+# 1,080 on warp theory, frigate engines and missiles; the Sting spends 710 on the
+# two things a corvette can actually use at 4,500 range: the Mk1 photon torpedo
+# (1,594 dps, 180 degrees) and the Mk1 disruptor cannon, which are the cheapest
+# way to put real anti-ship damage on a hull that costs nothing.
+Name: LLM-D12 Sting mk1
+Hull: Klingon/Kling_D12Brel
+Role: corvette
+Style: Klingon
+Combat: ShortRange
+Fill: Engine NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+T Kling_PhotonTorpedoMk1
+E Engine
+G Kling_DisruptorCannonMk1
+
+blocks:
+# --- centreline torpedo tube, the whole bow length
+T 5 0-3
+G 2-3 5-6
+G 6-7 5-6
+# --- command
+c 4 5
+s 4-5 4
+# --- engines, the aft block
+E 2-3 7-8
+E 6-7 7-8
+E 4-5 7-8

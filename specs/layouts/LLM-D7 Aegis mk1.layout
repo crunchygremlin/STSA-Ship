@@ -1,0 +1,40 @@
+# LLM-D7 Aegis mk1 - Klingon frigate, group key 10,760
+#
+# The step between G10b ANVIL (8,350) and G11 HAMMER (11,210).  The canopy shield
+# (3x6, 153,000 shield power) is what a Klingon capital's hit pool is made of, and
+# nothing on the line bought it until the Qeh'Ral Ironclad.  The Aegis buys it on
+# the D7 hull, with Mk1 cannons and flak that are already paid for, so the
+# Ironclad's own 5,500-point canopy step moves here instead of being a dead end.
+Name: LLM-D7 Aegis mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: frigate
+Style: Klingon
+Combat: ShortRange
+Fill: Engine NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+C Kli_CanopyShield
+G Kling_DisruptorCannonMk1
+A auto_turets_mk1
+E Engine
+
+blocks:
+# --- command in the inner hull
+c 7 18
+s 8-9 18
+# --- the canopy, in the port wing band
+C 4-6 14-19
+# --- Mk1 cannons, already on the line
+G 8-9 12-13
+G 10-11 12-13
+G 2-3 20-21
+G 16-17 20-21
+# --- flak on the spine
+A 8-9 4-7
+# --- engines on every mount
+E 0-1 20-22
+E 18-19 20-22
+E 8-9 20-21
+E 10-11 20-21

@@ -1,6 +1,6 @@
-# Klingon line - 34 research groups
+# Klingon line - 33 research groups
 
-Snapshot of `tools/line-groups.py --md`, 2026-12-01. 36 designs, total 130,691 (module 92,210 + hull 38,481).
+Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (module 92,210 + hull 38,481).
 
 `off` / `def` / `sup` split a group's module marginal by what each node unlocks; `hull` is its own column; `dead` is research no later design mounts. A node printed `>G8b` is mounted again by G8b; a node with no arrow is that group's dead end.
 
@@ -18,10 +18,9 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 36 designs, total 130,691 (
 | G3 K'TINGA | 0 | 0 | 400 | 4,400 | 4,800 | 0 | LLM-D7 K'tinga mk1 [CA] 1W 0D 5L |
 | G3b BOMBER | 0 | 0 | 0 | 0 | 0 | 0 | LLM-D7 Bomber mk1 [CA] unflown |
 | G4 BIRD | 890 | 0 | 0 | 0 | 890 | 530 | LLM-Plasma Bird mk4 [PC] 0W 0D 2L |
-| G4b ROOK | 820 | 0 | 0 | 0 | 820 | 820 | LLM-SuQ'Jagh Rook mk1 [CL] 1W 0D 1L |
 | G5 BLAZE | 1,220 | 0 | 0 | 0 | 1,220 | 0 | LLM-SuQ'Jagh Blaze mk1 [CL] 9W 0D 4L |
 | G6 PURPLE | 1,740 | 0 | 0 | 0 | 1,740 | 1,740 | LLM-B'rel mk1 [PC] 4W 0D 2L, LLM-Plasma Bird mk3 [PC] 1W 0D 0L |
-| G7 MISSILE | 2,000 | 0 | 0 | 0 | 2,000 | 0 | LLM-D4 Missile Bird mk1 [PC] 2W 0D 3L |
+| G7 MISSILE | 2,820 | 0 | 0 | 0 | 2,820 | 820 | LLM-D4 Missile Bird mk1 [PC] 2W 0D 3L |
 | G8 PREDATOR | 0 | 0 | 0 | 2,000 | 2,000 | 2,000 | LLM-D4 Predator mk1 [DD] 0W 1D 6L |
 | G8b HARRIER | 4,920 | 0 | 0 | 0 | 4,920 | 0 | LLM-D7 Harrier mk1 [CA] 0W 2D 0L |
 | G9 BLUE | 2,880 | 0 | 0 | 0 | 2,880 | 0 | LLM-Plasma Bird mk2 [PC] 0W 3D 0L |
@@ -40,7 +39,7 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 36 designs, total 130,691 (
 | G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 10W 2D 0L |
 | G15 RAMPAGE | 7,520 | 0 | 0 | 0 | 7,520 | 7,520 | LLM-C9 Warblood Rampage mk1 [CB] 13W 0D 2L |
 | G16 WARBRINGER | 0 | 10,570 | 0 | 9,000 | 19,570 | 19,570 | LLM-Negh'Var Warbringer mk1 [DN] 3W 8D 1L |
-| **total** | 44,100 | 34,540 | 13,570 | 38,481 | 130,691 | | 36 designs |
+| **total** | 44,100 | 34,540 | 13,570 | 38,481 | 130,691 | | 35 designs |
 
 ## What each group buys
 
@@ -102,11 +101,6 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 36 designs, total 130,691 (
 - **off** PlasmaThrowers:180, Ionic Weaponry:350, PlasmaVectoringII:360>G5
 - **dead** PlasmaThrowers:180, Ionic Weaponry:350
 
-### G4b ROOK
-
-- **off** MissileTurret:820
-- **dead** MissileTurret:820
-
 ### G5 BLAZE
 
 - **off** AutoTuretsMk1:160>G10c, AutoTuretsMk2:1060>G10b
@@ -119,8 +113,8 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 36 designs, total 130,691 (
 
 ### G7 MISSILE
 
-- **off** MRM_mk1:2000>G8
-- **dead** -
+- **off** MissileTurret:820, MRM_mk1:2000>G8
+- **dead** MissileTurret:820
 
 ### G8 PREDATOR
 

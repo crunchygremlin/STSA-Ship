@@ -1,0 +1,14 @@
+# The upgraded carrier at G14b BROOD: same C9 hull and hangar branch as the Hive,
+# with the Mk2 photon battery, crystal armour and a cruiser wing.  It costs no new
+# research - every node is already on the line - so these flights are only asking
+# whether the rung is worth building at all.
+#
+# Its neighbours are the Iron Talon (43,690) just under it and the Rampage (50,110)
+# just above.  The wing is a SuQ'Jagh cruiser (280 cells, inside the dock's 390).
+LLM-C9 Brood mk1|LLM-Qeh'Ral Iron Talon mk1|sup-brood-r43690|LLM-SuQ'Jagh Blaze mk1
+LLM-Qeh'Ral Iron Talon mk1|LLM-C9 Brood mk1|sup-brood-r43690-r|LLM-SuQ'Jagh Blaze mk1
+LLM-C9 Brood mk1|LLM-C9 Warblood Rampage mk1|sup-brood-r50110|LLM-SuQ'Jagh Blaze mk1
+LLM-C9 Warblood Rampage mk1|LLM-C9 Brood mk1|sup-brood-r50110-r|LLM-SuQ'Jagh Blaze mk1
+# The wing comparison: the same hull with the fighter the Hive flies.
+LLM-C9 Brood mk1|LLM-Qeh'Ral Iron Talon mk1|sup-brood-fighter|D1 Raptor mk3
+LLM-C9 Brood mk1|LLM-C9 Warblood Rampage mk1|sup-brood-fighter-r|D1 Raptor mk3

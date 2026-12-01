@@ -1,0 +1,72 @@
+# LLM-D7 K'tinga mk1 - Klingon frigate, group key 1,520
+#
+# The rung that pays the D7 hull (4,400 of its 4,800), and until 2026-12-01 it was
+# not a ship: 814 build with two photon tubes and four cannons on a 262-cell hull,
+# against 4,780 of research.  Dial A's anti-jump rule says the hull-payer must be a
+# complete ship on the hull it buys, so this is the Sting's loadout in force - the
+# Mk1 photon that G0d bought, eighteen tubes of it, on the era's free steel plate.
+# Nothing here is a new node except WirelessPower (400), which is the group's whole
+# marginal, so the rung is now 0.54 House instead of 0.17 Lean.
+#
+# The plate stays steel, not laminate: laminate's +10% hp/cell (1,791 against 1,628)
+# costs 3 a cell and pulls Advanced Materials into the closure, which would move the
+# group key from 1,520 to 1,970 and sort the D7 rung after the Bird.  Steel is the
+# plate this rung has already paid for and it keeps the ladder where it is.
+Name: LLM-D7 K'tinga mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: frigate
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_SteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+G Kling_PhotonTorpedoMk1
+D Kling_DisruptorCannonMk1
+r NuclearReactorMed
+L OrdnanceLocker
+b BosonTransmiter
+E CombatEngine_2x1
+
+blocks:
+# --- command, in the only inner block the hull has (x7-12, y17-19)
+c 8 17
+s 9-10 17
+# --- plants: the inner block is 2x2 x 3 and nothing else on this hull takes I
+r 7-8 18-19
+r 9-10 18-19
+r 11-12 18-19
+# --- bow: two tube columns either side of a solar strip (the plants cannot reach
+#     the neck, so x9-10 stays free for the plumbing to light them)
+G 8 0-3
+G 11 0-3
+G 8 4-7
+G 11 4-7
+G 8 8-11
+G 11 8-11
+# --- aft bands: two more beside the nacelles, on the plants' doorstep
+G 3 16-19
+G 16 16-19
+G 5 19-22
+G 14 19-22
+# --- wings: four tubes either side, y14-17 is the one four-row band
+G 4-7 14-17
+G 12-15 14-17
+# --- the neck's power trunk: a Boson relay every few cells down the free strip,
+#     the only thing that carries power four cells out (radius 4) on this hull
+b 9-10 2
+b 9-10 6
+b 9-10 10
+# --- magazines in the spine, under the solar strip
+L 8-9 12-13
+L 10-11 12-13
+# --- disruptor cannons: wing roots and stern tips, where the arcs merge
+D 8-9 14-15
+D 10-11 14-15
+D 2-3 21-22
+D 16-17 21-22
+# --- engines on every mount the hull has
+E 0-1 18-27
+E 18-19 18-27
+E 8-11 20-23

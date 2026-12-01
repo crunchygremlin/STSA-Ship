@@ -1,0 +1,5 @@
+# step 2: budget 150, defender Cordrazine
+KL 002 Kling_D12Brel Kling_Disrupto Art|DF Cordra 002 Litving vul_phased_can Art|s002
+KL 002 Kling_D12Brel Kling_Disrupto Art|DF Cordra 002 Litving vul_phased_can Art|s002
+KL 002 Kling_D12Brel Kling_Disrupto Sho|DF Cordra 002 Litving vul_phased_can Art|s002
+KL 002 Kling_D12Brel Kling_Disrupto Sho|DF Cordra 002 Litving vul_phased_can Art|s002

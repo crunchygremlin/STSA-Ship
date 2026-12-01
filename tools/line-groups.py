@@ -25,12 +25,14 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Klingon line, as labelled. Keys are module-only closure costs.
+# Klingon line, as labelled. Keys are module-only closure costs.  G4b ROOK (2,620)
+# was cut 2026-12-01: a dead-end node and a Gilded ship on it; MissileTurret moves
+# to the missile rung, which then pays it.
 LABELS = {
     0: "G0 BARE", 350: "G0a SHIELD", 450: "G0b ARMOUR", 520: "G0c FLAK",
     710: "G0d STING", 1080: "G1 SABRE", 1100: "G1a TROOP", 1220: "G1b BOMBER",
     1420: "G2 TORCH", 1520: "G3 K'TINGA", 1640: "G3b BOMBER",
-    1700: "G4 BIRD", 2620: "G4b ROOK", 2970: "G5 BLAZE",
+    1700: "G4 BIRD", 2970: "G5 BLAZE",
     3440: "G6 PURPLE", 4010: "G7 MISSILE", 4200: "G8 PREDATOR", 5630: "G8b HARRIER",
     5920: "G9 BLUE", 6320: "G10 KVORT", 8190: "G10a SENTINEL", 8350: "G10b ANVIL",
     10760: "G10c AEGIS", 11210: "G11 HAMMER", 13180: "G11a HIVE", 16360: "G11b WARDEN",

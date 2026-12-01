@@ -1,0 +1,5 @@
+# step 6: budget 350, defender Draylok
+KL 006 Kling_D12Brel IonBeam2x3 Art|DF Draylo 006 Crescent IonBeam2x3 Art|s006
+KL 006 Kling_D12Brel IonBeam2x3 Art|DF Draylo 006 Crescent IonBeam2x3 Art|s006
+KL 006 Kling_D12Brel IonBeam2x3 Sho|DF Draylo 006 Crescent IonBeam2x3 Art|s006
+KL 006 Kling_D12Brel IonBeam2x3 Sho|DF Draylo 006 Crescent IonBeam2x3 Art|s006

@@ -1,0 +1,43 @@
+# LLM-D7 Sentinel mk1 - Klingon frigate, group key 8,190
+#
+# The step between G10 KVORT (6,320) and G10b ANVIL (8,350), and it is the Anvil's
+# own shield node bought early: Heavy_Shields (1,500) for the 3x3 10KW cell, on the
+# D7 hull, with one Mk1 tri-tube bay so the rung is a ship and not a shield test.
+# Nothing here is a side branch - the Anvil and the canopy shield both need
+# Heavy_Shields, so the Sentinel moves that node forward instead of adding a dead end.
+#
+# Leaned 2026-12-01: it carried four tri-tubes and two 10KW cells for 1,625 build on
+# a 1,500 bill - Gilded at a defensive rung.  One cell and one bay is 863, House.
+Name: LLM-D7 Sentinel mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: frigate
+Style: Klingon
+Combat: Artillery
+Fill: Kli_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+t Kling_TriTorpedoMk1
+W Kli_Shield_10KW
+E CombatEngine_2x1
+
+blocks:
+# --- command in the inner hull
+c 7 18
+s 8-9 18
+# --- bow: one tri-tube bay beside the centreline
+t 8-9 0-2
+# --- one 10KW shield cell in the tail wing
+W 2-4 20-22
+# --- engines
+E 0-1 20
+E 0-1 21
+E 0-1 22
+E 18-19 20
+E 18-19 21
+E 18-19 22
+E 8-9 20
+E 10-11 20
+E 8-9 21
+E 10-11 21
