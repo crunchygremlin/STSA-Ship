@@ -1,0 +1,297 @@
+# The line's two dials
+
+Planning doc for the Klingon line, and the shape every later line copies. A rung costs
+the player twice: once in the lab (what it takes to *unlock* the ship) and once in the
+yard (what it takes to *field* it). The first decides how fast the empire gets a new
+class; the second decides whether it can afford to lose one. They are not the same
+number and they do not move together, so the knob is one dial with two readings, not
+one percentage.
+
+Everything here is design-side. The play switches (`EnableShipTechLineFocusing`,
+`DisableShipPicker`) and the race's `ShipCostMod` trait are not ours; what we set is
+which modules a rung mounts, how much filler it carries, and how many designs sit at
+that bill.
+
+## 1. The two ledgers
+
+**Research bill** - `tools/design-bill.py` (one design) or `tools/line-groups.py` (a
+group's marginal). The sticker cost of every tech the design's hull and modules need,
+each node once.
+
+**Build bill** - `ShipDesign.GetCost` = `BaseCost` x `ProductionPace` x
+(1 + `Traits.ShipCostMod`), where `BaseCost` is the sum of the mounted modules' `Cost`
+(`ShipStats.GetBaseCost`, one term per placement). No hull surcharge exists: `.hull`
+files carry no `Cost` tag and `ShipHull` has no cost field. Trait: Naval Tradition
+**-20%** (Klingon, Dominion, Vulfen, Kulrathi, Draylok), Starfleet Standards **+25%**,
+Forced Labour **-25%** (Cardassia), Drone Shipyards **-30%** (FreeBorg).
+
+Measured on the 34 Klingon line designs (module sum, before the -20%), banded by
+research bill:
+
+| band | rungs | research bill | build bill | build / research |
+|:--|:--|--:|--:|--:|
+| bottom | G0-G2 | 5,450 | 3,336 | 0.61 |
+| guns open | G3-G8b | 18,390 | 4,993 | 0.27 |
+| refits + support | G9-G11b | 44,340 | 15,157 | 0.34 |
+| capitals | G12-G16 | 62,511 | 55,012 | 0.88 |
+| whole line | 34 designs | 130,691 | **78,498** | 0.60 |
+
+The shape matters more than the total: **build cost overtakes research cost at the
+top of the line**, exactly where the player is fielding capitals and can least afford
+a fleet he cannot replace. Individual rungs swing either way by an order of magnitude:
+
+- `LLM-Plasma Bird mk2` - research 2,880, build **130**. A refit of a hull already
+  owned, mounting modules already paid for. Cheap to research, free to build.
+- `LLM-SuQ'Jagh Rook mk1` - research 820, build **1,071**. A poor rung with a rich
+  ship: the build bill exceeds the research bill.
+- `LLM-Qeh'Ral Iron Talon mk1` - research 5,100, build **8,703** (1.71x).
+- `LLM-Negh'Var Warbringer mk1` - research 19,570, build **12,656** (0.65x, and
+  **10,125** after Naval Tradition). 54% of it is armour filler.
+
+So "high tech" and "expensive to build" are independent. A rung can be research-cheap
+and build-rich (mount a plate the previous rung already unlocked), or research-dear
+and build-poor (a new hull with the same guns). That is why one knob cannot set both.
+
+## 2. Dial A - variance: how far a rung may go off script
+
+Two kinds of off-path spend, and only one of them is a knob:
+
+- **Detour** - nodes no later design mounts. Pure delay: the empire pays research and
+  gets no ship. Budgeted, capped, and never allowed to be the reason a role is late.
+- **Bridge** - nodes the current or the *next* design mounts, bought early on a hull
+  already owned. Delay converted into strength: the empire flies something usable
+  while the next rung's tech lands.
+
+One number would let a `crusier_dock`-style dead end hide behind a legitimate forward
+buy, so the schedule is per band and the two are counted separately.
+
+| rung bill | detour cap | bridge | note |
+|:--|:--|:--|:--|
+| under 2,000 | 50% of the rung's own bill, **one node** | the theme's first weapon family | G1 Sabre: 570 off a 1,310 bill (43%) |
+| 2,000-10,000 | 35% | one bridge design on the hull already owned | the guns-open band, where the family is chosen |
+| 10,000-30,000 | 25%, scheduled roles only | **mandatory** if the hull chain alone is over 2x | G13b 13,601 is the test case |
+| the top two rungs | 0 | - | no new branch at the end of the line |
+
+**Anti-jump rule.** No rung's bill may exceed 2x the previous rung's. When the hull
+chain alone breaks that, the rung that pays the hull must be a *complete* ship on that
+hull: guns and plate already bought, so the jump buys a usable class instead of a
+hull waiting for its armament. G2 1,010 -> G3 4,800 is the line's violation (the D7
+hull is 4,400 of it, and its guns are bought at G4/G5/G8b/G10a-c *after* the hull).
+
+**Bridge design.** If the next hull is more than 2x the current rung, the current rung
+ships a refit on the hull already owned, carrying the next rung's modules. It is the
+"next rung's tech on the hull we already have" rule, and it is what keeps the empire
+from fielding sub-standard ships during a long research push.
+
+## 3. Dial B - build cost: how rich a ship the empire can afford to lose
+
+The racial concept is a cost concept, not a stat concept. Klingon is Naval Tradition
+-20% and a corvette at reach 0: many, cheap, replaceable. A line that ends every rung
+in crystal plate and 4x4 nacelles is a Starfleet line wearing a Klingon skin, and the
+player feels it as "my ships cost too much to lose", not as "my designs are wrong".
+
+Three postures, written in the words the theme uses. A rung sits at one of them, and
+the posture is a property of the rung, not of the line:
+
+| posture | plate | guns | engines | build / research |
+|:--|:--|:--|:--|:--|
+| **Lean** | cheapest legal filler; plate only on the bow | one family, hardpoints partly empty | just enough to move and turn | under 0.5 |
+| **House** (default) | the era's plate the rung already paid for | the theme's two families | sized for the stance | 0.5-1.0 |
+| **Gilded** | the best legal plate in the content | every hardpoint, full PD | top grade the hull fits | over 1.0 |
+
+Rules:
+
+- **Gilded is a showcase, never a default.** One rung per line, at the top, where the
+  empire has already won the research race. If two neighbouring rungs are Gilded the
+  line has drifted.
+- **Detune by posture, not by damage.** A weaker ship is a *cheaper* ship - fewer
+  modules, thinner plate, shorter engine - not a broken one. Unpowered mounts, wrong
+  arcs and a role the modules do not support are bugs at any dial position.
+- **Keep one Lean variant at every rung.** With `DisableShipPicker` the AI builds the
+  cheapest researchable design, so the Lean design is the one it actually fields in
+  numbers; the Gilded design is the player's choice. This is also what makes detuning
+  safe - there is always a cheaper ship underneath.
+- **Never both.** A rung may not be research-detoured *and* build-gilded: that is a
+  2x research bill and a 2x fleet bill at the same time, which is how a line becomes
+  unplayable rather than merely hard.
+- **The yard bill is armour and engines.** Measured on our capitals: Warbringer 54%
+  plate / 19% power+engines / 25% weapons; Ironclad 38% / 29% / 29%; Hive 40% plate
+  and 33% hangar. On the C9 Rampage it is the other way - 73% weapons. Plate is the
+  luxury dial; guns are the concept.
+- **A shared node paid early distorts the ratio.** The posture is build / the rung's
+  marginal, and a support rung that pre-pays a node a combat rung also needs makes that
+  combat rung look richer than it is: G2 Torch reads 1.35 once the G1b bomber pays
+  `Ace Training` for it, and 0.80 against its own 1,010. Read a combat rung against its
+  own closure when a neighbouring support rung bought one of its nodes; the design did
+  not change, only who paid first.
+
+## 4. The detune ladder
+
+This is the point of the switches. The designs are efficient on purpose, and an
+efficient line can end up *too* efficient: the player stops having to choose, stops
+losing ships, and stops caring. The knob is the answer, and it moves in both
+directions on the same words.
+
+| setting | Dial A | Dial B | when |
+|:--|:--|:--|:--|
+| **Lean** | detour 0, no branch, no bridge | every rung Lean | "too easy / boring", or a race whose concept is numbers |
+| **Script** | the schedule in section 2 | House, one Gilded at the top | the default the line is built to |
+| **Rich** | one branch per band, bridges everywhere | House with two Gilded rungs | "we want more variety, we can afford it" |
+| **Gilded** | detour at the cap | every rung Gilded | a showcase line, not a playable one |
+
+How to answer a complaint, in one step:
+
+- **"It's too hard."** Drop the *rungs the player is stuck at* one posture (House ->
+  Lean) and give that band a bridge design on the hull already owned. Do not touch the
+  rest of the line: the player is not stuck at rung 3 and rung 14 at the same time.
+- **"It's too easy / I'm bored."** Move the band up one posture and add the second
+  gun family there. Never raise research cost to create difficulty - that only makes
+  the wait longer, which is the failure mode this whole spec exists to avoid.
+- **"It's tedious."** That is not a dial. It is too many designs at one bill, or a
+  role nobody fields; cut designs, do not re-tune them.
+
+Both complaints are answered in the same two numbers per rung - research bill and
+build bill - so the fix is always a table edit, never a redesign.
+
+## 5. What the dials are not
+
+- **Not the tech prices.** `ChangeResearchCostBasedOnSize` (threshold 3,000, x2 over)
+  and the `TotalPopBillion` hull gate are the mod's. We choose *which* nodes, not what
+  they cost.
+- **Not the race traits.** `ShipCostMod`, `ProductionPace` and the free root techs are
+  race data. A race that cannot afford the House posture needs a Lean line, not a
+  cheaper module.
+- **Not the picker.** Line focusing and `DisableShipPicker` decide *which* design is
+  chased; they never decide what it carries. A bad order is a design-set bug.
+- **Not flavour text.** The posture words are a design instruction: "Lean" means a
+  specific filler, a specific engine grade, and a specific number of hardpoints.
+
+## 6. The Klingon line against the dials
+
+Findings, not fixes - each is a table edit in `klingon-line-groups.md`'s source:
+
+1. **G2 -> G3 is the one real jump** (1,010 -> 4,800, D7 hull 4,400 first). The fix is
+   the bridge rule: the D7 rung must ship a complete D7 (guns already paid at G0d/G2),
+   not a hull refit waiting for the G4/G5 armament.
+2. **G4b Rook is a rich ship at a poor rung** (build 1,071 against a 820 bill). Lean or
+   move it: a 1,071-credit ship at rung 4b is the wrong side of the concept.
+3. **G13c/G14 are Gilded in a House line** (build 7,887 and 8,703 against 5,860 and
+   5,100). Fine as the showcase pair, but then G13b and G15 must be Lean.
+4. **G11a Hive is 5,129 of build for one design** and 11,300 of its research is a dead
+   carrier branch. Off the line until a Klingon wing exists, per the carrier finding.
+5. **The dead-end list is Dial A's real bill:** G1 360 (`WarpTheory` + `FigateEngines`),
+   G1a 600 (`ShipboardAssault`), G2 600 (`Corvettes_2`), G4 530, G4b 820, G6 1,740,
+   G8 2,000, G11a 11,300, G11b 2,150, G13b 2,501. `FigateEngines` is also the bomb-bay
+   gate, so the G1 dead end becomes a **bomber rung** at zero new research - the
+   cheapest Dial A fix on the board.
+6. **Bomber placement is G1-G3, not late.** The bay is free once `FigateEngines` is
+   bought, lockers come with `SpaceWeapons`, and a bomber must sit *just above* the
+   combat ship of its rung in bill so the cheapest-bill picker does not make it the
+   default pick. Cell budget on the hulls already on the line: B'rel 48 cells, 4 bays
+   + 4 small lockers = 20 cells; D7 262 cells, 8 bays + 8 lockers = 40 cells.
+
+Read the two bills together before adding anything: a rung is affordable when its
+research bill is a step and its build bill is a ship the empire can lose.
+
+**Built 2026-12-01: the bomber rungs, and what they cost.** Two designs, both
+`Restrictions O` bays over as many cells as their hull can power:
+
+- **G1b BOMBER - `LLM-B'rel Bomber mk1`** (corvette, 48 cells). Three 2x2 bays, three
+  small lockers, one solar + one reactor, fighter shield, plastic plate. Build **167**,
+  research **410** (0.41, Lean). The 410 is not the bay: `NuclearBombBay2x2` is 360
+  (`FigateEngines`), already paid at G1. It is `Ace Training` (410), the gate on
+  `CombatEngine_2x1`, the only engine that draws no power and so the only one that can
+  fill this hull's aft row. It is a bridge, not a detour - G2 and G3 need the same node.
+- **G3b BOMBER - `LLM-D7 Bomber mk1`** (frigate, 262 cells). Eight 2x2 bays, eight
+  small lockers, four interceptors, one 1KW shield, free steel plate. Build **561**,
+  research **0** - every node is already on the line by G1b. A genuinely free rung.
+
+Line total did not move: **130,691 over 34 groups / 36 designs** (was 32/34). G2's
+marginal fell 1,010 -> 600 because the bomber rung now pays `Ace Training`; G1's dead
+end fell 360 -> 140 because the bay uses `FigateEngines`.
+
+Two lessons from the hulls, both power:
+
+- A bay pair stacked without a plant between them goes dark - a reactor lights one
+  strip, not a column. The D7 rake is four pairs with a `PowerSolar` between each.
+- A plant cannot go on an engine mount, so the B'rel's bottom row (y8, all E) can only
+  be lit by a module that fairly straddles it. Every 1x1 engine there is dropped as an
+  unlit stub; `CombatEngine_2x1` is the only engine that covers the row, and that is
+  where the 410 comes from - a hull constraint showing up as a research cost.
+
+## 7. The line, labelled (2026-12-01)
+
+`tools/build-bill.py --md` prints this table: build bill per design (module sum, before
+Naval Tradition), the rung's research marginal, and the posture the two numbers imply.
+36 designs, build **79,226**; the research column sums to 134,031 only because the two
+two-ship rungs (G6 1,740, G10 1,600) count their bill twice - the line is still
+**130,691 over 34 groups**.
+
+| rung | ship | research | build | b/r | posture | note |
+|:--|:--|--:|--:|--:|:--|:--|
+| G0 BARE | B'rel Ember mk1 | 0 | 144 | - | **Lean** | the free starter |
+| G0a SHIELD | D12 Buckler mk1 | 350 | 187 | 0.53 | **House** | |
+| G0b ARMOUR | D12 Rampart mk1 | 450 | 241 | 0.54 | **House** | |
+| G0c FLAK | D12 Flak mk1 | 520 | 199 | 0.38 | **Lean** | |
+| G0d STING | D12 Sting mk1 | 710 | 235 | 0.33 | **Lean** | |
+| G1 SABRE | Riskadh Sabre mk1 | 1,310 | 945 | 0.72 | **House** | |
+| G1a TROOP | D10Riskadh Legion mk1 | 1,100 | 573 | 0.52 | **House** | |
+| **G1b BOMBER** | **B'rel Bomber mk1** | **410** | **167** | **0.41** | **Lean** | new; bridge node |
+| G2 TORCH | Komo Val Torch mk1 | 600\* | 812 | 1.35\* | **House**\* | \*own 1,010 = 0.80 |
+| G3 K'TINGA | D7 K'tinga mk1 | 4,800 | 814 | 0.17 | **Lean** | hull-payer, guns late |
+| **G3b BOMBER** | **D7 Bomber mk1** | **0** | **561** | **-** | **Lean** | new; free rung |
+| G4 BIRD | Plasma Bird mk4 | 890 | 137 | 0.15 | **Lean** | |
+| G4b ROOK | SuQ'Jagh Rook mk1 | 820 | 1,071 | **1.31** | **Gilded** | detour + gilded |
+| G5 BLAZE | SuQ'Jagh Blaze mk1 | 1,220 | 849 | 0.70 | **House** | |
+| G6 PURPLE | B'rel mk1 / Plasma Bird mk3 | 1,740 | 157 / 147 | 0.09 | **Lean** | |
+| G7 MISSILE | D4 Missile Bird mk1 | 2,000 | 143 | 0.07 | **Lean** | |
+| G8 PREDATOR | D4 Predator mk1 | 2,000 | 357 | 0.18 | **Lean** | |
+| G8b HARRIER | D7 Harrier mk1 | 4,920 | 1,318 | 0.27 | **Lean** | tech-payer, no guns |
+| G9 BLUE | Plasma Bird mk2 | 2,880 | 130 | 0.05 | **Lean** | |
+| G10 KVORT | K'vort mk1 / Plasma Bird mk1 | 1,600 | 595 / 161 | 0.37 | **Lean** | |
+| G10a SENTINEL | D7 Sentinel mk1 | 1,500 | 1,625 | **1.08** | **Gilded** | mid-line, wrong |
+| G10b ANVIL | D7 Anvil mk1 | 2,650 | 1,564 | 0.59 | **House** | |
+| G10c AEGIS | D7 Aegis mk1 | 8,600 | 779 | 0.09 | **Lean** | same job, done lean |
+| G11 HAMMER | D7 Hammer mk1 | 2,860 | 1,796 | 0.63 | **House** | |
+| G11a HIVE | C9 Hive mk1 | 17,800 | 5,129 | 0.29 | **Lean** | off-line |
+| G11b WARDEN | Kron Warden mk1 | 6,450 | 3,378 | 0.52 | **House** | |
+| G12 KRON | Kron Warhammer mk1 | 0 | 4,540 | - | - | free refit, all build |
+| G13 BLOODWING | Fek'Lhr Bloodwing mk1 | 4,000 | 2,697 | 0.67 | **House** | |
+| G13a BLOODWING2 | Fek'Lhr Bloodwing mk2 | 6,860 | 2,904 | 0.42 | **Lean** | |
+| G13b IRONCLAD | Qeh'Ral Ironclad mk1 | 13,601 | 7,899 | 0.58 | **House** | hull-payer, 0 guns |
+| G13c VANGUARD | Qeh'Ral Vanguard mk1 | 5,860 | 7,887 | **1.35** | **Gilded** | bring down |
+| G14 TALON | Qeh'Ral Iron Talon mk1 | 5,100 | 8,703 | **1.71** | **Gilded** | the showcase |
+| G15 RAMPAGE | C9 Warblood Rampage mk1 | 7,520 | 7,726 | **1.03** | **Gilded** | trim to House |
+| G16 WARBRINGER | Negh'Var Warbringer mk1 | 19,570 | 12,656 | 0.65 | **House** | |
+
+### What the labels say
+
+1. **Six rungs read Gilded and the rule allows one.** The line has drifted exactly the
+   way the spec warned: efficient designs with rich fittings. Torch is the shared-node
+   artifact above (0.80 against its own bill). The other five are real: Rook 1.31,
+   Sentinel 1.08, Vanguard 1.35, Talon 1.71, Rampage 1.03.
+2. **Rook is the one forbidden combination** - a dead-end node (820, `MissileTurret`,
+   no later design mounts it) *and* a Gilded ship (1.31). Cut it: it saves its own 820,
+   removes a 1,071-credit ship from rung 4b, and `MissileTheory` (380, G1) already
+   opens missiles for the Missile Bird at G7.
+3. **Talon is the showcase; Vanguard and Rampage are not.** Keep Talon at 1.71 - it is
+   the line's best record (10W 2D 0L) and it is what the empire fields after winning the
+   research race. Vanguard is the same hull refit that Talon is, one step earlier and
+   with less gun; it should be the *lean* partner (~5,500 build, 0.94 House). Rampage is 73%
+   weapons, so its 1.03 is guns not luxury - a 250-point trim (or treat 1.0-1.05 as
+   House) settles it.
+4. **Sentinel is a Gilded refit at a defensive rung.** 1,625 build for a 1,500 shield
+   rung, while G10c Aegis does the same job at 779 on 8,600. Lean it to ~800: one 10KW
+   cell and the free plate, not two tiers of shield at once.
+5. **The Lean middle is correct, not a gap.** Fourteen of the 36 are under 0.5 because
+   the G4-G10 band is refits of hulls already paid for - 137, 130, 143 build on bills of
+   890-2,880. That is the Klingon concept working: cheap ships, many of them.
+6. **Two hull-payers are not complete ships.** G3 K'tinga pays the 4,400 D7 hull and
+   builds 814 with no gun but a filler cannon (1W 0D 5L); G13b Ironclad pays the 10,001
+   Qeh'Ral hull and builds 7,899 with no gun either (0W 2D 0L). Dial A's anti-jump rule
+   says the rung that pays the hull must be a complete ship on it: mount the Sting's
+   photon and disruptor on the K'tinga, and the already-paid heavy photons on the
+   Ironclad. Both will read House afterwards - that is the intended fix.
+7. **A zero-research rung has no ratio.** G12 Warhammer is 4,540 build for no new
+   research - the line's reward for reuse. G3b Bomber is 561 for the same reason.
+   Neither is Lean or Gilded; they are the line paying out.

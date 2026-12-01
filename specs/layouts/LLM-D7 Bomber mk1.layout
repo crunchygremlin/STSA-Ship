@@ -1,0 +1,54 @@
+# LLM-D7 Bomber mk1 - Klingon bomber, the D7 wave
+#
+# The second bomber rung: the D7's 262 cells take eight bays and eight lockers
+# (40 cells, 15% of the hull) without touching the ship's job.  The bays run in
+# pairs with a solar between them - a plant only lights one strip, so a stack of
+# two bays without a plant between them goes dark.  Four interceptor mounts give
+# it the point defence every bomber needs once the enemy shoots back; it carries
+# no ship-to-ship guns, because the K'tinga is the escort.
+Name: LLM-D7 Bomber mk1
+Hull: Klingon/Kling_D7Ktinga
+Role: bomber
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_SteelArmorSmall NuclearReactorSmall CombatEngine_2x1
+
+legend:
+c Cockpit
+s Sensor1x2
+B NuclearBombBay2x2
+O OrdnanceLockerSmall
+P PowerSolar
+S Kli_Shield_1KW
+L LaserCannon
+
+blocks:
+# --- nose rake: two pairs with a solar between them
+B 8-9 1-2
+B 10-11 1-2
+P 8 3
+P 10 3
+B 8-9 4-5
+B 10-11 4-5
+# --- mid rake
+P 8 10
+P 10 10
+B 8-9 11-12
+B 10-11 11-12
+# --- shoulder bays and their solars
+P 8 13
+P 11 13
+B 6-7 13-14
+B 12-13 13-14
+# --- command
+c 9 13
+s 9-10 15
+# --- shield over the neck joint
+S 8-9 16-17
+# --- eight small lockers on the inner block
+O 8-11 18-19
+# --- interceptor mounts on the wing rims
+L 4 14
+L 15 14
+L 5 15
+L 14 15

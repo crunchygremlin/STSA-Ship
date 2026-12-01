@@ -1,0 +1,45 @@
+# LLM-B'rel Bomber mk1 - Klingon bomber, group G1b (zero new research)
+#
+# The line's first bomber and the Dial A fix for G1's dead end: the bomb bay is
+# gated by FigateEngines, which the Sabre already pays for.  Three 2x2 bays (the
+# bay is `Restrictions O`) and one small locker each: a bare bay fires a single
+# bomb, so the lockers are what make it a bomber.  A fighter shield and steel
+# plate keep it above the ~60% health line the bomb run needs.  No guns - its job
+# is the garrison, not the escort.
+#
+# Power is the constraint on a 48-cell hull: a reactor only lights one strip, so
+# the nose bay gets its own solar and the two wing bays sit beside the reactor.
+# A fourth bay would have to give up the shield to be powered.
+Name: LLM-B'rel Bomber mk1
+Hull: Klingon/Kling_D12Brel
+Role: bomber
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_PlaSteelArmorSmall NuclearReactorSmall CombatEngine_2x1
+
+legend:
+c Cockpit
+s Sensor1x2
+B NuclearBombBay2x2
+O OrdnanceLockerSmall
+P PowerSolar
+R NuclearReactorMed
+F Kli_Fighter_Shield
+
+blocks:
+# --- command, aft of the bomb rake
+c 4 4
+s 0-1 4
+# --- nose bay and the solar that lights it
+B 4-5 0-1
+P 4 2
+# --- the two wing-root bays, either side of the reactor
+B 2-3 5-6
+B 6-7 5-6
+R 4-5 5-6
+# --- one small locker per bay
+O 9 2
+O 9 3
+O 8 4
+# --- shield on the lit cell beside the cockpit
+F 5 4
