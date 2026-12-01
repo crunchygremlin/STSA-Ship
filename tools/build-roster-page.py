@@ -78,8 +78,14 @@ NOTES = {
         "the narrow top where no reactor reached and they never fired. Six wins from "
         "six once the power was fixed.",
     "LLM-D7 K'tinga mk1":
-        "Photon frigate: two 180&#176; photon tubes and four cannon. The tubes land, the "
-        "cannon rarely do.",
+        "The rung that pays the 4,400 D7 hull, so it is a complete ship on it: 18 "
+        "180&#176; photon tubes in nine pairs down the spine and four cannon, 262/262 "
+        "cells. Six 1x1 Boson relays carry power up the neck, which the hull cannot "
+        "otherwise reach.",
+    "LLM-D7 Sentinel mk1":
+        "Aegis's cheap sibling: one 10KW shield cell and one tri-tube on the D7. The "
+        "lean build loses to both neighbours (0-2), where the 1,625 build went 1-1: "
+        "622 credits of hull points were doing the work.",
     "LLM-Kron Warhammer mk1":
         "Battleship built at the 4,780 hull: eight bomb tubes in two broadsides, two "
         "60&#176; kinetic disrupters, six cannon and two flak. Undefeated at its bill.",
@@ -93,8 +99,9 @@ NOTES = {
     "LLM-C9 Warblood Rampage mk1":
         "Eight shields and a canopy over an organic-crystal filler: 1,124 cells at "
         "100% fill, 6.1&#8211;8.1M hull points. Two heavy photon tubes and four "
-        "tri-torpedoes, all 180&#176;. It loses only to the mod's own C9, which costs "
-        "seven times its research. Carries one dead module still to be swapped.",
+        "tri-torpedoes, all 180&#176;. It loses only to the mod's own C9 and to the "
+        "Talon a rung above it; the two <code>AdvAmplifier</code> it used to carry "
+        "were dead tech and are gone.",
     "LLM-Qeh'Ral Iron Talon mk1":
         "Capital on the 14,781 hull: six heavy photon tubes, two tri-torpedoes, three "
         "PD. 632 STL, which is fast for a capital and is why it wins by position "
@@ -516,9 +523,11 @@ for torpedoes and underrates beams by roughly 30&#215;, because a beam fires eve
 arena counts each tick. Rank a loadout by flight, never by that number.</p>
 <p><b>The Negh'Var barely moves.</b> 9.69M mass against 4.82M thrust is 0.497 STL: it is a
 platform, not a ship. It wins standoffs because the fight opens inside its tube range.</p>
-<p><b>One known defect.</b> The C9 bills 11,280 while carrying <code>AdvAmplifier</code>, which
-no tech in the tree unlocks: the arena flies it, a real yard cannot build it. Swapping it does
-not move the bill, since <code>Kli_CanopyShield</code> at 10,450 already sets the rung.</p>
+<p><b>The dead module is gone.</b> The C9 used to carry two <code>AdvAmplifier</code>, which no
+node in the tree unlocks: the arena flew it, a real yard could not build it. The retune deleted
+them (384 of build, nothing else) and the bill did not move, because
+<code>Kli_CanopyShield</code> at 10,450 still sets the rung. No design on the line carries a
+dead module now.</p>
 <p><b>Rung-0 is not free of caveats.</b> <code>LLM-B'rel Ember mk1</code> prices at 0 because
 every module on it is free at start; that is also why five weak laser turrets are all it has.</p>
 </div>

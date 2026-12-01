@@ -1,0 +1,25 @@
+# The 2026-12-01 retune, flown: the three ships that changed, each against the
+# group before it and after it on the line, plus the mod's own designs at the
+# same bill. Every pair flies both directions; the tag carries the opponent's
+# bill. The K'tinga and the Rampage were rebuilt, the Sentinel leaned, so their
+# older records (gap-, c9-) describe ships that no longer exist.
+#
+# G3 K'TINGA (key 1,520) - rebuilt from 6 guns to a complete 18-tube D7
+LLM-D7 K'tinga mk1|Kulrathi-Pitsaw MK1|rt-ktinga-r1560
+Kulrathi-Pitsaw MK1|LLM-D7 K'tinga mk1|rt-ktinga-r1560-r
+LLM-D7 K'tinga mk1|LLM-Plasma Bird mk4|rt-ktinga-r1700
+LLM-Plasma Bird mk4|LLM-D7 K'tinga mk1|rt-ktinga-r1700-r
+LLM-D7 K'tinga mk1|Opteris-Soldier mk1|rt-ktinga-r1750
+Opteris-Soldier mk1|LLM-D7 K'tinga mk1|rt-ktinga-r1750-r
+# G10a SENTINEL (key 8,190) - one 10KW cell and one tri-tube, 1,625 -> 1,003
+LLM-D7 Sentinel mk1|LLM-K'vort mk1|rt-sentinel-r6320
+LLM-K'vort mk1|LLM-D7 Sentinel mk1|rt-sentinel-r6320-r
+LLM-D7 Sentinel mk1|LLM-D7 Anvil mk1|rt-sentinel-r8350
+LLM-D7 Anvil mk1|LLM-D7 Sentinel mk1|rt-sentinel-r8350-r
+# G15 RAMPAGE (key 11,280) - two dead AdvAmplifier removed, 7,726 -> 7,410
+LLM-C9 Warblood Rampage mk1|C9Warblood mk1|rt-rampage-stockc9
+C9Warblood mk1|LLM-C9 Warblood Rampage mk1|rt-rampage-stockc9-r
+LLM-C9 Warblood Rampage mk1|Romulan-Rom-Hveik mk2|rt-rampage-r12770
+Romulan-Rom-Hveik mk2|LLM-C9 Warblood Rampage mk1|rt-rampage-r12770-r
+LLM-C9 Warblood Rampage mk1|LLM-Qeh'Ral Iron Talon mk1|rt-rampage-talon
+LLM-Qeh'Ral Iron Talon mk1|LLM-C9 Warblood Rampage mk1|rt-rampage-talon-r

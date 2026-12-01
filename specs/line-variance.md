@@ -345,3 +345,32 @@ points, 895 placements into 1,180 of 1,188 cells. The audit's "no gun" and its
 `0W 2D 0L` were two different mistakes: the first was wrong about the file, and the
 second is two 60-second standoffs against the Vanguard and the Talon, not an unarmed
 ship. Its 0.58 was already House.
+
+### Flown, 2026-12-01
+
+`specs/retune.txt`, tags `rt-`: 16 flights, two installs, 90 s cap, both directions,
+against the group before and after each ship on the line and the mod's own designs at the
+same bill. Records are this batch only - the older figures were built from different
+opponents, so they are not a before/after of the same test.
+
+| ship | this batch | was (old build) | opponents |
+|:--|:--|:--|:--|
+| K'tinga | **6W 0D 0L** | 1W 5L | Kulrathi-Pitsaw MK1, Opteris-Soldier mk1, Plasma Bird mk4 |
+| Sentinel | **0W 0D 4L** | 1W 1L | K'vort mk1, Anvil mk1 |
+| Rampage | **2W 0D 4L** | - | C9Warblood mk1, Romulan-Rom-Hveik mk2, Iron Talon |
+
+**The K'tinga's rebuild is the batch.** It ends at 98-100% health in all six flights, and
+its opponents end at 8-34%: a 4,400-credit hull finally carries a ship worth it.
+
+**The Sentinel's lean made it worse, and that is the finding.** It lost all four flights,
+both directions against both neighbours, where the 1,625 build went 1-1. On 262 cells the
+622 credits of hull points were doing the fighting, not the gun - the Aegis argument (same
+job at 779 with a canopy) does not survive the D7's small hull, because the canopy is what
+the 1,625 bought. Reverting the lean is the open question on this rung; leaving it means
+the line has one Lean rung that loses to both of its neighbours, which is acceptable only
+if it is deliberately the cheap step.
+
+**The Rampage lost nothing by losing the dead module.** 2W 4L against three opponents: the
+Romulan cruiser at 100% both ways, the mod's own C9 both ways, and the Talon a rung above
+by five points each way. Deleting two `AdvAmplifier` removed 384 of build and no weapon,
+so the change cannot show in a flight record - and does not.

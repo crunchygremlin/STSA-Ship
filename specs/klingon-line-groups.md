@@ -15,18 +15,18 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (
 | G1a TROOP | 0 | 0 | 1,100 | 0 | 1,100 | 600 | LLM-D10Riskadh Legion mk1 [PF] 0W 0D 1L |
 | G1b BOMBER | 0 | 0 | 410 | 0 | 410 | 0 | LLM-B'rel Bomber mk1 [PC] unflown |
 | G2 TORCH | 0 | 0 | 0 | 600 | 600 | 600 | LLM-Komo Val Torch mk1 [TB] 6W 0D 0L |
-| G3 K'TINGA | 0 | 0 | 400 | 4,400 | 4,800 | 0 | LLM-D7 K'tinga mk1 [CA] 1W 0D 5L |
+| G3 K'TINGA | 0 | 0 | 400 | 4,400 | 4,800 | 0 | LLM-D7 K'tinga mk1 [CA] 6W 0D 5L |
 | G3b BOMBER | 0 | 0 | 0 | 0 | 0 | 0 | LLM-D7 Bomber mk1 [CA] unflown |
-| G4 BIRD | 890 | 0 | 0 | 0 | 890 | 530 | LLM-Plasma Bird mk4 [PC] 0W 0D 2L |
+| G4 BIRD | 890 | 0 | 0 | 0 | 890 | 530 | LLM-Plasma Bird mk4 [PC] 0W 0D 3L |
 | G5 BLAZE | 1,220 | 0 | 0 | 0 | 1,220 | 0 | LLM-SuQ'Jagh Blaze mk1 [CL] 9W 0D 4L |
 | G6 PURPLE | 1,740 | 0 | 0 | 0 | 1,740 | 1,740 | LLM-B'rel mk1 [PC] 4W 0D 2L, LLM-Plasma Bird mk3 [PC] 1W 0D 0L |
 | G7 MISSILE | 2,820 | 0 | 0 | 0 | 2,820 | 820 | LLM-D4 Missile Bird mk1 [PC] 2W 0D 3L |
 | G8 PREDATOR | 0 | 0 | 0 | 2,000 | 2,000 | 2,000 | LLM-D4 Predator mk1 [DD] 0W 1D 6L |
 | G8b HARRIER | 4,920 | 0 | 0 | 0 | 4,920 | 0 | LLM-D7 Harrier mk1 [CA] 0W 2D 0L |
 | G9 BLUE | 2,880 | 0 | 0 | 0 | 2,880 | 0 | LLM-Plasma Bird mk2 [PC] 0W 3D 0L |
-| G10 KVORT | 0 | 0 | 0 | 1,600 | 1,600 | 1,600 | LLM-K'vort mk1 [FF] 4W 0D 3L, LLM-Plasma Bird mk1 [PC] 8W 1D 1L |
-| G10a SENTINEL | 0 | 1,500 | 0 | 0 | 1,500 | 0 | LLM-D7 Sentinel mk1 [CA] 1W 0D 1L |
-| G10b ANVIL | 0 | 2,650 | 0 | 0 | 2,650 | 0 | LLM-D7 Anvil mk1 [CA] 2W 0D 0L |
+| G10 KVORT | 0 | 0 | 0 | 1,600 | 1,600 | 1,600 | LLM-K'vort mk1 [FF] 5W 0D 3L, LLM-Plasma Bird mk1 [PC] 8W 1D 1L |
+| G10a SENTINEL | 0 | 1,500 | 0 | 0 | 1,500 | 0 | LLM-D7 Sentinel mk1 [CA] 1W 0D 3L |
+| G10b ANVIL | 0 | 2,650 | 0 | 0 | 2,650 | 0 | LLM-D7 Anvil mk1 [CA] 3W 0D 0L |
 | G10c AEGIS | 0 | 8,600 | 0 | 0 | 8,600 | 0 | LLM-D7 Aegis mk1 [CA] 0W 0D 2L |
 | G11 HAMMER | 2,860 | 0 | 0 | 0 | 2,860 | 0 | LLM-D7 Hammer mk1 [CA] 7W 2D 6L |
 | G11a HIVE | 0 | 0 | 11,300 | 6,500 | 17,800 | 11,300 | LLM-C9 Hive mk1 [CB] 0W 1D 0L |
@@ -36,8 +36,8 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (
 | G13a BLOODWING2 | 6,860 | 0 | 0 | 0 | 6,860 | 0 | LLM-Fek'Lhr Bloodwing mk2 [CC] 1W 1D 0L |
 | G13b IRONCLAD | 0 | 3,600 | 0 | 10,001 | 13,601 | 2,501 | LLM-Qeh'Ral Ironclad mk1 [BB] 0W 2D 0L |
 | G13c VANGUARD | 5,860 | 0 | 0 | 0 | 5,860 | 0 | LLM-Qeh'Ral Vanguard mk1 [BB] 0W 2D 0L |
-| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 10W 2D 0L |
-| G15 RAMPAGE | 7,520 | 0 | 0 | 0 | 7,520 | 7,520 | LLM-C9 Warblood Rampage mk1 [CB] 13W 0D 2L |
+| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 11W 2D 0L |
+| G15 RAMPAGE | 7,520 | 0 | 0 | 0 | 7,520 | 7,520 | LLM-C9 Warblood Rampage mk1 [CB] 15W 0D 5L |
 | G16 WARBRINGER | 0 | 10,570 | 0 | 9,000 | 19,570 | 19,570 | LLM-Negh'Var Warbringer mk1 [DN] 3W 8D 1L |
 | **total** | 44,100 | 34,540 | 13,570 | 38,481 | 130,691 | | 35 designs |
 

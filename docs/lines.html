@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines and plans — every race we have built or planned ships for</title>
+<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built and flown, the StarFleet line planned, and the era-4 fillers for Cardassia, Dominion and vulcan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<style>
+:root{
+  --bg:#05080f; --panel:#0b1220; --panel-2:#0e1728; --line:#1b2a42; --line-soft:#152236;
+  --ink:#dce8f7; --muted:#7f93ad; --cyan:#6ee7ff; --cyan-dim:#2a7f96;
+  --amber:#fbbf24; --red:#fb7185; --green:#4ade80; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--cyan); text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.84em; color:#b9d5ef; background:#0c1728;
+  border:1px solid var(--line-soft); border-radius:4px; padding:.05em .3em}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+header.hero{border-bottom:1px solid var(--line); background:
+  radial-gradient(900px 380px at 12% -10%, rgba(110,231,255,.16), transparent 70%),
+  radial-gradient(700px 320px at 92% 0%, rgba(157,110,255,.14), transparent 70%),
+  linear-gradient(180deg,#070d18,#05080f)}
+.hero-inner{padding:56px 0 34px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cyan); opacity:.85; margin:0 0 12px}
+h1{font-size:clamp(30px,4.6vw,50px); line-height:1.06; margin:0; letter-spacing:-.02em; font-weight:750}
+h1 .accent{background:linear-gradient(100deg,#6ee7ff,#9d7bff 60%,#f0abfc);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:70ch; color:#a9bdd6; font-size:16.5px; margin:16px 0 20px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-family:var(--mono); font-size:12px; color:#a9c6e2; background:#0a1422;
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px; white-space:nowrap}
+main{padding:40px 0 30px}
+section{margin:0 0 44px}
+h2{font-size:22px; margin:0 0 4px; font-weight:680; letter-spacing:-.01em}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 18px; max-width:80ch}
+table.roster{width:100%; border-collapse:collapse; font-size:13.5px}
+table.roster th{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  text-align:left; font-weight:600; padding:0 10px 8px; border-bottom:1px solid var(--line)}
+table.roster td{padding:12px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+table.roster tr:hover td{background:#0a1322}
+.ship{font-size:15px; font-weight:640; white-space:nowrap}
+.ship a{color:#e8f4ff}
+.ship .dn{display:block; font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px}
+.num{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:12.5px; color:#bfd4e9}
+.rung{font-variant-numeric:tabular-nums; font-family:var(--mono); color:var(--amber); font-weight:600}
+.muted{color:var(--muted)}
+.gun{display:block; margin:0 0 3px; line-height:1.45}
+.gun b{color:#cfe4f7}
+.gl{color:var(--muted); font-size:11.5px; margin-left:6px}
+.rec{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; white-space:nowrap}
+.rec .w{color:var(--green)} .rec .d{color:var(--muted)} .rec .l{color:var(--red)}
+.rec .pct{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.note{color:#a9bdd6; font-size:12.5px; line-height:1.5}
+.warn{color:var(--amber)}
+.box{background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line);
+  border-radius:14px; padding:16px 20px; margin:0 0 14px}
+.box h3{margin:0 0 8px; font-size:15px}
+.box p{margin:0 0 8px; color:#9db2cb; font-size:13.5px}
+.box ol{margin:0; padding-left:20px; color:#9db2cb; font-size:13.5px}
+.box li{margin:0 0 5px}
+footer{border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; padding:22px 0 40px}
+@media (max-width:900px){table.roster{font-size:12.5px} .note{display:none}}
+
+table.inner { border-collapse: collapse; margin: 0; }
+table.inner th, table.inner td { padding: 3px 9px; font-size: 12px; border: 0;
+  border-bottom: 1px solid rgba(127,127,127,.18); text-align: left; }
+table.inner th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
+  opacity: .65; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hero-inner">
+  <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
+  <h1>Lines and plans <span class="accent">&#8212; where each race stands</span></h1>
+  <p class="lede">Preliminary results, in one place: the Klingon line is built and flown,
+  the StarFleet line is planned to the hull, and Cardassia, Dominion and vulcan have one
+  era-4 ship each that has never left the stat sheet. Numbers are the tools' numbers, not
+  estimates.</p>
+  <div class="chips">
+    <span class="chip">5 races</span>
+    <span class="chip">39 designs built</span>
+    <span class="chip">Klingon line: 33 groups, 130,691 research</span>
+    <span class="chip">StarFleet: 75,291 planned</span>
+    <span class="chip">8W of the retune's flights</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Where each race stands</h2>
+<table class="roster">
+<thead><tr><th>Race</th><th>What exists</th><th>State</th></tr></thead>
+<tbody>
+<tr><td class="ship"><b>Klingon</b><span class="dn">the line</span></td>
+  <td class="note">35 designs over 33 research groups, rung 0 to 23,781, plus
+  the era-4 Qeh'Ral carrier</td>
+  <td class="note"><b>Built, flown, retuned 2026-12-01.</b>
+  <a href="klingon-line.html">The roster</a> has every ship and record.</td></tr>
+<tr><td class="ship"><b>StarFleet</b><span class="dn">C10</span></td>
+  <td class="note">6 hulls, 15 research steps, 75,291
+  total &#8212; a plan, no <code>.design</code> files</td>
+  <td class="note"><b>Planned only.</b> Nothing built, nothing flown.</td></tr>
+<tr><td class="ship"><b>Cardassia</b></td>
+  <td class="note">1 era-4 capital on <code>Car_Brinok</code></td>
+  <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
+<tr><td class="ship"><b>Dominion</b></td>
+  <td class="note">1 era-4 battleship on <code>Dom_Demolisher</code></td>
+  <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
+<tr><td class="ship"><b>vulcan</b></td>
+  <td class="note">1 era-4 battleship on <code>Vul_Vultres</code></td>
+  <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
+</tbody>
+</table>
+<p class="sec-note">"Preliminary" means exactly this: only the Klingon ships have flight
+records. A design that has never flown is a loadout that fits a hull and prices to a rung,
+and that is all it is.</p>
+</section>
+
+<section>
+<h2>Klingon line &#8212; 33 groups, 130,691 research</h2>
+<p class="sec-note">Each row is one research step: what it buys (offence / defence / support,
+then the hull), what no later step mounts (<b>dead</b>), and the ships in it with their
+win-draw-loss. The record is the line's whole-flight record; the current build's own
+record is on <a href="klingon-line.html">the roster page</a>, which scores only flights
+newer than the design file.</p>
+<table class="roster">
+<thead><tr><th>Group</th><th>off / def / sup</th><th>hull</th><th>step</th>
+<th>dead</th><th>Ships and record</th></tr></thead>
+<tbody>
+<tr>
+<td class="ship"><span class="rung">G0 BARE</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">0</span></td>
+<td class="note">0</td>
+<td class="note">LLM-B&#x27;rel Ember mk1 [PC] 2W 0D 6L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G0a SHIELD</span></td>
+<td class="note">0 / 350 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">350</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D12 Buckler mk1 [PC] 2W 0D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G0b ARMOUR</span></td>
+<td class="note">0 / 450 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">450</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D12 Rampart mk1 [PC] 1W 0D 1L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G0c FLAK</span></td>
+<td class="note">0 / 520 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">520</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D12 Flak mk1 [PC] 0W 1D 1L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G0d STING</span></td>
+<td class="note">710 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">710</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D12 Sting mk1 [PC] 1W 0D 2L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1 SABRE</span></td>
+<td class="note">570 / 0 / 360</td>
+<td class="note">380</td>
+<td><span class="rung">1,310</span></td>
+<td class="note">140</td>
+<td class="note">LLM-Riskadh Sabre mk1 [PF] 14W 0D 2L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1a TROOP</span></td>
+<td class="note">0 / 0 / 1,100</td>
+<td class="note">0</td>
+<td><span class="rung">1,100</span></td>
+<td class="note">600</td>
+<td class="note">LLM-D10Riskadh Legion mk1 [PF] 0W 0D 1L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1b BOMBER</span></td>
+<td class="note">0 / 0 / 410</td>
+<td class="note">0</td>
+<td><span class="rung">410</span></td>
+<td class="note">0</td>
+<td class="note">LLM-B&#x27;rel Bomber mk1 [PC] unflown</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2 TORCH</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">600</td>
+<td><span class="rung">600</span></td>
+<td class="note">600</td>
+<td class="note">LLM-Komo Val Torch mk1 [TB] 6W 0D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G3 K&#x27;TINGA</span></td>
+<td class="note">0 / 0 / 400</td>
+<td class="note">4,400</td>
+<td><span class="rung">4,800</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 K&#x27;tinga mk1 [CA] 6W 0D 5L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G3b BOMBER</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">0</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Bomber mk1 [CA] unflown</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G4 BIRD</span></td>
+<td class="note">890 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">890</span></td>
+<td class="note">530</td>
+<td class="note">LLM-Plasma Bird mk4 [PC] 0W 0D 3L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G5 BLAZE</span></td>
+<td class="note">1,220 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">1,220</span></td>
+<td class="note">0</td>
+<td class="note">LLM-SuQ&#x27;Jagh Blaze mk1 [CL] 9W 0D 4L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G6 PURPLE</span></td>
+<td class="note">1,740 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">1,740</span></td>
+<td class="note">1,740</td>
+<td class="note">LLM-B&#x27;rel mk1 [PC] 4W 0D 2L, LLM-Plasma Bird mk3 [PC] 1W 0D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G7 MISSILE</span></td>
+<td class="note">2,820 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,820</span></td>
+<td class="note">820</td>
+<td class="note">LLM-D4 Missile Bird mk1 [PC] 2W 0D 3L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G8 PREDATOR</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">2,000</td>
+<td><span class="rung">2,000</span></td>
+<td class="note">2,000</td>
+<td class="note">LLM-D4 Predator mk1 [DD] 0W 1D 6L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G8b HARRIER</span></td>
+<td class="note">4,920 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">4,920</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Harrier mk1 [CA] 0W 2D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G9 BLUE</span></td>
+<td class="note">2,880 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,880</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Plasma Bird mk2 [PC] 0W 3D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G10 KVORT</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">1,600</td>
+<td><span class="rung">1,600</span></td>
+<td class="note">1,600</td>
+<td class="note">LLM-K&#x27;vort mk1 [FF] 5W 0D 3L, LLM-Plasma Bird mk1 [PC] 8W 1D 1L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G10a SENTINEL</span></td>
+<td class="note">0 / 1,500 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">1,500</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Sentinel mk1 [CA] 1W 0D 3L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G10b ANVIL</span></td>
+<td class="note">0 / 2,650 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,650</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Anvil mk1 [CA] 3W 0D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G10c AEGIS</span></td>
+<td class="note">0 / 8,600 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">8,600</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Aegis mk1 [CA] 0W 0D 2L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G11 HAMMER</span></td>
+<td class="note">2,860 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,860</span></td>
+<td class="note">0</td>
+<td class="note">LLM-D7 Hammer mk1 [CA] 7W 2D 6L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G11a HIVE</span></td>
+<td class="note">0 / 0 / 11,300</td>
+<td class="note">6,500</td>
+<td><span class="rung">17,800</span></td>
+<td class="note">11,300</td>
+<td class="note">LLM-C9 Hive mk1 [CB] 0W 1D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G11b WARDEN</span></td>
+<td class="note">5,250 / 1,200 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">6,450</span></td>
+<td class="note">2,150</td>
+<td class="note">LLM-Kron Warden mk1 [BC] 1W 1D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G12 KRON</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">0</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Kron Warhammer mk1 [BC] 6W 0D 1L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G13 BLOODWING</span></td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">4,000</td>
+<td><span class="rung">4,000</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Fek&#x27;Lhr Bloodwing mk1 [CC] 6W 2D 6L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G13a BLOODWING2</span></td>
+<td class="note">6,860 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">6,860</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Fek&#x27;Lhr Bloodwing mk2 [CC] 1W 1D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G13b IRONCLAD</span></td>
+<td class="note">0 / 3,600 / 0</td>
+<td class="note">10,001</td>
+<td><span class="rung">13,601</span></td>
+<td class="note">2,501</td>
+<td class="note">LLM-Qeh&#x27;Ral Ironclad mk1 [BB] 0W 2D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G13c VANGUARD</span></td>
+<td class="note">5,860 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">5,860</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Qeh&#x27;Ral Vanguard mk1 [BB] 0W 2D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G14 TALON</span></td>
+<td class="note">0 / 5,100 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">5,100</span></td>
+<td class="note">0</td>
+<td class="note">LLM-Qeh&#x27;Ral Iron Talon mk1 [BB] 11W 2D 0L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G15 RAMPAGE</span></td>
+<td class="note">7,520 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">7,520</span></td>
+<td class="note">7,520</td>
+<td class="note">LLM-C9 Warblood Rampage mk1 [CB] 15W 0D 5L</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G16 WARBRINGER</span></td>
+<td class="note">0 / 10,570 / 0</td>
+<td class="note">9,000</td>
+<td><span class="rung">19,570</span></td>
+<td class="note">19,570</td>
+<td class="note">LLM-Negh&#x27;Var Warbringer mk1 [DN] 3W 8D 1L</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>The 2026-12-01 retune, flown</h2>
+<p class="sec-note">Three ships changed and were re-flown the same night: 16 flights, both
+directions, 90&#160;s cap, against the group before and after each on the line and the mod's
+own designs at the same bill. A margin inside &#177;5% of the last sample's health is a draw.
+The point of the batch was whether the rebuilds made the rungs better, not whether the ships
+win.</p>
+<table class="roster">
+<thead><tr><th>Ship</th><th>Record</th><th>Opponents</th></tr></thead>
+<tbody>
+<tr>
+<td class="ship"><b>LLM-D7 K&#x27;tinga mk1</b><span class="dn">G3 K&#x27;TINGA &#183;
+  814 &#8594; <b>2,752</b> build &#183; 0.57&#215; its rung</span>
+  <div class="note" style="margin-top:6px">Rebuilt as a complete D7: 18 photon tubes and 4 cannon on all 262 cells, instead of 6 guns. The rung pays 4,400 for the hull, so the ship has to be worth the hull.</div></td>
+<td><span class="rec"><span class="w">6W</span> <span class="d">0D</span>
+  <span class="l">0L</span><span class="pct">6 flights</span></span></td>
+<td><table class="inner"><tr><th>opponent</th><th>n</th><th>W-D-L</th>
+  <th>hp% / theirs</th></tr><tr><td>Kulrathi-Pitsaw MK1</td><td>2</td><td>2W 0D 0L</td><td>99% / 34%</td></tr><tr><td>LLM-Plasma Bird mk4</td><td>2</td><td>2W 0D 0L</td><td>100% / 10%</td></tr><tr><td>Opteris-Soldier mk1</td><td>2</td><td>2W 0D 0L</td><td>99% / 8%</td></tr></table></td>
+</tr>
+<tr>
+<td class="ship"><b>LLM-D7 Sentinel mk1</b><span class="dn">G10a SENTINEL &#183;
+  1,625 &#8594; <b>1,003</b> build &#183; 0.67&#215; its rung</span>
+  <div class="note" style="margin-top:6px">Leaned to one 10KW shield cell and one tri-tube. Aegis does the same job with a canopy for 779.</div></td>
+<td><span class="rec"><span class="w">0W</span> <span class="d">0D</span>
+  <span class="l">4L</span><span class="pct">4 flights</span></span></td>
+<td><table class="inner"><tr><th>opponent</th><th>n</th><th>W-D-L</th>
+  <th>hp% / theirs</th></tr><tr><td>LLM-D7 Anvil mk1</td><td>2</td><td>0W 0D 2L</td><td>50% / 98%</td></tr><tr><td>LLM-K&#x27;vort mk1</td><td>2</td><td>0W 0D 2L</td><td>46% / 80%</td></tr></table></td>
+</tr>
+<tr>
+<td class="ship"><b>LLM-C9 Warblood Rampage mk1</b><span class="dn">G15 RAMPAGE &#183;
+  7,726 &#8594; <b>7,410</b> build &#183; 0.99&#215; its rung</span>
+  <div class="note" style="margin-top:6px">Two <code>AdvAmplifier</code> deleted: no node in the tree unlocks the module, so 384 of build bought nothing.</div></td>
+<td><span class="rec"><span class="w">2W</span> <span class="d">0D</span>
+  <span class="l">4L</span><span class="pct">6 flights</span></span></td>
+<td><table class="inner"><tr><th>opponent</th><th>n</th><th>W-D-L</th>
+  <th>hp% / theirs</th></tr><tr><td>C9Warblood mk1</td><td>2</td><td>0W 0D 2L</td><td>68% / 97%</td></tr><tr><td>LLM-Qeh&#x27;Ral Iron Talon mk1</td><td>2</td><td>0W 0D 2L</td><td>91% / 98%</td></tr><tr><td>Romulan-Rom-Hveik mk2</td><td>2</td><td>2W 0D 0L</td><td>100% / 67%</td></tr></table></td>
+</tr>
+</tbody>
+</table>
+<div class="box" style="margin-top:18px">
+<p><b>The K'tinga is the batch's result: 1W&#160;5L before, 6W&#160;0L after.</b> It was the
+line's worst hull-payer &#8212; a 4,400-credit hull carrying 814 credits of ship. As a
+complete D7 it beats everything at its bill both ways, ending at 98&#8211;100% health against
+all three.</p>
+<p><b>The Sentinel got worse, and that is the honest answer.</b> The lean build (one 10KW
+cell, one tri-tube) lost all four flights, both directions against both neighbours, where
+the 1,625 build went 1&#8211;1: on 262 cells the 622 credits of hull points were doing the
+fighting, not the gun. Reverting it, or leaning it less, is the open question on this rung.</p>
+<p><b>The Rampage lost nothing by losing the dead module</b> &#8212; 2W&#160;4L, beating the
+Romulan cruiser at 100% both ways, losing to the mod's own C9 both ways and to the Talon a
+rung above by five points each way. Deleting <code>AdvAmplifier</code> removed 384 of build
+and nothing that fires.</p>
+<p><b>What did not change.</b> The Ironclad was already a complete ship &#8212; 13 weapons,
+1,180 of 1,188 cells &#8212; and the audit that called it unarmed was wrong. The Vanguard was
+not trimmed: on the same hull as the Ironclad, a 5,500 build would be the weaker ship at the
+deeper rung.</p>
+</div>
+</section>
+
+<section>
+<h2>StarFleet &#8212; planned to the hull, not built</h2>
+<p class="sec-note">15 research steps over 6 hulls, 75,291
+total (offence 19,070 / defence 22,880 / support
+2,960 / hull 30,381). A <b>step</b> is what the ladder
+pays at that rung, a <b>key</b> is the design's whole bill, a <b>rung</b> is its deepest node
+&#8212; which is why Phalanx bills 23,700 at rung 10,700. The theme: hold the range, show the
+shield, answer with more force than was brought; phasers first, photons as the signature,
+shields as the identity, and good warp with mediocre sublight.</p>
+<table class="roster">
+<thead><tr><th>Group</th><th>Design</th><th>off / def / sup</th><th>hull</th>
+<th>step</th><th>key</th><th>rung</th></tr></thead>
+<tbody>
+<tr>
+<td class="ship"><span class="rung">G0 OBERTH CUTTER</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Oberth Cutter mk1</td>
+<td class="note">0 / 210 / 0</td>
+<td class="note">100</td>
+<td><span class="rung">310</span></td>
+<td class="note">310</td>
+<td class="note">210</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1 MIRANDA SABRE</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Miranda Sabre mk1</td>
+<td class="note">710 / 0 / 0</td>
+<td class="note">380</td>
+<td><span class="rung">1,090</span></td>
+<td class="note">1,400</td>
+<td class="note">560</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1a MIRANDA BULWARK</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Miranda Bulwark mk1</td>
+<td class="note">0 / 1,050 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">1,050</span></td>
+<td class="note">2,450</td>
+<td class="note">660</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G1b MIRANDA FLAK</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Miranda Flak mk1</td>
+<td class="note">320 / 520 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">840</span></td>
+<td class="note">3,290</td>
+<td class="note">660</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2 EXCELSIOR HALBERD</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Halberd mk1</td>
+<td class="note">190 / 0 / 360</td>
+<td class="note">900</td>
+<td><span class="rung">1,450</span></td>
+<td class="note">4,740</td>
+<td class="note">1,380</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2a EXCELSIOR RAMPART</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Rampart mk1</td>
+<td class="note">0 / 4,700 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">4,700</span></td>
+<td class="note">9,440</td>
+<td class="note">4,260</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2b EXCELSIOR AEGIS</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Aegis mk1</td>
+<td class="note">2,060 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,060</span></td>
+<td class="note">11,500</td>
+<td class="note">4,260</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2c EXCELSIOR SENTINEL</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Sentinel mk1</td>
+<td class="note">900 / 1,200 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">2,100</span></td>
+<td class="note">13,600</td>
+<td class="note">4,260</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2d EXCELSIOR SHIELD</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Shield mk1</td>
+<td class="note">0 / 4,600 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">4,600</span></td>
+<td class="note">18,200</td>
+<td class="note">5,200</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G2e EXCELSIOR PHALANX</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Excelsior Phalanx mk1</td>
+<td class="note">0 / 5,500 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">5,500</span></td>
+<td class="note">23,700</td>
+<td class="note">10,700</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G3 AKIRA SPEAR</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Akira Spear mk1</td>
+<td class="note">1,060 / 0 / 600</td>
+<td class="note">3,500</td>
+<td><span class="rung">5,160</span></td>
+<td class="note">28,860</td>
+<td class="note">10,700</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G3a AKIRA LANCE</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Akira Lance mk1</td>
+<td class="note">4,110 / 0 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">4,110</span></td>
+<td class="note">32,970</td>
+<td class="note">10,700</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G4 SOVEREIGN VANGUARD</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Sovereign Vanguard mk1</td>
+<td class="note">5,860 / 0 / 2,000</td>
+<td class="note">6,500</td>
+<td><span class="rung">14,360</span></td>
+<td class="note">47,330</td>
+<td class="note">11,380</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G4a SOVEREIGN BASTION</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Sovereign Bastion mk1</td>
+<td class="note">3,860 / 5,100 / 0</td>
+<td class="note">0</td>
+<td><span class="rung">8,960</span></td>
+<td class="note">56,290</td>
+<td class="note">11,380</td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">G5 GALAXY BASTION</span>
+  <span class="dn">planned</span></td>
+<td class="note">LLM-Galaxy Bastion mk1</td>
+<td class="note">0 / 0 / 0</td>
+<td class="note">19,001</td>
+<td><span class="rung">19,001</span></td>
+<td class="note">68,791</td>
+<td class="note">23,881</td>
+</tr>
+</tbody>
+</table>
+<p class="sec-note">No design exists for any of these rows, so there is no record to show.
+The traps found while planning are in <code>specs/federation-line-plan.md</code>: frigate
+shields are frigate-only, organic plate dominates every other armour, 4x4 engines have no
+legal origin below the Sovereign, and the Galaxy's 19,001 hull chain is the only step in the
+line that buys no gun.</p>
+</section>
+
+<section>
+<h2>Era-4 fillers &#8212; built, never flown</h2>
+<p class="sec-note">Era 4 was the empty band: 18 designs in the whole mod, and Klingon,
+Cardassia, Dominion and vulcan had none. These four ships fill it with weapons the race
+could already research, so the era comes from the hull and no tech is added. Cost is the
+module build bill.</p>
+<table class="roster">
+<thead><tr><th>Design</th><th>Role</th><th>Cells</th><th>Build</th><th>Hull points</th>
+<th>Record</th></tr></thead>
+<tbody>
+<tr>
+<td class="ship"><span class="rung">`LLM-Qeh&#x27;Ral Class carrier mk1`</span>
+  <span class="dn">Klingon &#183; `Kling_QehRal`</span></td>
+<td class="note">carrier</td>
+<td class="note">1,060/1,188</td>
+<td><span class="rung">8,312</span></td>
+<td class="note">2.37 M</td>
+<td class="note"><span class="muted">not flown</span></td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">`LLM-Brinock mk1`</span>
+  <span class="dn">Cardassia &#183; `Car_Brinok`</span></td>
+<td class="note">capital</td>
+<td class="note">861/1,000</td>
+<td><span class="rung">6,452</span></td>
+<td class="note">2.46 M</td>
+<td class="note"><span class="muted">not flown</span></td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">`LLM-Demolisher Class mk1`</span>
+  <span class="dn">Dominion &#183; `Dom_Demolisher`</span></td>
+<td class="note">battleship</td>
+<td class="note">584/708</td>
+<td><span class="rung">4,357</span></td>
+<td class="note">1.15 M</td>
+<td class="note"><span class="muted">not flown</span></td>
+</tr>
+<tr>
+<td class="ship"><span class="rung">`LLM-Vultres Class mk1`</span>
+  <span class="dn">vulcan &#183; `Vul_Vultres`</span></td>
+<td class="note">battleship</td>
+<td class="note">657/762</td>
+<td><span class="rung">6,631</span></td>
+<td class="note">2.71 M</td>
+<td class="note"><span class="muted">not flown</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Download the ships</h2>
+<div class="box">
+<p><a class="btn primary" href="packs/stsa-klingon-line.zip" download>Download the Klingon pack</a>
+&#160; 36 designs in one archive &#8212; the 35-ship line and the era-4 carrier.</p>
+<p style="margin-top:10px">The archive carries a <code>README.md</code> with the install
+steps and, for the Klingons only, how to <b>replace</b> the mod's own Klingon roster instead
+of adding to it: the mod ships 146 Klingon designs and only 22 of the armed ones are
+priceable, so the old combat roster is what the AI wastes research on. The README also says
+which civil designs to keep and how to undo the swap.</p>
+<p style="margin-top:10px">Single files are on <a href="klingon-line.html">the roster
+page</a>, one download per ship. Source: <code>STSA-Ship/designs/</code>, regenerated by
+<code>tools/build-pack.sh</code>.</p>
+</div>
+</section>
+
+<section>
+<h2>What is measured, and what is not</h2>
+<div class="box">
+<p><b>Measured.</b> Every design's module inventory, bill and rung
+(<code>design-bill.py</code>), the line's research groups and their marginals
+(<code>line-groups.py</code>), and every flight record (<code>aar.py</code>) from the headless
+arena, scored on the last sample's <code>HealthPercent</code> because the duel's
+<code>Winner</code>/<code>EndReason</code> contradict the samples.</p>
+<p><b>Not measured.</b> Campaign balance. Production pace, Naval Tradition's &#8722;20% build
+cost, AI difficulty and era timing are all outside the arena, and nothing here has been
+played through a real game. The StarFleet line has never been built at all.</p>
+<p><b>Known limits.</b> No design carries a dead module any more (the C9's
+<code>AdvAmplifier</code> went in the retune). Most of the line has no point defence; the
+capitals carry <code>EnergyPDHeavy</code>. The Negh'Var is a 0.497 STL platform, and that is
+a design choice, not a bug.</p>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<p>Generated 2026-12-01 01:21 by <code>tools/build-lines-page.py</code> from
+<code>specs/klingon-line-groups.md</code>, <code>specs/federation-line-plan.md</code>,
+<code>specs/e4-ships.md</code>, <code>tools/build-bill.py</code> and the retune's duel logs.
+<span><a href="index.html">status page</a> &#183; <a href="klingon-line.html">Klingon
+roster</a> &#183; <a href="klingon.html">weapon types</a> &#183;
+<a href="https://github.com/crunchygremlin/STSA-Ship">source</a></span></p>
+</footer>
+</body>
+</html>

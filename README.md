@@ -35,6 +35,15 @@ tracker (four groups, their best ships, and the fights between them) is
 [klingon.html](https://crunchygremlin.github.io/STSA-Ship/klingon.html), built from
 `specs/klingon-clusters.json` by `tools/build-cluster-page.py`.
 
+**Lines and plans:** [lines.html](https://crunchygremlin.github.io/STSA-Ship/lines.html)
+— preliminary results per race: the Klingon line built and flown
+([roster](https://crunchygremlin.github.io/STSA-Ship/klingon-line.html), 35 ships),
+StarFleet's 15-step plan, and the era-4 fillers for Cardassia, Dominion and vulcan.
+The Klingon ships download as one archive,
+[packs/stsa-klingon-line.zip](https://crunchygremlin.github.io/STSA-Ship/packs/stsa-klingon-line.zip),
+with a README on installing them and replacing the mod's own Klingon roster
+(`specs/pack-readme.md`, packed by `tools/build-pack.sh`).
+
 ### What needs work
 
 - **The Corsair/Draugar line stops at era 3.** Every other cluster reaches the
