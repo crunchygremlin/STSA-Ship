@@ -1,0 +1,73 @@
+# LLM-Miranda Flak mk1 - StarFleet frigate, group G1b, key 3,290
+#
+# The Bulwark plus KineticWeapons:160, AutoTuretsMk1:160 and Point Defense:520:
+# two 180-degree auto turrets on the bow and eight 1x1 interceptor cannons.  This
+# is the answer to Klingon torpedoes and wings; a Fed line without it has no PD
+# at all until the EnergyPDHeavy step at G2c.
+# Planned in specs/federation-line-plan.md.
+Name: LLM-Miranda Flak mk1
+Hull: Terran/Fed_Miranda
+Role: frigate
+Style: fed
+Combat: ShortRange
+Fill: Fed_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+t Fed_PhotonTorpedo_Mk1
+P Fed_PhaserCannon
+Q Fed_PhaserCannon_2x2
+V Fed_Shield_1KW
+A auto_turets_mk1
+o BosonTransmiter
+L LaserCannon
+E Engine
+W WarpEngine_1x1
+
+blocks:
+# --- command
+c 6 6
+s 6-7 7
+# --- photon tubes on the rim, two forward and two aft of the wing root
+t 2 5-7
+t 11 5-7
+t 2 12-14
+t 11 12-14
+# --- rim phasers on the forward saucer
+P 1 3-5
+P 12 3-5
+P 3 3-5
+P 10 3-5
+# --- 2x2 banks below the wing root
+Q 2-3 8-9
+Q 10-11 8-9
+# --- 1KW cells: four under the wing root, two on the waist, two aft
+V 4-5 5-6
+V 8-9 5-6
+V 4-5 7-8
+V 8-9 7-8
+V 3-4 12-13
+V 9-10 12-13
+V 5-6 12-13
+V 7-8 12-13
+# --- flak: two 2x4 turrets on the bow, eight interceptors on the rim
+A 5-6 0-3
+A 7-8 0-3
+# two relays reach the bow mounts: no I cell is inside a plant's radius there
+o 4 1
+o 9 1
+L 1 9
+L 13 9
+L 0 6
+L 0 7
+L 13 6
+L 13 7
+L 2 10
+L 3 10
+# --- engines
+E 1 10
+W 4 15
+W 5 15
+W 8 15
+W 9 15

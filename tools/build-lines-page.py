@@ -14,6 +14,7 @@ built before, and why. Everything numeric around it is measured.
     python3 tools/build-lines-page.py
 """
 
+import datetime
 import glob
 import html
 import importlib.util
@@ -37,12 +38,13 @@ RETUNE = [
      "Rebuilt as a complete D7: 18 photon tubes and 4 cannon on all 262 cells, "
      "instead of 6 guns. The rung pays 4,400 for the hull, so the ship has to be "
      "worth the hull."),
-    ("LLM-D7 Sentinel mk1", "G10a SENTINEL", 1625, 1500,
-     "Leaned to one 10KW shield cell and one tri-tube. Aegis does the same job "
-     "with a canopy for 779."),
-    ("LLM-C9 Warblood Rampage mk1", "G15 RAMPAGE", 7726, 7520,
-     "Two <code>AdvAmplifier</code> deleted: no node in the tree unlocks the "
-     "module, so 384 of build bought nothing."),
+    ("LLM-D7 Sentinel mk1", "G10a SENTINEL", 1003, 1500,
+     "Re-evolved after the lean lost 0-2: four tri-tube bays, two 3x3 10KW cells "
+     "and three cockpits. One tube fired twice and did no damage at all."),
+    ("LLM-C9 Warblood Rampage mk1", "G15 RAMPAGE", 7410, 7520,
+     "Re-evolved after both C9 flights went silent at 20&#160;s: a Bridge and a "
+     "second cockpit replace the single 500-hp command module, and the ship "
+     "closes to brawl instead of standing off at 12k."),
 ]
 
 
@@ -72,15 +74,22 @@ def num(s):
     return int(re.sub(r"[^\d-]", "", s) or 0)
 
 
-def retune_flights():
-    """The retune batch's flights, grouped by our design then by opponent.
+def retune_flights(tags=("rt-", "evo-"), names=None):
+    """A batch's flights, grouped by our design then by opponent.
 
     Read from the duels directly rather than through `aar.py --json`: when both
     sides are ours, aar reports the flight once, for the side it picked, so a
     ship's own flight count comes up short. Here every flight is scored for each
     of our designs in it, which is what a record has to mean.
     """
-    names = {n for n, *_ in RETUNE}
+    names = names or {n for n, *_ in RETUNE}
+    # Only flights newer than the design file count: a rebuilt ship's old record
+    # is a record of a ship that no longer exists.
+    cutoff = {}
+    for n in names:
+        p = os.path.join(REPO, "designs", n + ".design")
+        if os.path.exists(p):
+            cutoff[n] = os.path.getmtime(p)
     by = {}
     for path in glob.glob(os.path.join(REPO, "stardrives", "stardrive*",
                                        "combat-data", "duel-*.json")):
@@ -88,12 +97,17 @@ def retune_flights():
             d = json.load(open(path, encoding="utf-8", errors="replace"))
         except (OSError, ValueError):
             continue
-        if not str(d.get("Tag") or "").startswith("rt-"):
+        if not str(d.get("Tag") or "").startswith(tags):
             continue
+        try:
+            flew = datetime.datetime.fromisoformat(
+                str(d.get("GeneratedAt")).replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            flew = 0
         samples = d.get("Samples") or [{}]
         for side, other in (("A", "B"), ("B", "A")):
             mine = (d.get("Ship" + side) or {}).get("Design")
-            if mine not in names:
+            if mine not in names or flew < cutoff.get(mine, 0):
                 continue
             foe = (d.get("Ship" + other) or {}).get("Design") or "?"
             hp = samples[-1].get(side, {}).get("HealthPercent", 1)
@@ -102,6 +116,14 @@ def retune_flights():
             by.setdefault(mine, {}).setdefault(foe, []).append(
                 dict(result=res, hp=hp, opp_hp=ohp))
     return by
+
+
+def starfleet_flights(tags):
+    """Same reader, for the StarFleet steps named in the plan table."""
+    names = {r["design"] for r in
+             md_rows(os.path.join(SPECS, "federation-line-plan.md"), "group")
+             if not r["group"].startswith("**")}
+    return retune_flights(tags, names)
 
 
 def builds(paths):
@@ -141,7 +163,8 @@ def main():
     line = md_rows(os.path.join(SPECS, "klingon-line-groups.md"), "group")
     fed = md_rows(os.path.join(SPECS, "federation-line-plan.md"), "group")
     e4 = md_rows(os.path.join(SPECS, "e4-ships.md"), "design")
-    flights = retune_flights()
+    flights = retune_flights(("rt-", "evo-"))
+    fed_flights = starfleet_flights(("fed-",))
 
     klingon = [r for r in line if not r["group"].startswith("**")]
     total = next(r for r in line if r["group"].startswith("**"))
@@ -155,7 +178,10 @@ def main():
             raise SystemExit(f"build-bill.py did not price {name}")
 
     e4_paths = sorted(glob.glob(os.path.join(REPO, "designs", "e4", "*.design")))
-    built_all = len(glob.glob(os.path.join(REPO, "designs", "LLM-*.design"))) + len(e4_paths)
+    fed_paths = sorted(glob.glob(os.path.join(REPO, "designs", "fed", "*.design")))
+    built_fed = {os.path.basename(p)[:-len(".design")] for p in fed_paths}
+    built_all = (len(glob.glob(os.path.join(REPO, "designs", "LLM-*.design")))
+                 + len(e4_paths) + len(fed_paths))
 
     # --- Klingon group table -------------------------------------------------
     rows = []
@@ -199,15 +225,27 @@ def main():
     # --- StarFleet plan ------------------------------------------------------
     frows = []
     for r in fed_steps:
+        name = r["design"]
+        if name in built_fed:
+            mine = [f for fs in fed_flights.get(name, {}).values() for f in fs]
+            rec, w, d, l = result_cell(mine) if mine else ("unflown", 0, 0, 0)
+            state = f'<span class="rec"><span class="w">{w}W</span> ' \
+                    f'<span class="d">{d}D</span> <span class="l">{l}L</span>' \
+                    f'<span class="pct">{len(mine)} flights</span></span>'
+            tag = '<span class="dn">built</span>'
+        else:
+            state = '<span class="muted">not built</span>'
+            tag = '<span class="dn">planned</span>'
         frows.append(f"""<tr>
 <td class="ship"><span class="rung">{html.escape(r["group"])}</span>
-  <span class="dn">planned</span></td>
-<td class="note">{html.escape(r["design"])}</td>
+  {tag}</td>
+<td class="note">{html.escape(name)}</td>
 <td class="note">{num(r["off"]):,} / {num(r["def"]):,} / {num(r["sup"]):,}</td>
 <td class="note">{num(r["hull"]):,}</td>
 <td><span class="rung">{num(r["step"]):,}</span></td>
 <td class="note">{num(r["key"]):,}</td>
 <td class="note">{num(r["rung"]):,}</td>
+<td class="note">{state}</td>
 </tr>""")
 
     # --- era-4 fillers -------------------------------------------------------
@@ -232,7 +270,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lines and plans — every race we have built or planned ships for</title>
-<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built and flown, the StarFleet line planned, and the era-4 fillers for Cardassia, Dominion and vulcan.">
+<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the first four StarFleet steps built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
 <style>{css()}
 table.inner {{ border-collapse: collapse; margin: 0; }}
@@ -246,16 +284,16 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
 <header class="hero"><div class="wrap hero-inner">
   <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
   <h1>Lines and plans <span class="accent">&#8212; where each race stands</span></h1>
-  <p class="lede">Preliminary results, in one place: the Klingon line is built and flown,
-  the StarFleet line is planned to the hull, and Cardassia, Dominion and vulcan have one
-  era-4 ship each that has never left the stat sheet. Numbers are the tools' numbers, not
-  estimates.</p>
+  <p class="lede">Preliminary results, in one place: the Klingon line is built, flown and
+  evolved; the StarFleet line has its first four steps built and flown; and Cardassia,
+  Dominion and vulcan have one era-4 ship each that has never left the stat sheet. Numbers
+  are the tools' numbers, not estimates.</p>
   <div class="chips">
     <span class="chip">5 races</span>
     <span class="chip">{built_all} designs built</span>
     <span class="chip">Klingon line: {len(klingon)} groups, {num(total["all"]):,} research</span>
-    <span class="chip">StarFleet: {num(fed_total["step"]):,} planned</span>
-    <span class="chip">{rw}W of the retune's flights</span>
+    <span class="chip">StarFleet: {len(built_fed)} of {len(fed_steps)} steps built</span>
+    <span class="chip">{rw}W in the retune's flights</span>
   </div>
 </div></header>
 
@@ -268,12 +306,14 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
 <tr><td class="ship"><b>Klingon</b><span class="dn">the line</span></td>
   <td class="note">35 designs over {len(klingon)} research groups, rung 0 to 23,781, plus
   the era-4 Qeh'Ral carrier</td>
-  <td class="note"><b>Built, flown, retuned 2026-12-01.</b>
+  <td class="note"><b>Built, flown, retuned and evolved 2026-12-01.</b>
   <a href="klingon-line.html">The roster</a> has every ship and record.</td></tr>
 <tr><td class="ship"><b>StarFleet</b><span class="dn">C10</span></td>
   <td class="note">6 hulls, {len(fed_steps)} research steps, {num(fed_total["step"]):,}
-  total &#8212; a plan, no <code>.design</code> files</td>
-  <td class="note"><b>Planned only.</b> Nothing built, nothing flown.</td></tr>
+  total &#8212; {len(built_fed)} <code>.design</code> files, all in the first two groups</td>
+  <td class="note"><b>{len(built_fed)} of {len(fed_steps)} steps built and flown.</b>
+  The Oberth and the three Miranda refits have records; the Excelsior, Akira, Sovereign
+  and Galaxy are still plan.</td></tr>
 <tr><td class="ship"><b>Cardassia</b></td>
   <td class="note">1 era-4 capital on <code>Car_Brinok</code></td>
   <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
@@ -307,12 +347,12 @@ newer than the design file.</p>
 </section>
 
 <section>
-<h2>The 2026-12-01 retune, flown</h2>
-<p class="sec-note">Three ships changed and were re-flown the same night: 16 flights, both
-directions, 90&#160;s cap, against the group before and after each on the line and the mod's
-own designs at the same bill. A margin inside &#177;5% of the last sample's health is a draw.
-The point of the batch was whether the rebuilds made the rungs better, not whether the ships
-win.</p>
+<h2>The 2026-12-01 retune and evolution, flown</h2>
+<p class="sec-note">Three ships changed, were re-flown, and the two losers were rebuilt again
+and re-flown: 28 flights, both directions, 90&#160;s cap, against the group before and after
+each on the line and the mod's own designs at the same bill. A margin inside &#177;5% of the
+last sample's health is a draw. The records below are the newest batch for each ship: the
+retune's own numbers are kept in <code>specs/line-variance.md</code>.</p>
 <table class="roster">
 <thead><tr><th>Ship</th><th>Record</th><th>Opponents</th></tr></thead>
 <tbody>
@@ -324,14 +364,18 @@ win.</p>
 line's worst hull-payer &#8212; a 4,400-credit hull carrying 814 credits of ship. As a
 complete D7 it beats everything at its bill both ways, ending at 98&#8211;100% health against
 all three.</p>
-<p><b>The Sentinel got worse, and that is the honest answer.</b> The lean build (one 10KW
-cell, one tri-tube) lost all four flights, both directions against both neighbours, where
-the 1,625 build went 1&#8211;1: on 262 cells the 622 credits of hull points were doing the
-fighting, not the gun. Reverting it, or leaning it less, is the open question on this rung.</p>
-<p><b>The Rampage lost nothing by losing the dead module</b> &#8212; 2W&#160;4L, beating the
-Romulan cruiser at 100% both ways, losing to the mod's own C9 both ways and to the Talon a
-rung above by five points each way. Deleting <code>AdvAmplifier</code> removed 384 of build
-and nothing that fires.</p>
+<p><b>The Sentinel went from no ship to a ship.</b> The lean build (one 10KW cell, one
+tri-tube) lost all four flights &#8212; against the Anvil it fired twice and did
+<b>zero damage</b>. Four tri-tube bays, two 10KW cells and three cockpits later it beats the
+K'vort, its cheaper neighbour, in both directions, and only loses to the Anvil, the rung
+above it. That is the shape a rung is supposed to have.</p>
+<p><b>The Rampage's problem was command, not guns.</b> Both C9 flights had every weapon go
+silent at t&#8776;20&#160;s: the single 500-hp cockpit was among the kills and the 1x1
+reactors that lit the muzzle bands died in the same volley. A Bridge plus a second cockpit
+fixed the silence, and closing to <code>ShortRange</code> brought the four 180&#176; turrets
+into a fight they had never entered. It now beats the Talon, a rung and 3,500 research above
+it, both ways, and <b>draws</b> the mod's own C9 (rung 12,150, bill 147,540 against our
+114,480) both ways instead of losing.</p>
 <p><b>What did not change.</b> The Ironclad was already a complete ship &#8212; 13 weapons,
 1,180 of 1,188 cells &#8212; and the audit that called it unarmed was wrong. The Vanguard was
 not trimmed: on the same hull as the Ironclad, a 5,500 build would be the weaker ship at the
@@ -340,7 +384,7 @@ deeper rung.</p>
 </section>
 
 <section>
-<h2>StarFleet &#8212; planned to the hull, not built</h2>
+<h2>StarFleet &#8212; four steps built and flown, eleven still plan</h2>
 <p class="sec-note">{len(fed_steps)} research steps over 6 hulls, {num(fed_total["step"]):,}
 total (offence {num(fed_total["off"]):,} / defence {num(fed_total["def"]):,} / support
 {num(fed_total["sup"]):,} / hull {num(fed_total["hull"]):,}). A <b>step</b> is what the ladder
@@ -350,16 +394,18 @@ shield, answer with more force than was brought; phasers first, photons as the s
 shields as the identity, and good warp with mediocre sublight.</p>
 <table class="roster">
 <thead><tr><th>Group</th><th>Design</th><th>off / def / sup</th><th>hull</th>
-<th>step</th><th>key</th><th>rung</th></tr></thead>
+<th>step</th><th>key</th><th>rung</th><th>record</th></tr></thead>
 <tbody>
 {chr(10).join(frows)}
 </tbody>
 </table>
-<p class="sec-note">No design exists for any of these rows, so there is no record to show.
-The traps found while planning are in <code>specs/federation-line-plan.md</code>: frigate
-shields are frigate-only, organic plate dominates every other armour, 4x4 engines have no
-legal origin below the Sovereign, and the Galaxy's 19,001 hull chain is the only step in the
-line that buys no gun.</p>
+<p class="sec-note">The first four rows are built, flown both ways and scoring; the rest have
+no <code>.design</code> yet. The Cutter beat the free Klingon B'rel 1&#8211;1 and lost to the
+350-research Buckler; the Sabre beat the Klingon Flak (520) and Sting (710) <b>2&#8211;0 both
+ways at 100% health</b>; the Bulwark and Flak each beat the Sabre 2&#8211;0. The traps found
+while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
+frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
+below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>
 </section>
 
 <section>
@@ -403,7 +449,8 @@ arena, scored on the last sample's <code>HealthPercent</code> because the duel's
 <code>Winner</code>/<code>EndReason</code> contradict the samples.</p>
 <p><b>Not measured.</b> Campaign balance. Production pace, Naval Tradition's &#8722;20% build
 cost, AI difficulty and era timing are all outside the arena, and nothing here has been
-played through a real game. The StarFleet line has never been built at all.</p>
+played through a real game, and the StarFleet line stops at the Miranda: nothing above the
+Sabre class has been built.</p>
 <p><b>Known limits.</b> No design carries a dead module any more (the C9's
 <code>AdvAmplifier</code> went in the retune). Most of the line has no point defence; the
 capitals carry <code>EnergyPDHeavy</code>. The Negh'Var is a 0.497 STL platform, and that is

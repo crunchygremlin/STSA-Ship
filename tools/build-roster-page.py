@@ -83,9 +83,10 @@ NOTES = {
         "cells. Six 1x1 Boson relays carry power up the neck, which the hull cannot "
         "otherwise reach.",
     "LLM-D7 Sentinel mk1":
-        "Aegis's cheap sibling: one 10KW shield cell and one tri-tube on the D7. The "
-        "lean build loses to both neighbours (0-2), where the 1,625 build went 1-1: "
-        "622 credits of hull points were doing the work.",
+        "The Heavy_Shields step on a D7: four tri-tube bays and two 3x3 10KW cells, "
+        "with three cockpits so one hit cannot take the engines. The lean build it "
+        "replaced carried one tube, fired twice and did no damage; this one beats the "
+        "K'vort in both directions and loses only to the Anvil above it.",
     "LLM-Kron Warhammer mk1":
         "Battleship built at the 4,780 hull: eight bomb tubes in two broadsides, two "
         "60&#176; kinetic disrupters, six cannon and two flak. Undefeated at its bill.",
@@ -98,10 +99,12 @@ NOTES = {
         "hit pool. Four tri-torpedo tubes plus two 60&#176; beams.",
     "LLM-C9 Warblood Rampage mk1":
         "Eight shields and a canopy over an organic-crystal filler: 1,124 cells at "
-        "100% fill, 6.1&#8211;8.1M hull points. Two heavy photon tubes and four "
-        "tri-torpedoes, all 180&#176;. It loses only to the mod's own C9 and to the "
-        "Talon a rung above it; the two <code>AdvAmplifier</code> it used to carry "
-        "were dead tech and are gone.",
+        "100% fill, 6.1&#8211;8.2M hull points. Two heavy photon tubes, four "
+        "tri-torpedoes and four 180&#176; turrets, and it now closes to "
+        "<code>ShortRange</code> so the turrets bear. A Bridge plus a second cockpit "
+        "replaced the single 500-hp command module that used to go silent at 20&#160;s: "
+        "it beats the Talon (a rung and 3,500 research above it) both ways and draws "
+        "the mod's own C9.",
     "LLM-Qeh'Ral Iron Talon mk1":
         "Capital on the 14,781 hull: six heavy photon tubes, two tri-torpedoes, three "
         "PD. 632 STL, which is fast for a capital and is why it wins by position "

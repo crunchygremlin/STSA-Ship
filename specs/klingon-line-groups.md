@@ -1,16 +1,16 @@
 # Klingon line - 33 research groups
 
-Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (module 92,210 + hull 38,481).
+Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 131,071 (module 92,590 + hull 38,481).
 
 `off` / `def` / `sup` split a group's module marginal by what each node unlocks; `hull` is its own column; `dead` is research no later design mounts. A node printed `>G8b` is mounted again by G8b; a node with no arrow is that group's dead end.
 
 | group | off | def | sup | hull | all | dead | designs (win-draw-loss) |
 |:--|--:|--:|--:|--:|--:|--:|:--|
-| G0 BARE | 0 | 0 | 0 | 0 | 0 | 0 | LLM-B'rel Ember mk1 [PC] 2W 0D 6L |
-| G0a SHIELD | 0 | 350 | 0 | 0 | 350 | 0 | LLM-D12 Buckler mk1 [PC] 2W 0D 0L |
+| G0 BARE | 0 | 0 | 0 | 0 | 0 | 0 | LLM-B'rel Ember mk1 [PC] 3W 0D 6L |
+| G0a SHIELD | 0 | 350 | 0 | 0 | 350 | 0 | LLM-D12 Buckler mk1 [PC] 3W 0D 0L |
 | G0b ARMOUR | 0 | 450 | 0 | 0 | 450 | 0 | LLM-D12 Rampart mk1 [PC] 1W 0D 1L |
-| G0c FLAK | 0 | 520 | 0 | 0 | 520 | 0 | LLM-D12 Flak mk1 [PC] 0W 1D 1L |
-| G0d STING | 710 | 0 | 0 | 0 | 710 | 0 | LLM-D12 Sting mk1 [PC] 1W 0D 2L |
+| G0c FLAK | 0 | 520 | 0 | 0 | 520 | 0 | LLM-D12 Flak mk1 [PC] 0W 1D 2L |
+| G0d STING | 710 | 0 | 0 | 0 | 710 | 0 | LLM-D12 Sting mk1 [PC] 1W 0D 3L |
 | G1 SABRE | 570 | 0 | 360 | 380 | 1,310 | 140 | LLM-Riskadh Sabre mk1 [PF] 14W 0D 2L |
 | G1a TROOP | 0 | 0 | 1,100 | 0 | 1,100 | 600 | LLM-D10Riskadh Legion mk1 [PF] 0W 0D 1L |
 | G1b BOMBER | 0 | 0 | 410 | 0 | 410 | 0 | LLM-B'rel Bomber mk1 [PC] unflown |
@@ -24,9 +24,9 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (
 | G8 PREDATOR | 0 | 0 | 0 | 2,000 | 2,000 | 2,000 | LLM-D4 Predator mk1 [DD] 0W 1D 6L |
 | G8b HARRIER | 4,920 | 0 | 0 | 0 | 4,920 | 0 | LLM-D7 Harrier mk1 [CA] 0W 2D 0L |
 | G9 BLUE | 2,880 | 0 | 0 | 0 | 2,880 | 0 | LLM-Plasma Bird mk2 [PC] 0W 3D 0L |
-| G10 KVORT | 0 | 0 | 0 | 1,600 | 1,600 | 1,600 | LLM-K'vort mk1 [FF] 5W 0D 3L, LLM-Plasma Bird mk1 [PC] 8W 1D 1L |
-| G10a SENTINEL | 0 | 1,500 | 0 | 0 | 1,500 | 0 | LLM-D7 Sentinel mk1 [CA] 1W 0D 3L |
-| G10b ANVIL | 0 | 2,650 | 0 | 0 | 2,650 | 0 | LLM-D7 Anvil mk1 [CA] 3W 0D 0L |
+| G10 KVORT | 0 | 0 | 0 | 1,600 | 1,600 | 1,600 | LLM-K'vort mk1 [FF] 5W 0D 4L, LLM-Plasma Bird mk1 [PC] 8W 1D 1L |
+| G10a SENTINEL | 0 | 1,500 | 0 | 0 | 1,500 | 0 | LLM-D7 Sentinel mk1 [CA] 2W 0D 4L |
+| G10b ANVIL | 0 | 2,650 | 0 | 0 | 2,650 | 0 | LLM-D7 Anvil mk1 [CA] 4W 0D 0L |
 | G10c AEGIS | 0 | 8,600 | 0 | 0 | 8,600 | 0 | LLM-D7 Aegis mk1 [CA] 0W 0D 2L |
 | G11 HAMMER | 2,860 | 0 | 0 | 0 | 2,860 | 0 | LLM-D7 Hammer mk1 [CA] 7W 2D 6L |
 | G11a HIVE | 0 | 0 | 11,300 | 6,500 | 17,800 | 11,300 | LLM-C9 Hive mk1 [CB] 0W 1D 0L |
@@ -36,10 +36,10 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (
 | G13a BLOODWING2 | 6,860 | 0 | 0 | 0 | 6,860 | 0 | LLM-Fek'Lhr Bloodwing mk2 [CC] 1W 1D 0L |
 | G13b IRONCLAD | 0 | 3,600 | 0 | 10,001 | 13,601 | 2,501 | LLM-Qeh'Ral Ironclad mk1 [BB] 0W 2D 0L |
 | G13c VANGUARD | 5,860 | 0 | 0 | 0 | 5,860 | 0 | LLM-Qeh'Ral Vanguard mk1 [BB] 0W 2D 0L |
-| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 11W 2D 0L |
-| G15 RAMPAGE | 7,520 | 0 | 0 | 0 | 7,520 | 7,520 | LLM-C9 Warblood Rampage mk1 [CB] 15W 0D 5L |
+| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 12W 3D 0L |
+| G15 RAMPAGE | 7,520 | 0 | 380 | 0 | 7,900 | 7,900 | LLM-C9 Warblood Rampage mk1 [CB] 15W 4D 7L |
 | G16 WARBRINGER | 0 | 10,570 | 0 | 9,000 | 19,570 | 19,570 | LLM-Negh'Var Warbringer mk1 [DN] 3W 8D 1L |
-| **total** | 44,100 | 34,540 | 13,570 | 38,481 | 130,691 | | 35 designs |
+| **total** | 44,100 | 34,540 | 13,950 | 38,481 | 131,071 | | 35 designs |
 
 ## What each group buys
 
@@ -196,7 +196,8 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 130,691 (
 ### G15 RAMPAGE
 
 - **off** AutoTuretsMk3:2960, AutoTuretsMk4:4560
-- **dead** AutoTuretsMk3:2960, AutoTuretsMk4:4560
+- **sup** FrigateConstruction:380
+- **dead** FrigateConstruction:380, AutoTuretsMk3:2960, AutoTuretsMk4:4560
 
 ### G16 WARBRINGER
 

@@ -374,3 +374,46 @@ if it is deliberately the cheap step.
 Romulan cruiser at 100% both ways, the mod's own C9 both ways, and the Talon a rung above
 by five points each way. Deleting two `AdvAmplifier` removed 384 of build and no weapon,
 so the change cannot show in a flight record - and does not.
+
+### Evolved, 2026-12-01 (the two losers rebuilt)
+
+`specs/evolve.txt` (tags `evo-`), plus a second pass on the Rampage's stance (`evo2-`).
+Twelve flights, both directions, 90 s cap, same installs as the retune. The ships were
+rebuilt, so this is a different design, not a re-roll.
+
+| ship | retune | evolved | what changed |
+|:--|:--|:--|:--|
+| Sentinel | 0W 0D 4L | **2W 0D 2L** | one tri-tube -> four, one 10KW cell -> two, one cockpit -> three |
+| Rampage | 2W 0D 3L | **2W 2D 0L** | Bridge + second cockpit, `ShortRange` |
+
+The Sentinel now beats the K'vort (6,320) in both directions at 100% health and loses only
+to the Anvil (8,350), the rung above it. The flight log for the old lean build explains the
+whole result: against the Anvil it fired **two tri-tube shots and dealt zero damage**, so it
+was a 262-cell shield cell with a gun bolted on. The rebuild keeps the group key at 8,190
+(the Bridge would have cost `FrigateConstruction` 380 and pushed the key past the Anvil's
+8,350, which is why it has three cockpits instead), and costs 1,604 build, House.
+
+**The Rampage's failure was command and local power, not gunnery.** In both C9 flights
+every weapon went silent at t~20 s while the ship still had 97% health. The module report
+is the evidence: the single 500-hp `Cockpit` died (a command module is a critical hit and
+`HasCommand` off means the engines go), and 90 of the 106 1x1 `NuclearReactorSmall` plants
+died in the same volleys - power in this game is radius-local, so the surviving guns lost
+their plants even though the reactor count was "redundant". A `Bridge` (2,700 hp, +6
+accuracy, 380 research that every later capital reuses) plus a second cockpit fixed the
+silence: the same six disruptors went from 24 shots to 90-115 and from 0.5M damage to
+1.2-2.0M.
+
+Closing to `ShortRange` is the second half. The four `auto_turets_mk4` are 7,000-range
+guns and an `Artillery` ship stands off at 12,600, so they had **never fired**; at
+ShortRange they fired 144-320 shots for 271-611K. The result is 2W 0D 0L against the Talon
+(14,781, 3,500 research above the Rampage) and two draws against the mod's own C9 (rung
+12,150, bill 147,540 against our 114,480) - both 90 s timeouts with the two ships inside
+five points of each other, where before it lost both.
+
+What the line cannot fix at this rung is the power core. The stock C9 buys `warpcore_3x3`
+(5,190 flow in 9 cells) and `warpcore_2x2`; the best 1x1 plant, `NuclearReactorSmall`, gives
+57 flow and 200 hp, so a C9 built on the line's research has ~6,900 total flow against the
+stock ship's ~17,000. `AntiMatter` (2,500) would unlock `small_antimatter_reactor` (110
+flow, 1,200 hp) and is the one node worth pricing if this rung is revisited: it is a
+single-use detour today, and the group's key already moved 50,110 -> 50,490 from the
+Bridge.

@@ -9,6 +9,15 @@
 # 9,150 rung sits under this hull's 11,280, so the same 11,280 bill buys 6.1-8.1M
 # hull points instead of 1.1-1.5M.  That alone took the record from 8-6 to 12-0-2.
 #
+# Revision 4, 2026-12-01.  It lost both ways to the stock C9 while dealing 0.5M and
+# taking 2.7M, and the log says why: every weapon goes silent at t~20 s.  Two of the
+# six kinetic disruptors and the single 500-hp cockpit are among the kills, and the
+# 1x1 reactors that light the muzzle bands die in the same volley, so the surviving
+# guns lose their local power.  The command module is now a Bridge (2,700 hp, +6
+# accuracy) deep in the inner block, with the cockpit kept as the backup, and a second
+# cockpit rides beside it.  No new research: Bridge comes with FrigateConstruction
+# (380), which the line bought at G1.
+#
 # Revision 2, after the first flight.  The torpedo wall lost: eight 30-degree bomb
 # tubes never fired and the two heavy photon tubes' shots were shot down before
 # they landed, while the stock C9's kinetic disruptor landed 739k in the same 90
@@ -19,11 +28,12 @@ Name: LLM-C9 Warblood Rampage mk1
 Hull: Klingon/Kling_C9Warblood
 Role: battleship
 Style: Klingon
-Combat: Artillery
+Combat: ShortRange
 Fill: Kli_Organic_cristal_Small NuclearReactorSmall Engine
 
 legend:
 c Cockpit
+b Bridge
 s Sensor1x2
 T Kling_HeavyPhotonTorpedoMk2
 t Kling_TriTorpedoMk1
@@ -37,9 +47,11 @@ r NuclearReactorSmall
 p PowerSolar
 
 blocks:
-# --- command
+# --- command: bow cockpit, bridge and a second cockpit deep in the inner block
 c 23 8
 s 24-25 8
+b 22-23 36-37
+c 24 36
 # --- bow battery: heavy photon torpedoes, centreline
 T 21-23 1-7
 T 25-27 1-7

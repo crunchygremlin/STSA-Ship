@@ -1,0 +1,17 @@
+# The first four StarFleet steps, flown against the Klingon line at the nearest bill
+# and against their own predecessor.  Both directions; tags carry the opponent.
+# G0 OBERTH CUTTER (rung 210, key 310)
+LLM-Oberth Cutter mk1|LLM-B'rel Ember mk1|fed-cutter-r0
+LLM-B'rel Ember mk1|LLM-Oberth Cutter mk1|fed-cutter-r0-r
+LLM-Oberth Cutter mk1|LLM-D12 Buckler mk1|fed-cutter-r350
+LLM-D12 Buckler mk1|LLM-Oberth Cutter mk1|fed-cutter-r350-r
+# G1 MIRANDA SABRE (rung 560, key 1,400)
+LLM-Miranda Sabre mk1|LLM-D12 Flak mk1|fed-sabre-r520
+LLM-D12 Flak mk1|LLM-Miranda Sabre mk1|fed-sabre-r520-r
+LLM-Miranda Sabre mk1|LLM-D12 Sting mk1|fed-sabre-r710
+LLM-D12 Sting mk1|LLM-Miranda Sabre mk1|fed-sabre-r710-r
+# G1a BULWARK (rung 660) and G1b FLAK (rung 660) against the Sabre they refit
+LLM-Miranda Bulwark mk1|LLM-Miranda Sabre mk1|fed-bulwark-r560
+LLM-Miranda Sabre mk1|LLM-Miranda Bulwark mk1|fed-bulwark-r560-r
+LLM-Miranda Flak mk1|LLM-Miranda Sabre mk1|fed-flak-r560
+LLM-Miranda Sabre mk1|LLM-Miranda Flak mk1|fed-flak-r560-r

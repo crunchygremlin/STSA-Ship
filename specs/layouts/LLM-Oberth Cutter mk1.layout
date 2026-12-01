@@ -1,0 +1,34 @@
+# LLM-Oberth Cutter mk1 - StarFleet corvette, group G0, key 310
+#
+# The first Federation rung: Corvettes:100 and ArmorTheory:210.  No free armour, so
+# unlike the Klingon line this one starts at 210 of research.  The free
+# Fed_PhaserCannon (1x3, 90 degrees) is the whole battery; everything else is the
+# engine block and steel.  Planned in specs/federation-line-plan.md; this is its
+# first .design.
+Name: LLM-Oberth Cutter mk1
+Hull: Terran/Fed_Oberth
+Role: corvette
+Style: fed
+Combat: ShortRange
+Fill: Fed_SteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+P Fed_PhaserCannon
+E Engine
+W WarpEngine_1x1
+
+blocks:
+# --- command in the saucer's inner cells
+c 2 3
+s 2-3 4
+# --- two free phaser banks on the saucer face
+P 1 0-2
+P 4 0-2
+# --- engines: one STL, four warp cells
+E 0 3
+W 5 3
+W 0 5
+W 5 5
+W 0 6

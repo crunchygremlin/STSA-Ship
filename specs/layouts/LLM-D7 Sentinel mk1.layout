@@ -1,13 +1,17 @@
 # LLM-D7 Sentinel mk1 - Klingon frigate, group key 8,190
 #
 # The step between G10 KVORT (6,320) and G10b ANVIL (8,350), and it is the Anvil's
-# own shield node bought early: Heavy_Shields (1,500) for the 3x3 10KW cell, on the
-# D7 hull, with one Mk1 tri-tube bay so the rung is a ship and not a shield test.
-# Nothing here is a side branch - the Anvil and the canopy shield both need
+# own shield node bought early: Heavy_Shields (1,500) for the 3x3 10KW cells, on the
+# D7 hull. Nothing here is a side branch - the Anvil and the canopy shield both need
 # Heavy_Shields, so the Sentinel moves that node forward instead of adding a dead end.
 #
-# Leaned 2026-12-01: it carried four tri-tubes and two 10KW cells for 1,625 build on
-# a 1,500 bill - Gilded at a defensive rung.  One cell and one bay is 863, House.
+# Evolved 2026-12-01 after the lean lost 0-2.  The lean carried ONE tri-tube on 262
+# cells: the flight log says two shots and 0 damage against the Anvil, so the ship
+# was a shield test, not a ship.  Four tri-tube bays (two bow, two wing), two 3x3
+# 10KW cells, and three cockpits (one is one hit from a dead engine) in place of the
+# single 500-hp one.  No Bridge: it costs FrigateConstruction 380 and would move this
+# group's key past the Anvil's, and no cannons: a 4,000-range gun never bears in a
+# 12,600-range fight.  Build ~1,500, House.
 Name: LLM-D7 Sentinel mk1
 Hull: Klingon/Kling_D7Ktinga
 Role: frigate
@@ -23,13 +27,23 @@ W Kli_Shield_10KW
 E CombatEngine_2x1
 
 blocks:
-# --- command in the inner hull
-c 7 18
-s 8-9 18
-# --- bow: one tri-tube bay beside the centreline
-t 8-9 0-2
-# --- one 10KW shield cell in the tail wing
+# --- command: three cockpits in the inner hull, so one critical hit does not take
+#     the engines with it.  A Bridge would be better (+6 accuracy, 2,700 hp) but it
+#     costs FrigateConstruction:380 and would push this group's key 8,190 -> 8,570,
+#     past the Anvil's 8,350 - the wrong ship would become the later one.
+c 8 18
+c 6 19
+c 7 19
+s 9-10 18
+# --- bow: two tri-tube bays either side of the centreline
+t 7-8 0-2
+t 11-12 0-2
+# --- wing bays
+t 3-4 17-19
+t 15-16 17-19
+# --- 10KW cells in the two tail wings
 W 2-4 20-22
+W 15-17 20-22
 # --- engines
 E 0-1 20
 E 0-1 21

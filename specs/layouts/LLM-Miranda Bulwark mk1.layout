@@ -1,0 +1,56 @@
+# LLM-Miranda Bulwark mk1 - StarFleet frigate, group G1a, key 2,450
+#
+# The Sabre refitted for the shield line: Fighter_Shields:250, Energy_Shielding:350
+# and Advanced Materials:450 buy eight 2x2 1KW cells (101k shield) and plastic
+# plate.  Every later Fed step mounts the same cell, so this is the step that makes
+# the line's defence identity real.  Same battery as the Sabre - no new gun.
+# Planned in specs/federation-line-plan.md.
+Name: LLM-Miranda Bulwark mk1
+Hull: Terran/Fed_Miranda
+Role: frigate
+Style: fed
+Combat: ShortRange
+Fill: Fed_PlaSteelArmorSmall NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+t Fed_PhotonTorpedo_Mk1
+P Fed_PhaserCannon
+Q Fed_PhaserCannon_2x2
+V Fed_Shield_1KW
+E Engine
+W WarpEngine_1x1
+
+blocks:
+# --- command
+c 6 6
+s 6-7 7
+# --- photon tubes on the rim, two forward and two aft of the wing root
+t 2 5-7
+t 11 5-7
+t 2 12-14
+t 11 12-14
+# --- rim phasers on the forward saucer
+P 1 3-5
+P 12 3-5
+P 3 3-5
+P 10 3-5
+# --- 2x2 banks below the wing root
+Q 2-3 8-9
+Q 10-11 8-9
+# --- 1KW cells: four under the wing root, two on the waist, two aft
+V 4-5 5-6
+V 8-9 5-6
+V 4-5 7-8
+V 8-9 7-8
+V 3-4 12-13
+V 9-10 12-13
+V 5-6 12-13
+V 7-8 12-13
+# --- engines
+E 1 10
+W 4 15
+W 5 15
+W 8 15
+W 9 15

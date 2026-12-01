@@ -267,6 +267,39 @@ Read the last sample's `HealthPercent` on both sides (±5% is a draw), not
 (the Fed plan is deliberately slow); a zero `MissileKills` against a torpedo
 opponent is a PD gap.
 
+## Built and flown (2026-12-01)
+
+The first four steps are `.design` files in `designs/fed/`, authored as
+`specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all four compile with 0
+errors. Price them with `design-bill.py --race StarFleet` - the tool defaults to Klingon,
+and on the default a Fed design reads rung 0 with every module "DEAD".
+
+| group | design | rung | key | cells | build | vs its step | record |
+|:--|:--|--:|--:|--:|--:|--:|:--|
+| G0 OBERTH CUTTER | LLM-Oberth Cutter mk1 | 210 | 310 | 46/46 | 216 | 0.70 House | 1W 0D 1L vs the free B'rel, 0W 0L vs Buckler |
+| G1 MIRANDA SABRE | LLM-Miranda Sabre mk1 | 560 | 1,400 | 194/208 | 1,466 | 1.35 Gilded | **2W 0D 0L vs Klingon Flak (520)**, **2W 0D 0L vs Sting (710)** |
+| G1a MIRANDA BULWARK | LLM-Miranda Bulwark mk1 | 660 | 2,450 | 194/208 | 1,503 | 1.43 Gilded | **2W 0D 0L vs Sabre** |
+| G1b MIRANDA FLAK | LLM-Miranda Flak mk1 | 660 | 3,290 | 194/208 | 1,595 | 1.90 Gilded | **2W 0D 0L vs Sabre** |
+
+`specs/fed-first.txt`, tags `fed-`: 12 flights, both directions, 90 s, two installs.
+
+- **The Sabre is the pick of the four.** Four 1x3 photon tubes and eight phasers beat the
+  Klingon Flak and Sting in every flight at 100% health - a 45&#176; torpedo rake and a
+  180&#176; phaser ring is simply more gun than a Klingon corvette at the same bill.
+- **The Cutter is a floor, not a ship.** Two free phasers (232 dps) on 46 cells; it split
+  with the free B'rel and lost both to the 350-research Buckler (60% vs 100%). That is the
+  expected shape for the cheapest hull, but it is the weakest rung in either line.
+- **The refits work.** Bulwark and Flak each took the Sabre 2-0, so the shield and the
+  flak steps both buy something measurable on a 208-cell hull.
+- **Posture is Gilded from the Sabre on** (1.35, 1.43, 1.90 against each step's own
+  marginal). Fed modules are cheap in research and dear in build, and the first build
+  spent the cells; a later pass can lean the Sabre or accept that the Federation fields
+  fewer, richer hulls, which is the theme.
+- **Two layout constraints found the hard way.** A bow-row mount on the Miranda is more
+  than a plant's reach from the only I cells (the packer will not leave a gun dark), so
+  the tubes sit on the rim rows beside the wing root; and the Flak's bow turrets need
+  explicit `BosonTransmiter` relays because the nearest I cell is five rows away.
+
 ## Open choices
 
 - **Nebula as the cheap second capital.** 14,881 for 778 cells, and it makes the

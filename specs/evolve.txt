@@ -1,0 +1,16 @@
+# The 2026-12-01 evolution pass, flown: the two Klingon ships that lost get a second
+# fight against the same opponents, both directions, so the result is comparable with
+# the rt- batch (same ships, same 90 s cap, same 2 installs).
+#
+# G10a SENTINEL - was one tri-tube, 0 damage against the Anvil.  Now four tri-tube
+# bays, two 10KW cells, three cockpits.
+LLM-D7 Sentinel mk1|LLM-K'vort mk1|evo-sentinel-r6320
+LLM-K'vort mk1|LLM-D7 Sentinel mk1|evo-sentinel-r6320-r
+LLM-D7 Sentinel mk1|LLM-D7 Anvil mk1|evo-sentinel-r8350
+LLM-D7 Anvil mk1|LLM-D7 Sentinel mk1|evo-sentinel-r8350-r
+# G15 RAMPAGE - was one 500-hp cockpit and a 1x1 reactor swarm; lost both ways to the
+# stock C9 with every weapon silent after ~20 s.  Now a Bridge plus a second cockpit.
+LLM-C9 Warblood Rampage mk1|C9Warblood mk1|evo-rampage-stockc9
+C9Warblood mk1|LLM-C9 Warblood Rampage mk1|evo-rampage-stockc9-r
+LLM-C9 Warblood Rampage mk1|LLM-Qeh'Ral Iron Talon mk1|evo-rampage-talon
+LLM-Qeh'Ral Iron Talon mk1|LLM-C9 Warblood Rampage mk1|evo-rampage-talon-r
