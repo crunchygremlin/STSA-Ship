@@ -410,10 +410,22 @@ ShortRange they fired 144-320 shots for 271-611K. The result is 2W 0D 0L against
 12,150, bill 147,540 against our 114,480) - both 90 s timeouts with the two ships inside
 five points of each other, where before it lost both.
 
-What the line cannot fix at this rung is the power core. The stock C9 buys `warpcore_3x3`
-(5,190 flow in 9 cells) and `warpcore_2x2`; the best 1x1 plant, `NuclearReactorSmall`, gives
-57 flow and 200 hp, so a C9 built on the line's research has ~6,900 total flow against the
-stock ship's ~17,000. `AntiMatter` (2,500) would unlock `small_antimatter_reactor` (110
-flow, 1,200 hp) and is the one node worth pricing if this rung is revisited: it is a
-single-use detour today, and the group's key already moved 50,110 -> 50,490 from the
-Bridge.
+### The Rampage's power core, 2026-12-01
+
+`specs/c9-power.txt` (tags `evo5-`), four flights, the same two opponents the evolution
+pass flew. Revision 4 fixed the command module and the stance; it still lost 90 of 106
+reactors, because the cell that lights a muzzle band was `NuclearReactorSmall` - 57 flow,
+200 hp. `AntiMatter` (3,950 through its closure) unlocks `small_antimatter_reactor`: the
+same 1x1 inner cell at 110 flow, 300 store, 1,200 hp and radius 5 instead of 3, so the whole
+fix is one filler swap. Measured on the compiled design: **flow 6,875 -> 12,440, reactor
+hit pool 105,880 -> 210,880**, build 7,520 -> 7,932, bill 50,490 -> 54,440.
+
+Nothing goes dark now - every flight ends with the Rampage holding 95k-163k power, and it
+took the Talon 2-0 again. Against the mod's own C9 (rung 12,150, bill 147,540 against our
+114,480) it is ahead on score in one direction (77% / 61% at the 90 s cap) and loses its
+command module in the other, so that matchup is still a draw at best. The power core bought
+the ship's own systems, not a win over a hull that costs 137,000 more to put in space.
+
+One side effect worth recording: 54,440 is **180 over the Warbringer's 54,260**, so the
+group table's bill order now prints G15 after G16. Labels are permanent; the order is the
+bill's.

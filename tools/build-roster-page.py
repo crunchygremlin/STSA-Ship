@@ -102,9 +102,11 @@ NOTES = {
         "100% fill, 6.1&#8211;8.2M hull points. Two heavy photon tubes, four "
         "tri-torpedoes and four 180&#176; turrets, and it now closes to "
         "<code>ShortRange</code> so the turrets bear. A Bridge plus a second cockpit "
-        "replaced the single 500-hp command module that used to go silent at 20&#160;s: "
-        "it beats the Talon (a rung and 3,500 research above it) both ways and draws "
-        "the mod's own C9.",
+        "replaced the single 500-hp command module that used to go silent at 20&#160;s. "
+        "The power core followed: 77 cell reactors at 110 flow and 1,200 hp instead "
+        "of 57 and 200, which doubled the ship's flow to 12,440 and its reactor hit "
+        "pool to 210,880. It beats the Talon (a rung and 3,500 research above it) "
+        "both ways and is level with the mod's own C9.",
     "LLM-Qeh'Ral Iron Talon mk1":
         "Capital on the 14,781 hull: six heavy photon tubes, two tri-torpedoes, three "
         "PD. 632 STL, which is fast for a capital and is why it wins by position "

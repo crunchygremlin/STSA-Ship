@@ -1,0 +1,9 @@
+# G2 EXCELSIOR HALBERD (rung 1,380, key 4,740).  Nearest Klingon bills either side:
+# SuQ'Jagh Blaze at 1,280 and the D7 K'tinga at 4,780 - plus its own predecessor,
+# the Flak, to price the 720 research the hull and the beam actually buy.
+LLM-Excelsior Halberd mk1|LLM-SuQ'Jagh Blaze mk1|fed-halberd-r1280
+LLM-SuQ'Jagh Blaze mk1|LLM-Excelsior Halberd mk1|fed-halberd-r1280-r
+LLM-Excelsior Halberd mk1|LLM-D7 K'tinga mk1|fed-halberd-r4780
+LLM-D7 K'tinga mk1|LLM-Excelsior Halberd mk1|fed-halberd-r4780-r
+LLM-Excelsior Halberd mk1|LLM-Miranda Flak mk1|fed-halberd-r660
+LLM-Miranda Flak mk1|LLM-Excelsior Halberd mk1|fed-halberd-r660-r

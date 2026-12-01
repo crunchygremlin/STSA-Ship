@@ -41,10 +41,12 @@ RETUNE = [
     ("LLM-D7 Sentinel mk1", "G10a SENTINEL", 1003, 1500,
      "Re-evolved after the lean lost 0-2: four tri-tube bays, two 3x3 10KW cells "
      "and three cockpits. One tube fired twice and did no damage at all."),
-    ("LLM-C9 Warblood Rampage mk1", "G15 RAMPAGE", 7410, 7520,
+    ("LLM-C9 Warblood Rampage mk1", "G15 RAMPAGE", 7410, 7932,
      "Re-evolved after both C9 flights went silent at 20&#160;s: a Bridge and a "
      "second cockpit replace the single 500-hp command module, and the ship "
-     "closes to brawl instead of standing off at 12k."),
+     "closes to brawl instead of standing off at 12k. Then the power core: the "
+     "77 cell reactors went from 57 flow / 200 hp to 110 flow / 1,200 hp, so a "
+     "band no longer goes dark the first time something lands on it."),
 ]
 
 
@@ -163,7 +165,7 @@ def main():
     line = md_rows(os.path.join(SPECS, "klingon-line-groups.md"), "group")
     fed = md_rows(os.path.join(SPECS, "federation-line-plan.md"), "group")
     e4 = md_rows(os.path.join(SPECS, "e4-ships.md"), "design")
-    flights = retune_flights(("rt-", "evo-"))
+    flights = retune_flights(("rt-", "evo-", "evo5-"))
     fed_flights = starfleet_flights(("fed-",))
 
     klingon = [r for r in line if not r["group"].startswith("**")]
@@ -349,7 +351,7 @@ newer than the design file.</p>
 <section>
 <h2>The 2026-12-01 retune and evolution, flown</h2>
 <p class="sec-note">Three ships changed, were re-flown, and the two losers were rebuilt again
-and re-flown: 28 flights, both directions, 90&#160;s cap, against the group before and after
+and re-flown: 32 flights, both directions, 90&#160;s cap, against the group before and after
 each on the line and the mod's own designs at the same bill. A margin inside &#177;5% of the
 last sample's health is a draw. The records below are the newest batch for each ship: the
 retune's own numbers are kept in <code>specs/line-variance.md</code>.</p>
@@ -373,9 +375,17 @@ above it. That is the shape a rung is supposed to have.</p>
 silent at t&#8776;20&#160;s: the single 500-hp cockpit was among the kills and the 1x1
 reactors that lit the muzzle bands died in the same volley. A Bridge plus a second cockpit
 fixed the silence, and closing to <code>ShortRange</code> brought the four 180&#176; turrets
-into a fight they had never entered. It now beats the Talon, a rung and 3,500 research above
-it, both ways, and <b>draws</b> the mod's own C9 (rung 12,150, bill 147,540 against our
-114,480) both ways instead of losing.</p>
+into a fight they had never entered. It beats the Talon, a rung and 3,500 research above it,
+both ways.</p>
+<p><b>Then the power core.</b> The same C9 still lost 90 of 106 reactors in the next pass,
+because the cell that lights a muzzle band was a 200-hp fission plant. Swapping the filler
+to <code>small_antimatter_reactor</code> &#8212; 110 flow and 1,200 hp for the same 1&#215;1 cell
+&#8212; took the ship's total flow from 6,875 to 12,440 and its reactor hit pool from 105,880
+to 210,880 for a 3,950 bill. Nothing goes dark now: the last sample of every flight ends
+with the Rampage still holding 95k&#8211;163k power. Against the mod's own C9 it is ahead on
+score in one direction (77% to 61%) and loses the command module in the other, so that
+matchup is still a draw at best; the power fix bought the ship's own systems, not a win over
+a 147,540-bill hull.</p>
 <p><b>What did not change.</b> The Ironclad was already a complete ship &#8212; 13 weapons,
 1,180 of 1,188 cells &#8212; and the audit that called it unarmed was wrong. The Vanguard was
 not trimmed: on the same hull as the Ironclad, a 5,500 build would be the weaker ship at the
@@ -384,7 +394,7 @@ deeper rung.</p>
 </section>
 
 <section>
-<h2>StarFleet &#8212; four steps built and flown, eleven still plan</h2>
+<h2>StarFleet &#8212; five steps built and flown, ten still plan</h2>
 <p class="sec-note">{len(fed_steps)} research steps over 6 hulls, {num(fed_total["step"]):,}
 total (offence {num(fed_total["off"]):,} / defence {num(fed_total["def"]):,} / support
 {num(fed_total["sup"]):,} / hull {num(fed_total["hull"]):,}). A <b>step</b> is what the ladder
@@ -399,11 +409,14 @@ shields as the identity, and good warp with mediocre sublight.</p>
 {chr(10).join(frows)}
 </tbody>
 </table>
-<p class="sec-note">The first four rows are built, flown both ways and scoring; the rest have
+<p class="sec-note">The first five rows are built, flown both ways and scoring; the rest have
 no <code>.design</code> yet. The Cutter beat the free Klingon B'rel 1&#8211;1 and lost to the
 350-research Buckler; the Sabre beat the Klingon Flak (520) and Sting (710) <b>2&#8211;0 both
-ways at 100% health</b>; the Bulwark and Flak each beat the Sabre 2&#8211;0. The traps found
-while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
+ways at 100% health</b>; the Bulwark and Flak each beat the Sabre 2&#8211;0. The Halberd is the
+first step that is not a refit &#8212; a 450-cell cruiser &#8212; and it went <b>6&#8211;0</b>: it
+destroyed the D7 K'tinga (4,780) and its own Flak both ways, and out-scored the
+SuQ'Jagh Blaze (1,280) in two flights, ending one at 98% against the Blaze's 30%. The traps
+found while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
 frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
 below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>
 </section>

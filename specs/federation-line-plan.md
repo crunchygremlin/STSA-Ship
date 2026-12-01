@@ -193,7 +193,7 @@ at that step, not including plate.
 | Sabre | Miranda 208 | 4x photon Mk1 (45°) | 6x phaser 1x3 + 4x 2x2 | - | steel | Engine + WarpEngine_1x1 | 280k / 25k |
 | Bulwark | Miranda | same | same | 8x 1KW = 101k | plastic | same | same |
 | Flak | Miranda | same | + 8x LaserCannon, 2x auto turret (180°) | 101k | plastic | same | same |
-| Halberd | Excelsior 450 | 6x photon Mk1, 4x beam mk1 (15°) | 8x 2x2 (180°) | 8x 1KW = 101k | plastic | 6x WarpEngine_2x2 + 4x FrigateEngine | 2.8M / 245k |
+| Halberd | Excelsior 450 | 6x photon Mk1, 2x beam mk1 (15°) | 8x 2x2 (180°) | 8x 1KW = 101k | plastic | 2x WarpEngine_2x2 + 2x FrigateEngine + 4x CombatEngine_2x1 | 0.94M / 365k |
 | Rampart | Excelsior | same | same | 101k | bioplates | same | same |
 | Aegis | Excelsior | same | 6x 3x3 (360°) | 101k | bioplates | same | same |
 | Sentinel | Excelsior | same | same + 6x EnergyPDHeavy | 101k | bioplates | same | same |
@@ -280,8 +280,10 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
 | G1 MIRANDA SABRE | LLM-Miranda Sabre mk1 | 560 | 1,400 | 194/208 | 1,466 | 1.35 Gilded | **2W 0D 0L vs Klingon Flak (520)**, **2W 0D 0L vs Sting (710)** |
 | G1a MIRANDA BULWARK | LLM-Miranda Bulwark mk1 | 660 | 2,450 | 194/208 | 1,503 | 1.43 Gilded | **2W 0D 0L vs Sabre** |
 | G1b MIRANDA FLAK | LLM-Miranda Flak mk1 | 660 | 3,290 | 194/208 | 1,595 | 1.90 Gilded | **2W 0D 0L vs Sabre** |
+| G2 EXCELSIOR HALBERD | LLM-Excelsior Halberd mk1 | 1,380 | 4,740 | 427/450 | 2,917 | 2.11 Gilded | **6W 0D 0L**: Blaze (1,280) 1W 1D, K'tinga (4,780) 2W, Flak 2W |
 
 `specs/fed-first.txt`, tags `fed-`: 12 flights, both directions, 90 s, two installs.
+`specs/fed-halberd.txt`, tags `fed-halberd-`: the G2 step's 6 flights the same way.
 
 - **The Sabre is the pick of the four.** Four 1x3 photon tubes and eight phasers beat the
   Klingon Flak and Sting in every flight at 100% health - a 45&#176; torpedo rake and a
@@ -299,6 +301,22 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
   than a plant's reach from the only I cells (the packer will not leave a gun dark), so
   the tubes sit on the rim rows beside the wing root; and the Flak's bow turrets need
   explicit `BosonTransmiter` relays because the nearest I cell is five rows away.
+- **The Halberd beats everything at its own bill.** The Blaze (1,280) went 1W 1D - the draw
+  is a 90 s timeout at 98% against 30%, i.e. a frigate that could not be caught - and the
+  D7 K'tinga (4,780) and its own Flak went 2-0 each. 16,406 of its 18,308 dps is the
+  six-tube photon rake, so the 45 degree bow cone is the ship, not the beam.
+- **The beam is 3 dps, not a gun.** `Phasor_Beam_mk1` is 15 damage every 5 s, 15 degrees,
+  6,600 range. The plan's first loadout asked for four; that is 12 dps for 16 cells of a
+  450-cell hull. Two are mounted because the 190-credit node is what buys the mk2 and mk3
+  later - the pair is a deposit, not a battery.
+- **The nacelle is a trap for engines, and the loadout table was wrong about it.** The
+  Excelsior's nacelles are E at y20-26 and y35-40 with I only at y27-34, and a 1x1 fission
+  plant reaches 3.25 cells. The only powerable 2x2 origins are y24-25, y35-36 and y37-38 -
+  three per column, six in all - so the plan's ten 2x2 engines **cannot be lit**. Thrust
+  came from `CombatEngine_2x1` (44,800 each) in the two single rows still in reach (y26 and
+  y37): 365,100 total against the 245k planned, but 0.94M warp instead of 2.8M.
+- **95% fill is the ceiling on this hull.** The 23 cells at the dark end of both nacelles
+  stay empty: nothing can be powered there and no armour fits an E cell.
 
 ## Open choices
 

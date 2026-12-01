@@ -38,9 +38,11 @@ LABELS = {
     10760: "G10c AEGIS", 11210: "G11 HAMMER", 13180: "G11a HIVE", 16360: "G11b WARDEN",
     18850: "G12 KRON", 21310: "G13 BLOODWING", 25310: "G13a BLOODWING2", 25870: "G13b IRONCLAD",
     31730: "G13c VANGUARD",     43690: "G14 TALON",
-    # The Rampage's Bridge moved this key 50,110 -> 50,490 on 2026-12-01. The
-    # label is permanent; keep both keys so an older design still labels G15.
-    50110: "G15 RAMPAGE", 50490: "G15 RAMPAGE",
+    # The Rampage's Bridge moved this key 50,110 -> 50,490 on 2026-12-01, and the
+    # antimatter reactor swapped in for the 57-flow nuclear filler took it to
+    # 54,440. That is 180 over the Warbringer's 54,260, so bill order now prints
+    # G15 after G16: the labels are permanent, the order is the bill's.
+    50110: "G15 RAMPAGE", 50490: "G15 RAMPAGE", 54440: "G15 RAMPAGE",
     54260: "G16 WARBRINGER",
 }
 

@@ -18,6 +18,18 @@
 # cockpit rides beside it.  No new research: Bridge comes with FrigateConstruction
 # (380), which the line bought at G1.
 #
+# Revision 5, 2026-12-01.  The command fix worked - the guns now fire - but the cell
+# that lights them is a 200-hp NuclearReactorSmall, and revision 4 still lost 90 of
+# 106 of them.  Every one of those deaths is a band of guns going dark and a 2,500
+# point explosion inside the hull.  small_antimatter_reactor is the same 1x1 inner
+# cell for 110 flow instead of 57, 300 power store instead of 100, 1,200 hp instead
+# of 200 and a radius of 5 instead of 3 - so the whole reactor fit is one module
+# swap. Measured on the compiled design: 77 reactors go from 57 to 110 flow each,
+# total flow 6,875 -> 12,440 and their own hit pool 105,880 -> 210,880. The bill goes
+# 50,490 -> 54,440 (AntiMatter, 3,950 through its closure) and the rung stays 11,280;
+# that key is 180 over the Warbringer's 54,260, so the group table's bill order now
+# prints G15 after G16. The labels are permanent; the order is the bill's.
+#
 # Revision 2, after the first flight.  The torpedo wall lost: eight 30-degree bomb
 # tubes never fired and the two heavy photon tubes' shots were shot down before
 # they landed, while the stock C9's kinetic disruptor landed 739k in the same 90
@@ -29,7 +41,7 @@ Hull: Klingon/Kling_C9Warblood
 Role: battleship
 Style: Klingon
 Combat: ShortRange
-Fill: Kli_Organic_cristal_Small NuclearReactorSmall Engine
+Fill: Kli_Organic_cristal_Small small_antimatter_reactor Engine
 
 legend:
 c Cockpit
@@ -43,7 +55,7 @@ P EnergyPDHeavy
 S Kli_ArmoredShield4x4
 C Kli_CanopyShield
 E CombatEngine_2x1
-r NuclearReactorSmall
+r small_antimatter_reactor
 p PowerSolar
 
 blocks:

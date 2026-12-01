@@ -1,6 +1,6 @@
 # Klingon line - 33 research groups
 
-Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 131,071 (module 92,590 + hull 38,481).
+Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 135,021 (module 96,540 + hull 38,481).
 
 `off` / `def` / `sup` split a group's module marginal by what each node unlocks; `hull` is its own column; `dead` is research no later design mounts. A node printed `>G8b` is mounted again by G8b; a node with no arrow is that group's dead end.
 
@@ -15,10 +15,10 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 131,071 (
 | G1a TROOP | 0 | 0 | 1,100 | 0 | 1,100 | 600 | LLM-D10Riskadh Legion mk1 [PF] 0W 0D 1L |
 | G1b BOMBER | 0 | 0 | 410 | 0 | 410 | 0 | LLM-B'rel Bomber mk1 [PC] unflown |
 | G2 TORCH | 0 | 0 | 0 | 600 | 600 | 600 | LLM-Komo Val Torch mk1 [TB] 6W 0D 0L |
-| G3 K'TINGA | 0 | 0 | 400 | 4,400 | 4,800 | 0 | LLM-D7 K'tinga mk1 [CA] 6W 0D 5L |
+| G3 K'TINGA | 0 | 0 | 400 | 4,400 | 4,800 | 0 | LLM-D7 K'tinga mk1 [CA] 6W 0D 6L |
 | G3b BOMBER | 0 | 0 | 0 | 0 | 0 | 0 | LLM-D7 Bomber mk1 [CA] unflown |
 | G4 BIRD | 890 | 0 | 0 | 0 | 890 | 530 | LLM-Plasma Bird mk4 [PC] 0W 0D 3L |
-| G5 BLAZE | 1,220 | 0 | 0 | 0 | 1,220 | 0 | LLM-SuQ'Jagh Blaze mk1 [CL] 9W 0D 4L |
+| G5 BLAZE | 1,220 | 0 | 0 | 0 | 1,220 | 0 | LLM-SuQ'Jagh Blaze mk1 [CL] 9W 0D 5L |
 | G6 PURPLE | 1,740 | 0 | 0 | 0 | 1,740 | 1,740 | LLM-B'rel mk1 [PC] 4W 0D 2L, LLM-Plasma Bird mk3 [PC] 1W 0D 0L |
 | G7 MISSILE | 2,820 | 0 | 0 | 0 | 2,820 | 820 | LLM-D4 Missile Bird mk1 [PC] 2W 0D 3L |
 | G8 PREDATOR | 0 | 0 | 0 | 2,000 | 2,000 | 2,000 | LLM-D4 Predator mk1 [DD] 0W 1D 6L |
@@ -36,10 +36,10 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 131,071 (
 | G13a BLOODWING2 | 6,860 | 0 | 0 | 0 | 6,860 | 0 | LLM-Fek'Lhr Bloodwing mk2 [CC] 1W 1D 0L |
 | G13b IRONCLAD | 0 | 3,600 | 0 | 10,001 | 13,601 | 2,501 | LLM-Qeh'Ral Ironclad mk1 [BB] 0W 2D 0L |
 | G13c VANGUARD | 5,860 | 0 | 0 | 0 | 5,860 | 0 | LLM-Qeh'Ral Vanguard mk1 [BB] 0W 2D 0L |
-| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 12W 3D 0L |
-| G15 RAMPAGE | 7,520 | 0 | 380 | 0 | 7,900 | 7,900 | LLM-C9 Warblood Rampage mk1 [CB] 15W 4D 7L |
+| G14 TALON | 0 | 5,100 | 0 | 0 | 5,100 | 0 | LLM-Qeh'Ral Iron Talon mk1 [BB] 12W 3D 1L |
 | G16 WARBRINGER | 0 | 10,570 | 0 | 9,000 | 19,570 | 19,570 | LLM-Negh'Var Warbringer mk1 [DN] 3W 8D 1L |
-| **total** | 44,100 | 34,540 | 13,950 | 38,481 | 131,071 | | 35 designs |
+| G15 RAMPAGE | 7,520 | 0 | 4,330 | 0 | 11,850 | 11,850 | LLM-C9 Warblood Rampage mk1 [CB] 16W 5D 8L |
+| **total** | 44,100 | 34,540 | 17,900 | 38,481 | 135,021 | | 35 designs |
 
 ## What each group buys
 
@@ -193,14 +193,14 @@ Snapshot of `tools/line-groups.py --md`, 2026-12-01. 35 designs, total 131,071 (
 - **def** prototype_platform_armour:5100>G15
 - **dead** -
 
-### G15 RAMPAGE
-
-- **off** AutoTuretsMk3:2960, AutoTuretsMk4:4560
-- **sup** FrigateConstruction:380
-- **dead** FrigateConstruction:380, AutoTuretsMk3:2960, AutoTuretsMk4:4560
-
 ### G16 WARBRINGER
 
 - **def** platform_biomechinal_armour:10570
 - **dead** dreadnoughts:9000, platform_biomechinal_armour:10570
+
+### G15 RAMPAGE
+
+- **off** AutoTuretsMk3:2960, AutoTuretsMk4:4560
+- **sup** FrigateConstruction:380, FusionReactor:450, ExtremeFusionReactor:1000, AntiMatter:2500
+- **dead** FrigateConstruction:380, FusionReactor:450, ExtremeFusionReactor:1000, AntiMatter:2500, AutoTuretsMk3:2960, AutoTuretsMk4:4560
 

@@ -13,7 +13,7 @@ HangarDesignation=General
 IsShipyard=false
 IsOrbitalDefense=false
 IsCarrierOnly=false
-ModuleUIDs=Cockpit;Sensor1x2;Bridge;Kling_HeavyPhotonTorpedoMk2;NuclearReactorSmall;Kling_TriTorpedoMk1;Kli_CanopyShield;EnergyPDHeavy;PowerSolar;Klingon_kenetic_disrupter;Kli_ArmoredShield4x4;auto_turets_mk4;CombatEngine_2x1;Kli_Organic_cristal_Small;Engine
+ModuleUIDs=Cockpit;Sensor1x2;Bridge;Kling_HeavyPhotonTorpedoMk2;small_antimatter_reactor;Kling_TriTorpedoMk1;Kli_CanopyShield;EnergyPDHeavy;PowerSolar;Klingon_kenetic_disrupter;Kli_ArmoredShield4x4;auto_turets_mk4;CombatEngine_2x1;Kli_Organic_cristal_Small;Engine
 Modules=728
 23,8;0
 24,8;1;2,1

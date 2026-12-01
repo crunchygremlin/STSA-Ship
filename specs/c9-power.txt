@@ -1,0 +1,8 @@
+# C9 power core, 2026-12-01.  Same opponents as the evo- pass, so the reactor swap
+# is the only thing that changed: revision 4 lost 90 of 106 200-hp reactors, and a
+# resurrected cell is a band of guns going dark.  small_antimatter_reactor is
+# 110 flow / 300 store / 1,200 hp instead of 57 / 100 / 200.
+LLM-C9 Warblood Rampage mk1|C9Warblood mk1|evo5-c9-stockc9
+C9Warblood mk1|LLM-C9 Warblood Rampage mk1|evo5-c9-stockc9-r
+LLM-C9 Warblood Rampage mk1|LLM-Qeh'Ral Iron Talon mk1|evo5-c9-talon
+LLM-Qeh'Ral Iron Talon mk1|LLM-C9 Warblood Rampage mk1|evo5-c9-talon-r
