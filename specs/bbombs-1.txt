@@ -1,0 +1,2 @@
+# one Bombardier (4 bays, 258 ordnance) alone on packed: does a battleship's bomb fit fire
+LLM-C9 Warblood Bombardier mk1|packed|600||bb1|seed=41600;money=0;dock=0

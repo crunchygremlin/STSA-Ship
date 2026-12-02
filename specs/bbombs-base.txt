@@ -1,0 +1,2 @@
+# control: the stock Rampage, no bays, same hull and seed
+LLM-C9 Warblood Rampage mk1|packed|600||base1|seed=41600;money=0;dock=0

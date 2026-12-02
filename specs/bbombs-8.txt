@@ -1,0 +1,2 @@
+# eight Bombardiers = 32 bays, the number the lab says a packed shield needs for four minutes
+LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1|packed|600||bb8|seed=41600;money=0;dock=0

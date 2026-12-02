@@ -1,0 +1,2 @@
+# surface phase: eight Bombardiers with the three shield buildings stripped from packed
+LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1,LLM-C9 Warblood Bombardier mk1|packed|600||bb8ns|seed=41600;money=0;dock=0;buildings=Bunker,Gun Emplacement,Heavy Autocannon,Ion Cannon,Military Outpost,CorvetteLaunchPad,FrigateLaunchPad,System Defence Torpedo,Cloud Peak

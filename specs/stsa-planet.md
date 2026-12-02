@@ -186,3 +186,47 @@ in), use escorts to hold the launch pads off, and treat a bomber's delivery as
 its bay hit points rather than its magazine. And never plan a bombing run to strip a
 developed colony: a bomb is 1 hard damage against a 1,900 shield, so the bomber is a
 space-combat hull with a bay, not a siege unit.
+
+## Bombs on the line: `LLM-C9 Warblood Bombardier mk1` (2026-12-02)
+
+The follow-up question was whether a *warship* with a few bays helps, and whether enough of them
+remove the need for a bomber hull. Answer: it does not merely help, it out-delivers the bomber
+wing, because the bay count is the payload and the hull decides how much of it is ever fired.
+
+The hull is the fleet's battleship with a bomb fit and nothing removed:
+`specs/layouts/LLM-C9 Warblood Bombardier mk1.layout` -> `designs/LLM-C9 Warblood Bombardier mk1.design`,
+4 x `NuclearBombBay2x2` + 2 x `OrdnanceLocker` in the port wing band. 24 of 1,124 cells (2.1 %),
+22 credits, 0 compile errors, rung unchanged at 11,280, bomb surface 1.4 % - so `Role` stays
+`battleship` and the fleet keeps it in a flank.
+
+**The magazine was already aboard.** `OrdinanceMax` 7,076 = 2 `Kling_HeavyPhotonTorpedoMk2` x 500 +
+4 `Kling_TriTorpedoMk1` x 1,000 + 4 `auto_turets_mk4` x 450 + the two lockers' 260 + 16 base.
+`baseOrdnanceMax` sums every module's `OrdinanceCapacity` into one pool and `DropBombsAtGoal`
+spends from it, so the bays draw on the torpedo store: 2,091 bombs cost 4,182 of 56,608, and each
+ship ended at 6,516/7,076. On a torpedo hull the lockers are 3.7 % of the magazine.
+
+| spec | force | bombs | shield @60/120/180/240/300 | end |
+|---|---|---:|---|---|
+| `bbombs-base.txt` | 1 x Rampage, no bays | **0** | 1900 / 1900 / 1900 / 1900 / 1900 | untouched, 1/1 alive at 75 % |
+| `bbombs-1.txt` | 1 x Bombardier | 54 | 1868 / 1872 / 1880 / 1892 / 1900 | dead; one hull is a target |
+| `bbombs-8.txt` | 8 x Bombardier (32 bays) | **2 091** | 1618 / 1165 / 708 / 250 / **0** | **wiped 290 s**, 8/8 at 100 % |
+| `bbombs-8d7.txt` | 4 x `LLM-D7 Bomber mk1` (32 bays) | 389 | 1647 / 1534 / 1546 / 1558 / 1570 | all 4 dead by 80 s |
+| `bbombs-8noshield.txt` | 8 x Bombardier, shield buildings stripped | 985 (853 aimed) | 0 throughout | wiped 44 s, 9 -> 4 buildings, 143 -> 55 hp, free tiles 26 -> 32 |
+
+All `packed`, `seed=41600`, 600 s, `money=0;dock=0`, one arm per spec, one run each (no repeat yet).
+
+- **Equal bays, 5.4x the delivery.** 32 bays on 8 battleships against 32 bays on 4 D7 bombers:
+  2,091 vs 389 bombs, and only the battleship arm survived. The vanilla lab's 32-bay arms agree
+  (4 Neutron Mk2 = 652, 16 Maggots = 254; `BOMBER-SCENARIOS.md` §13.3).
+- **It matches a 256-bay bomber strike** with 32 bays and no losses: 8 hulls x 4 bays wiped `packed`
+  at 290 s, against 32 Neutron Mk2 (2,295 bombs, wipe at 87 s) in §11.3. Slower to arrive, but the
+  payload is the same order with an eighth of the bays.
+- **One hull is worse than none.** The single Bombardier fired 54 bombs (1,900 -> 1,868 and back) and
+  died; the unarmed control lived. `Bombard` pulls it out of the line alone, which is where `packed`'s
+  long-range buildings want a battleship.
+- **It is not a siege answer and not a timing answer.** The shield still has to reach 0 before any
+  bomb touches the ground, and the first bomb lands at 14.0 s against the D7's 5.6 s - late for the
+  25 s `BombingLeadTurns`.
+- **Design rule:** on a line hull that already carries torpedo tubes, fit 4 bays + 2 lockers before
+  buying a bomber rung; on a clean gun hull the lockers have to carry the magazine themselves. Fly
+  the fit in squadron strength (8+), never as one ship. Full write-up: `BOMBER-SCENARIOS.md` §18.

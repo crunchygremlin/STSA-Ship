@@ -1,0 +1,107 @@
+# LLM C9 Warblood Bombardier mk1 - the Rampage with a bombardment fit, rung 11,280
+#
+# The question this hull exists to answer: a line battleship that carries "a few bombs"
+# rather than being a bomber.  Four 2x2 NuclearBombBay2x2 (16 cells) and two 2x2
+# OrdnanceLocker (8 cells) are 24 of the C9's 1,124 cells - 2.1% of the hull and 16
+# cells of bomb surface, 1.4%, deliberately under RoleData's 5% line.  The role stays
+# `battleship`; the bombs arrive because `StartBombing` filters `HasBombs`, not role.
+#
+# The bill is the point.  Four bays and two lockers cost 4*4 + 2*3 = 22 credits against
+# a hull that already costs 11,280 rung, and they buy 258 ordnance = 128 bombs.  The
+# armour they displace is 24 cells of Kli_Organic_cristal_Small at 16,280 hp a cell,
+# 391k of hit points - a visible but not structural loss on a 6-8M hull.
+#
+# Layout: the port wing band at y27-30 is outer/either hull with nothing on it, and it
+# is the one place a 2x2 bay can sit without displacing a gun.  Plumbing is left to the
+# compiler (it drops PowerSolar between the bays); a bay that goes unpowered is a
+# compile error here, not a quiet dud in the flight.
+Name: LLM-C9 Warblood Bombardier mk1
+Hull: Klingon/Kling_C9Warblood
+Role: battleship
+Style: Klingon
+Combat: ShortRange
+Fill: Kli_Organic_cristal_Small small_antimatter_reactor Engine
+
+legend:
+c Cockpit
+b Bridge
+s Sensor1x2
+T Kling_HeavyPhotonTorpedoMk2
+t Kling_TriTorpedoMk1
+A auto_turets_mk4
+K Klingon_kenetic_disrupter
+P EnergyPDHeavy
+S Kli_ArmoredShield4x4
+C Kli_CanopyShield
+E CombatEngine_2x1
+r small_antimatter_reactor
+p PowerSolar
+B NuclearBombBay2x2
+O OrdnanceLocker
+
+blocks:
+# --- command: bow cockpit, bridge and a second cockpit deep in the inner block
+c 23 8
+s 24-25 8
+b 22-23 36-37
+c 24 36
+# --- bow battery: heavy photon torpedoes, centreline
+T 21-23 1-7
+T 25-27 1-7
+r 24 2-7
+# --- neck volley battery
+t 21-22 9-11
+t 27-28 9-11
+r 23-26 9-11
+t 21-22 12-14
+t 26-27 12-14
+r 23-25 12-14
+# --- canopy shield, centreline, in the neck
+C 23-25 15-20
+# --- point defence: two on the wing roots, two in the aft flank bands
+P 3-4 23-24
+P 45-46 23-24
+P 7-8 26-27
+P 42-43 26-27
+# --- solar taps for the wing-root point defence: the wings are solid armour,
+#     so nothing wider-reaching than an adjacent panel can light them
+p 3 22
+p 45 22
+# --- kinetic disruptor batteries in the power bands
+K 6-9 28-33
+K 10-13 28-33
+K 33-36 28-33
+K 38-41 28-33
+K 18-21 36-41
+K 27-30 36-41
+# --- shield spine across the tender middle
+S 18-21 32-35
+S 26-29 32-35
+# --- turret band, fore and aft of the beams
+A 10-12 36-40
+A 14-16 36-40
+A 32-34 36-40
+A 35-37 36-40
+# --- bombardment fit: four bays in the port wing band, two lockers outboard of them
+B 15-16 27-28
+B 18-19 27-28
+B 15-16 29-30
+B 18-19 29-30
+O 20-21 27-28
+O 20-21 29-30
+# --- nacelles, end to end
+E 3-4 25-42
+E 3-4 43-54
+E 44-45 25-42
+E 44-45 43-46
+E 45-46 47-54
+# --- stern engine block
+E 20-21 43
+E 22-23 43
+E 24-25 43
+E 26-27 43
+E 28-29 43
+E 20-21 44-46
+E 22-23 44-46
+E 26-27 44-46
+E 28-29 44-46

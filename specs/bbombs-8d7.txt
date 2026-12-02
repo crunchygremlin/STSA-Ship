@@ -1,0 +1,2 @@
+# equal bays, dedicated hulls: four D7 Bombers = 32 bays, same planet and seed
+LLM-D7 Bomber mk1,LLM-D7 Bomber mk1,LLM-D7 Bomber mk1,LLM-D7 Bomber mk1|packed|600||d7x4|seed=41600;money=0;dock=0
