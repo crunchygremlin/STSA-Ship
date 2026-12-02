@@ -1,0 +1,2 @@
+# control: the bomber alone, as the only line so it runs at scenario index 0
+LLM-D7 Bomber mk1|packed|600||alone|seed=41600

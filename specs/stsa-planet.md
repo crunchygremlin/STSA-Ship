@@ -37,7 +37,7 @@ older `game/StarDrive.dll` is not used.
 | designs under `Content/ShipDesigns/**` | `LoadStarterShipsForTesting` resolves names through `GatherFilesUnified("ShipDesigns")`, which is Content plus the active mod |
 | install Content, not `/mnt/fire/StarDrive/game/Content` | the install's tree has STSA hulls, modules, weapons, races and 2,171 designs merged; vanilla has none of the mod's hulls |
 | not `STARDRIVE_TEST_MOD` | the harness hard-codes vanilla `Platform Base mk1-a`, `Eletron Mk1` and `Ling mk1`, and `UseVanillaShips: false` would load designs only from the mod, which ships none of them |
-| one batch per comparison, repeated | `seed=` pins the planet, not the universe. Two *identical* arms in one batch (`llm-base`, `llm-sr`) gave 8 bombs each but `ordnanceMax` 22 vs 44 and hull 0.08 vs 0.15, and the same seed on a 2-line and a 4-line spec gave different runs. Only large differences survive this; repeat an arm before believing a small one |
+| one arm per spec | `seed=` pins the planet, not the universe: the planet's own turns run on `SeededRandom(index+1+steps)` and the scenario's position follows its line number, so the **slot** an arm sits in changes its run. Two *identical* arms in one batch (`llm-base`, `llm-sr`) gave 8 bombs each but `ordnanceMax` 22 vs 44 and hull 0.08 vs 0.15. For an A/B, give each arm its own one-line spec so both run at index 0 (`specs/stsa-planet-fleet-*.txt`) |
 
 `designs/` keeps `ModName=Star Trek`; only the copy inside the install is blanked.
 
@@ -48,7 +48,8 @@ preset `packed` (level 4, 1,900 shield, 23 defenders, 12 combat buildings,
 10 docked launch-pad ships), 300 s.
 
 The table is one run of the consolidated spec (all `seed=41600`), so it is the
-reference batch:
+reference batch - read it for directions, not for exact A/B deltas: the arms sit at
+different slots, and the slot alone moves the result (see the row above).
 
 | arm | bombs | first bomb | ordnance max | hull at end | escorts | notes |
 |---|---:|---:|---|---:|---|---|
@@ -83,6 +84,49 @@ What the table settles:
 Also measured: the first volley's bombs land at 5.58 s, from ~4,700 units out, before
 the hull has closed - `Orbit.InOrbit` is a state flag, not a distance test. Stance
 (`ShortRange` vs `Artillery`) did not change the bomb clock at all.
+
+## Arriving with the fleet's warships (2026-12-01)
+
+Does a bomber that arrives with the fleet's orbiting warships deliver more than one
+going in alone? `escort=` is exactly that order - warships spawned in an aggressive
+orbit of the target, as `Fleet.OrbitWhileTroopsLand` sends them in while troops go
+down. Three arms, each the only line in its own spec so it runs at index 0 (same
+universe, planet, spawn and RNG): `specs/stsa-planet-fleet-{alone,k4,mixb}.txt`,
+`packed`, `seed=41600`, 600 s. Three runs of each arm gave the same numbers.
+
+| arm | bombs | volleys | bombed until | shield low | bomber at the end | escorts |
+|---|---:|---:|---:|---:|---|---|
+| alone | 8 | 1 | 5.7 s | 1,892 | 23% hp, `AwaitingOrders`, 1,078 units out | - |
+| + 4x `LLM-D7 K'tinga mk1` | **40** | 5 | 42.7 s | 1,867 | 14% hp, `Flee` at 45 s | 0/4, all gone by 161 s |
+| + `LLM-C9 Warblood Rampage mk1` + 2x K'tinga | **48** | 6 | 36.9 s | 1,858 | 22% hp, `Flee` at 40 s | 1/3 (the C9, 30% hp) |
+
+- **Yes, by five to six times: 8 -> 40-48 bombs, and it is passes, not bays or
+  ammunition.** Alone, the bomber closes for 5.6 s, drops one volley from 4,853
+  units, is at 1,078 units and 23% hull by 40 s and never gets back into orbit (its
+  `velocityMax` falls 1,356 -> 266, so the planet's fire has its engines). With
+  escorts it holds the battlefield: 662 units, five or six volleys between 5.6 and
+  42.7 s, and its bays still hold 92-140 capacity with 112-128 ordnance in the locker
+  when it leaves.
+- **The escort does two jobs, and the battleship does more of both.** Four frigates
+  cut the launch-pad ships to 2 by 30 s and to 0 by 60; the C9 clears them before
+  30 s. The frigates soak and die (0/4 after 161 s); the C9 holds the orbit and is
+  still alive at 600 s.
+- **None of it reaches the city.** Every bomb in all three arms is a shield hit
+  (`shieldHits` = bombs, 0 aimed, 0 building damage): the shield bottoms at
+  1,858-1,892 of 1,900 and is full again by 180-240 s. 48 bombs cost a peak of ~42
+  shield against 600 s of recharge (120). **Against a shielded world, escorting the
+  bomber still is not the lever** - the delivery only counts once the fleet has
+  brought the shield down or the bomber can keep bombing past a minute.
+- **With escorts the limit moves off the bays and onto the bomber's own survival.**
+  It leaves at 25-31% hull with a live bay and over half its locker (112-128 of 208).
+  For the line, the
+  escort rung is worth more hull and a later `Flee` threshold (or a bomber that keeps
+  bombing while damaged) rather than more magazines or more bay hit points.
+
+Method note: the first version of this comparison was one 6-line spec, arms
+interleaved and repeated. It gave 8/52/24/8/24/24, twice over - identical repeats,
+but 52 for the first K'tinga arm and 24 for the second. That is the slot effect, not
+the escort, which is why the numbers above come from three one-line specs.
 
 ## What it means for the line
 

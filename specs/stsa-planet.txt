@@ -3,6 +3,10 @@
 # have ModName= blanked, and the runner is the vanilla one with the `planet` verb.
 # format: attackers|preset|seconds|wing|tag|overrides
 #
+# This file is for exploration: arms here sit at different slots, and the slot changes
+# the run (the planet's turns use SeededRandom(index+1+steps)). A/B comparisons belong
+# in one-line specs run one at a time - see specs/stsa-planet-fleet-*.txt.
+#
 # --- 1. is the limit the magazine or the planet? (undefended world, short run)
 LLM-D7 Bomber mk1|bare|120||llm-bare
 #

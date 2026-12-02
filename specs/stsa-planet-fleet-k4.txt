@@ -1,0 +1,2 @@
+# the bomber with four of the line's frigates orbiting the target
+LLM-D7 Bomber mk1|packed|600||k4|seed=41600;escort=LLM-D7 K'tinga mk1,LLM-D7 K'tinga mk1,LLM-D7 K'tinga mk1,LLM-D7 K'tinga mk1
