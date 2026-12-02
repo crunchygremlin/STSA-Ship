@@ -1,0 +1,34 @@
+# Probe only, not a line design.  Two power topologies on the Akira's detached
+# nacelles, one per side, so a single flight reports which ones the game lights:
+#   port      - one BosonTransmiter fed by a solar panel on the saucer's O cell
+#   starboard - four relays chained 4 cells apart, fed by a reactor in the saucer
+# Thrust 168,000 = port only, 336,000 = both, 0 = neither.
+Name: LLM-Akira Relay Probe mk1
+Hull: Terran/Fed_Akira
+Role: battleship
+Style: fed
+Combat: ShortRange
+Fill: Fed_Organic_Bioplates_Small NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+C CapEngines
+r BosonTransmiter
+P PowerSolar
+N PowerSolar
+
+blocks:
+c 11 10
+s 10-11 11
+# port: a solar panel on the hull cell at x3 lights one relay in the nacelle
+r 2 29
+P 3 29
+C 0-2 30-32
+# starboard: a solar panel on the hull cell at x20 feeds a chain of four relays
+N 20 34
+r 21 34
+r 22 30
+r 22 26
+r 22 22
+C 21-23 19-21

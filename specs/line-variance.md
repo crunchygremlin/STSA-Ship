@@ -459,3 +459,37 @@ The Phalanx being Lean is the honest reading of a 10,700 rung on a 3,850 build: 
 gate to the Akira, and it flew like one (0W 2D 1L). Do not gild it to compensate - the
 Klingon lesson and the Fed flights agree that the last 5,500 of research does not buy a
 gun on 450 cells.
+
+## 7.3 The Akira Spear, and the two power rules, 2026-12-02
+
+| design | rung | build | build / rung | posture | what the step buys |
+|---|---:|---:|---:|:--|:--|
+| Akira Spear | 10,700 | 5,061 | 0.64 | House | 642 cells, eight Mk2 tubes, six arrays, powered nacelles |
+
+Two rules came out of the first Fed battleship, and both are about power, not guns.
+
+**1. A detached nacelle needs a relay, and `BosonTransmiter` already is one.** The
+module is 1x1, radius **4**, `Restrictions IOE`, 10 draw, 8 build - a wireless power
+plant, so it may stand on an engine cell and radiate into a column that no reactor can
+touch. Relays light each other, so a chain carries power the length of a nacelle: an
+arena probe with a solar-fed relay on one side and a four-relay chain on the other came
+back with **every module `Powered=True`** and the thrust the model predicted. The packer
+now solves the lit set as a fixed point (`power_lit()`) and places relays where no plant
+reaches; before that it dropped the mounts instead. **Any hull with detached E columns is
+a relay job, not a hull to skip.**
+
+**2. Power draw is a design constraint the dial does not show.** The finished Spear's
+first flight did zero damage with `Power` at 0: flow 2,601 against a 5,189 draw, and
+**3,600 of that draw was four canopy blocks at 900 each**. Two changes fixed it - the rear
+canopy pair became 1KW cells (12,665 hp for 45 power, against 100,556 hp for 900) and the
+plant became `small_antimatter_reactor` (110 flow and 300 store for one cell, the same
+swap the C9 Rampage needed) - and the ship went to flow 7,476 / store 20,100 / draw 3,834,
+ending every flight with the plant full. The Klingon 4x4 shield draws 300 for 34,485 hp;
+the Fed canopy draws 900 for 6x that, and a hull that mounts four of them is choosing
+between a shield wall and a battery. **Budget the draw before the flight, not after a
+zero-damage duel.**
+
+On the dial, the Spear is House at 0.64: 10,700 of research on a 5,061 build, the first
+Fed ship where the research bill and the yard bill move together. It is also the first
+Fed step that beats the Klingon line at its own bill (2-0 over the Kron Warhammer and the
+C9 Hive at 100% health), which is what a 0.64 is supposed to look like on a 642-cell hull.

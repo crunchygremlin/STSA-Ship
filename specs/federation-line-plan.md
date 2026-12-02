@@ -267,10 +267,10 @@ Read the last sample's `HealthPercent` on both sides (±5% is a draw), not
 (the Fed plan is deliberately slow); a zero `MissileKills` against a torpedo
 opponent is a PD gap.
 
-## Built and flown (2026-12-01)
+## Built and flown (2026-12-01, Akira 2026-12-02)
 
-The first four steps are `.design` files in `designs/fed/`, authored as
-`specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all four compile with 0
+Eleven of the fifteen steps are `.design` files in `designs/fed/`, authored as
+`specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all eleven compile with 0
 errors. Price them with `design-bill.py --race StarFleet` - the tool defaults to Klingon,
 and on the default a Fed design reads rung 0 with every module "DEAD".
 
@@ -286,6 +286,7 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
 | G2c EXCELSIOR SENTINEL | LLM-Excelsior Sentinel mk1 | 4,260 | 13,600 | 427/450 | 3,471 | 0.81 House | **2W 0D 0L vs the Aegis**; 93 PD kills in the pair |
 | G2d EXCELSIOR SHIELD | LLM-Excelsior Shield mk1 | 5,200 | 18,200 | 427/450 | 3,678 | 0.71 House | **2W 0D 0L vs the Sentinel**; draws/loses to the 16,360 Warden at 180 s |
 | G2e EXCELSIOR PHALANX | LLM-Excelsior Phalanx mk1 | 10,700 | 23,700 | 427/450 | 3,850 | 0.36 Lean | 0W 2D 1L: draws Shield and Sentinel, loses to the 21,310 Bloodwing |
+| G3 AKIRA SPEAR | LLM-Akira Spear mk1 | 10,700 | 31,600 | 642/642 | 5,061 | 0.64 House | **2W 0D 0L vs the Kron Warhammer (4,540)**, 2W vs the C9 Hive, 2 draws vs the Phalanx |
 
 `specs/fed-first.txt`, tags `fed-`: 12 flights, both directions, 90 s, two installs.
 `specs/fed-halberd.txt`, tags `fed-halberd-`: the G2 step's 6 flights the same way.
@@ -366,7 +367,7 @@ and arrays only.
   half the research and holds 94%. That gap closes with the Akira, not with another
   module on 450 cells.
 
-### G3 onward is blocked on a packer feature, not on a design (2026-12-01)
+### G3 the Akira: a relay, not a conduit (2026-12-02)
 
 The Akira's nacelles are **3-wide E columns (x0-2 and x21-23, y18-38) separated from
 the saucer by two empty columns** (x3-4 empty from y18 to y28). A 1x1 plant can only
@@ -383,12 +384,102 @@ two CapEngines) and **MaxSTLSpeed 61.5**, against the Excelsior Shield's 365,100
 93.9. So the engines are dark in the game too, not just in the model: the nacelle
 block has no power path.
 
-The fix is a `PowerConduit` trunk in the packer (a conduit run from the saucer's inner
-band out along x2 to the E block), which is a tool change, not a layout. Until then
-**the StarFleet line ends at G2e Phalanx** - 10 of its 15 steps - and the Akira,
-Sovereign and Galaxy rungs stay plan. The same question applies to every Fed hull
-whose nacelles are detached from the saucer, so it should be answered once, in
-`shiplayout.py`, before any of those three is authored.
+The diagnosis named the wrong module. **`BosonTransmiter` was already in the content**:
+1x1, `ModuleType PowerPlant`, **`Restrictions IOE`**, `PowerRadius 4`, `PowerFlowMax 1`,
+10 power draw, 8 build - "carries power across a ship" - and the mod's own
+`Akira mk3.design` puts six of them down its nacelles. It is a *wireless* relay: it may
+stand on an engine cell and radiate power onward, and relays light each other, so a run of
+them carries power to the far end of a detached nacelle. The packer never placed one; it
+only ever offered `NuclearReactorSmall`/`PowerSolar`, and a plant cannot stand on E.
+
+So the fix is 40 lines in `shiplayout.py`, not a new module:
+
+- `power_lit()` computes the lit set as a **fixed point** - plants first, then the relays
+  that are themselves lit, repeated until nothing changes - and `dark_modules()` uses it.
+  A mount no plant can reach gets a `BosonTransmiter` on the nearest cell whose radius
+  covers it and which a plant can feed; the next pass feeds the relay from a plant beside
+  it. Relays are reported in `plumbing:` and priced in the design like anything else.
+
+**Verified in the arena, not just in the model.** `specs/wip/akira-power2.layout` mounts
+both topologies at once - a solar-fed relay on the port nacelle, a four-relay chain on the
+starboard one - and the duel's module dump reports **every module `Powered=True`** (5
+relays, 2 `CapEngines`, 64 filler engines), thrust **1,148,800** exactly as the model
+summed it, and `MaxSTLSpeed` 383.8, against the old probe's 168,000 and 61.5. Relays work
+in the game and the model agrees with the game to the credit.
+
+### The Spear: what it took to fly (2026-12-02)
+
+`LLM-Akira Spear mk1` fills all **642 of 642 cells** with 0 errors: eight 2x6 Mk2 photon
+tubes down the rims, six 3x3 360-degree arrays, six `EnergyPDHeavy`, two canopy blocks
+forward, seventeen 1KW cells, bioplates, and **six 3x3 warp engines plus four
+`CapEngines`** in the nacelles - five 3x3 slots a side, each column carrying its own
+relay row so every engine is powered. It compiles to 50,972 dps, thrust 1,002,200, bill
+5,061 at rung 10,700 (0.64, House).
+
+The first flight of that ship still did **zero damage** and ended at `Power` 0. Relays
+solved the nacelles; the power budget did not exist. Flow was **2,601 against a 5,189
+draw**, and the largest single term was the shield line itself: a `Fed_CanopyShield` draws
+**900** power, so four of them are 3,600 before a gun fires. Two changes fixed it:
+
+- **the rear canopy pair became 1KW cells.** 12,665 hp for 45 power beats 100,556 hp for
+  900 when the alternative is a ship that cannot shoot; the bow keeps its two-block wall.
+- **the plant is `small_antimatter_reactor`** (1x1, `I`, **110 flow**, 300 store, radius 5,
+  15 build) instead of `NuclearReactorSmall` (57 flow, 100 store) - the same swap the C9
+  Rampage needed. That is 3,950 of research behind it (`FusionReactor` 450,
+  `ExtremeFusionReactor` 1,000, `AntiMatter` 2,500) and it is the Akira's real power bill:
+  a 642-cell hull with eight 45-degree tubes, six arrays, two canopies and six interceptors
+  does not run on fission. The rung stays 10,700 - the canopy is the deeper node.
+
+After both: flow **7,476**, store **20,100**, draw **3,834**, and every flight of the
+finished ship ends with the plant still full.
+
+### Fed vs Klingon, matched bill, 90 s, both directions (2026-12-02)
+
+`specs/fed-vs-klingon.txt`, tags `fkv-`: every built Fed step against the Klingon design
+nearest its build bill. Score is the last sample's health on both sides; a margin inside
+5% is a draw.
+
+| Fed step (build) | Klingon (build) | both ways (Fed% / theirs) | record |
+|:--|:--|:--|:--|
+| Oberth Cutter 216 | D12 Buckler 187 | 47.0 / 100, 40.6 / 100 | 0W 0D 2L |
+| Oberth Cutter 216 | D12 Rampart 241 | 89.5 / 91.0, 59.3 / 91.2 | 0W 1D 1L |
+| Miranda Sabre 1,466 | D7 Sentinel 1,604 | 57.6 / 100, 71.8 / 100 | 0W 0D 2L |
+| Miranda Sabre 1,466 | D7 Anvil 1,564 | 53.5 / 90.1, 70.9 / 93.5 | 0W 0D 2L |
+| Miranda Bulwark 1,503 | D7 Anvil 1,564 | 37.5 / 83.8, 45.1 / 83.5 | 0W 0D 2L |
+| Miranda Flak 1,595 | D7 Sentinel 1,604 | 89.8 / 100, 100 / 100 | 0W 1D 1L |
+| Excelsior Halberd 2,917 | D7 K'tinga 2,752 | **100 / 70.8, 67.3 / 52.3** | **2W 0D 0L** |
+| Excelsior Halberd 2,917 | Fek'Lhr Bloodwing 2,697 | 51.1 / 100, 35.8 / 100 | 0W 0D 2L |
+| Excelsior Rampart 3,532 | D7 K'tinga 2,752 | **100 / 74.3, 74.2 / 68.6** | **2W 0D 0L** |
+| Excelsior Aegis 3,368 | Kron Warden 3,378 | 76.8 / 100, 84.1 / 100 | 0W 0D 2L |
+| Excelsior Sentinel 3,471 | Kron Warden 3,378 | 92.3 / 100, 83.9 / 99.2 | 0W 0D 2L |
+| Excelsior Shield 3,678 | Bloodwing mk2 2,904 | 96.2 / 100, 94.6 / 100 | 0W 1D 1L |
+| Excelsior Phalanx 3,850 | Kron Warden 3,378 | 96.9 / 100, 94.7 / 100 | 0W 2D 0L |
+| **Akira Spear 5,061** | Kron Warhammer 4,540 | **100 / 49.3, 100 / 30.7** | **2W 0D 0L** |
+| **Akira Spear 5,061** | C9 Hive 5,129 | **100 / 87.2, 100 / 49.2** | **2W 0D 0L** |
+| Akira Spear 5,061 | Excelsior Phalanx 3,850 | 100 / 98.2, 100 / 99.1 | 0W 2D 0L |
+
+- **The Sabre's 4-0 record was against corvettes.** At its own bill (1,466) it loses both
+  ways to the 1,564-1,604 D7s, and so do the Bulwark and the Flak. Cheap research, dear
+  build on a 208-cell hull is a real disadvantage once the opponent is a frigate that
+  spends its research on guns; the Miranda block tops out two rungs below the D7 block.
+- **The Halberd is the first Fed ship that beats a same-bill Klingon**, and the Rampart
+  repeats it: both take the D7 K'tinga 2-0 without dropping below 67%, and the K'tinga is
+  the Klingon line's own complete-ship rung. The Fed photon rake wins the cruiser fight.
+- **Then the Kron/Bloodwing wall.** Bloodwing mk1 (2,697) beats the Halberd 2-0 and
+  Bloodwing mk2 holds the Shield to a draw and a loss; the Kron Warden (3,378) beats the
+  Aegis and the Sentinel and only draws the Phalanx. Between 2,700 and 3,900 bills the
+  Klingon line has better hulls per credit, which is exactly what its b/r sits at.
+- **The Akira is the break.** At 5,061 it wins every flight against the 4,540 Warhammer and
+  the 5,129 Hive and holds 100% in three of four, and it draws its own predecessor twice.
+  That is the jump the Excelsior block could not make at 21,410 key: 642 cells, eight
+  tubes, six 360-degree arrays and a powered nacelle.
+
+### What that leaves for G3a and above
+
+The relay fix unblocks the Sovereign and Galaxy authoring as well - both have detached
+nacelle columns - but neither is authored yet. `G3a AKIRA LANCE` (the mk3 beam and heavy
+photon) is the next build; the Sovereign needs `shiplayout.py --fits` run for its 4x4
+engines first, and the Galaxy's 19,001 hull chain is still the line's worst step per credit.
 
 ## Open choices
 

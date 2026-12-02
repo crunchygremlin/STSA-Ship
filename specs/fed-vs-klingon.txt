@@ -1,0 +1,34 @@
+# Fed line vs the Klingon line, nearest build bill, both directions, 90 s.
+# Fed names live in ShipDesigns/fed/, Klingon in ShipDesigns/klingons/.
+LLM-Oberth Cutter mk1|LLM-D12 Buckler mk1|fkv-01
+LLM-D12 Buckler mk1|LLM-Oberth Cutter mk1|fkv-01r
+LLM-Oberth Cutter mk1|LLM-D12 Rampart mk1|fkv-02
+LLM-D12 Rampart mk1|LLM-Oberth Cutter mk1|fkv-02r
+LLM-Miranda Sabre mk1|LLM-D7 Sentinel mk1|fkv-03
+LLM-D7 Sentinel mk1|LLM-Miranda Sabre mk1|fkv-03r
+LLM-Miranda Sabre mk1|LLM-D7 Anvil mk1|fkv-04
+LLM-D7 Anvil mk1|LLM-Miranda Sabre mk1|fkv-04r
+LLM-Miranda Bulwark mk1|LLM-D7 Anvil mk1|fkv-05
+LLM-D7 Anvil mk1|LLM-Miranda Bulwark mk1|fkv-05r
+LLM-Miranda Flak mk1|LLM-D7 Sentinel mk1|fkv-06
+LLM-D7 Sentinel mk1|LLM-Miranda Flak mk1|fkv-06r
+LLM-Excelsior Halberd mk1|LLM-D7 K'tinga mk1|fkv-07
+LLM-D7 K'tinga mk1|LLM-Excelsior Halberd mk1|fkv-07r
+LLM-Excelsior Halberd mk1|LLM-Fek'Lhr Bloodwing mk1|fkv-08
+LLM-Fek'Lhr Bloodwing mk1|LLM-Excelsior Halberd mk1|fkv-08r
+LLM-Excelsior Rampart mk1|LLM-D7 K'tinga mk1|fkv-09
+LLM-D7 K'tinga mk1|LLM-Excelsior Rampart mk1|fkv-09r
+LLM-Excelsior Aegis mk1|LLM-Kron Warden mk1|fkv-10
+LLM-Kron Warden mk1|LLM-Excelsior Aegis mk1|fkv-10r
+LLM-Excelsior Sentinel mk1|LLM-Kron Warden mk1|fkv-11
+LLM-Kron Warden mk1|LLM-Excelsior Sentinel mk1|fkv-11r
+LLM-Excelsior Shield mk1|LLM-Fek'Lhr Bloodwing mk2|fkv-12
+LLM-Fek'Lhr Bloodwing mk2|LLM-Excelsior Shield mk1|fkv-12r
+LLM-Excelsior Phalanx mk1|LLM-Kron Warden mk1|fkv-13
+LLM-Kron Warden mk1|LLM-Excelsior Phalanx mk1|fkv-13r
+LLM-Akira Spear mk1|LLM-Kron Warhammer mk1|fkv-14
+LLM-Kron Warhammer mk1|LLM-Akira Spear mk1|fkv-14r
+LLM-Akira Spear mk1|LLM-C9 Hive mk1|fkv-15
+LLM-C9 Hive mk1|LLM-Akira Spear mk1|fkv-15r
+LLM-Akira Spear mk1|LLM-Excelsior Phalanx mk1|fkv-16
+LLM-Excelsior Phalanx mk1|LLM-Akira Spear mk1|fkv-16r

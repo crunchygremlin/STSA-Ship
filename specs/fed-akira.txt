@@ -1,0 +1,8 @@
+LLM-Akira Spear mk1|LLM-Kron Warhammer mk1|fkv2-01
+LLM-Kron Warhammer mk1|LLM-Akira Spear mk1|fkv2-01r
+LLM-Akira Spear mk1|LLM-C9 Hive mk1|fkv2-02
+LLM-C9 Hive mk1|LLM-Akira Spear mk1|fkv2-02r
+LLM-Akira Spear mk1|LLM-Excelsior Phalanx mk1|fkv2-03
+LLM-Excelsior Phalanx mk1|LLM-Akira Spear mk1|fkv2-03r
+LLM-Akira Spear mk1|LLM-Kron Warden mk1|fkv2-04
+LLM-Kron Warden mk1|LLM-Akira Spear mk1|fkv2-04r

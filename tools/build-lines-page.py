@@ -168,7 +168,7 @@ def main():
     car = md_rows(os.path.join(SPECS, "cardassia-line-plan.md"), "group")
     e4 = md_rows(os.path.join(SPECS, "e4-ships.md"), "design")
     flights = retune_flights(("rt-", "evo-", "evo5-"))
-    fed_flights = starfleet_flights(("fed-",))
+    fed_flights = starfleet_flights(("fed-", "fkv-"))
     car_flights = retune_flights(("car-",), {r["design"] for r in car})
 
     klingon = [r for r in line if not r["group"].startswith("**")]
@@ -292,7 +292,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lines and plans — every race we have built or planned ships for</title>
-<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the ten StarFleet steps to the Excelsior built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
+<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the eleven StarFleet steps to the Akira built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
 <style>{css()}
 table.inner {{ border-collapse: collapse; margin: 0; }}
@@ -307,7 +307,8 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
   <h1>Lines and plans <span class="accent">&#8212; where each race stands</span></h1>
   <p class="lede">Preliminary results, in one place: the Klingon line is built, flown and
-  evolved; the StarFleet line has its whole Excelsior block built and flown; Cardassia has
+  evolved; the StarFleet line has its Excelsior block and its first Akira built and flown;
+  Cardassia has
   its first two rungs in the air; and Dominion and vulcan have one era-4 ship each that has
   never left the stat sheet. Numbers are the tools' numbers, not estimates.</p>
   <div class="chips">
@@ -333,9 +334,9 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
 <tr><td class="ship"><b>StarFleet</b><span class="dn">C10</span></td>
   <td class="note">6 hulls, {len(fed_steps)} research steps, {num(fed_total["step"]):,}
   total &#8212; {len(built_fed)} <code>.design</code> files: the Oberth, three Miranda
-  refits and five Excelsior refits</td>
+  refits, five Excelsior refits and the Akira Spear</td>
   <td class="note"><b>{len(built_fed)} of {len(fed_steps)} steps built and flown.</b>
-  The Oberth, Miranda and Excelsior blocks have records; the Akira, Sovereign and
+  The Oberth, Miranda, Excelsior and Akira blocks have records; the Sovereign and
   Galaxy are still plan.</td></tr>
 <tr><td class="ship"><b>Cardassia</b><span class="dn">C3</span></td>
   <td class="note">{len(car)} line rungs (a free corvette and a torpedo corvette), plus
@@ -446,12 +447,23 @@ beat the Aegis with six interceptors, and the Shield beat the Sentinel with four
 4x4s. <b>The canopy step is the block's flat note</b>: the Phalanx draws the Shield
 (99&#8211;100%, 100&#8211;99%) and loses to the 21,310-bill Bloodwing (94% and 86.6% against 100%),
 so a 6x6 bow wall on 450 cells is a gate to the later hulls, not a combat upgrade &#8212; the
-same answer the Klingon Aegis gave. <b>The line stops there for a packer reason, not a
-design one:</b> the Akira's 3-wide nacelles are separated from the saucer by two empty
-columns, so no 1x1 plant can reach an engine origin. A probe with two warp engines and two
-capital engines reported 168,000 thrust and 61.5 STL against the Excelsior's 365,100 and
-93.9 &#8212; the engines are dark in the game too. A conduit trunk in <code>shiplayout.py</code>
-comes before the Akira, Sovereign and Galaxy. The traps
+same answer the Klingon Aegis gave. <b>The Akira was unblocked by a relay, not a
+conduit:</b> <code>BosonTransmiter</code> is a 1x1 power plant with radius 4 and
+<code>Restrictions IOE</code>, so it may stand on an engine cell and carry power into a
+nacelle that empty cells cut off from the saucer &#8212; and relays light each other. The
+packer now simulates that as a fixed point and places relays where no plant can reach; a
+probe with a solar-fed relay on one nacelle and a four-relay chain on the other reports
+<b>every module <code>Powered=True</code></b>, and the model's thrust matches the game's to
+the credit. <b>The Spear</b> fills all 642 cells with eight 45&#176; photon tubes, six
+360&#176; arrays, two canopy blocks and ten 3x3 engines: 50,972 dps, 1,002,200 thrust, bill
+5,061 at rung 10,700. Its first flight still did zero damage &#8212; flow 2,601 against a
+5,189 draw, with 3,600 of that in four canopy blocks &#8212; so the rear wall became 1KW
+cells and the plant became <code>small_antimatter_reactor</code> (110 flow for one cell,
+3,950 of research behind it). <b>Against the Klingons at matched bill the Akira is the
+break</b>: 2&#8211;0 over the Kron Warhammer (4,540) and the C9 Hive (5,129) at 100% health,
+while the Halberd and Rampart only take the D7 K'tinga and the Sabre, Bulwark and Flak
+lose to the D7 Sentinel and Anvil both ways. The whole ladder is in
+<code>specs/federation-line-plan.md</code>. The traps
 found while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
 frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
 below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>
@@ -524,8 +536,8 @@ arena, scored on the last sample's <code>HealthPercent</code> because the duel's
 <code>Winner</code>/<code>EndReason</code> contradict the samples.</p>
 <p><b>Not measured.</b> Campaign balance. Production pace, Naval Tradition's &#8722;20% build
 cost, AI difficulty and era timing are all outside the arena, and nothing here has been
-played through a real game, and the StarFleet line stops at the Excelsior: nothing above the
-Halberd class has been built.</p>
+played through a real game, and the StarFleet line stops at the Akira: nothing above the
+Spear has been built.</p>
 <p><b>Known limits.</b> No design carries a dead module any more (the C9's
 <code>AdvAmplifier</code> went in the retune). Most of the line has no point defence; the
 capitals carry <code>EnergyPDHeavy</code>. The Negh'Var is a 0.497 STL platform, and that is

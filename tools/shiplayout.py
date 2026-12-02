@@ -299,10 +299,37 @@ def lit_by(plants, W, H):
     return lit
 
 
-def dark_modules(place, mods, W, H):
+RELAY_UID = "BosonTransmiter"
+
+
+def power_lit(place, mods, W, H):
+    """The cells this ship can power, relay chains included.
+
+    A plant lights its radius; a `BosonTransmiter` is a radius-4 relay whose
+    `Restrictions` are `IOE`, so it may stand on an engine cell and carry power
+    into a nacelle that empty hull cells cut off from the saucer.  Relays light
+    each other, so the lit set is a fixed point rather than one pass.  Checked in
+    the arena: a chain of four relays spaced four cells apart reports every
+    module `Powered=True`, and the thrust the model sums is the thrust the game
+    reports to the decimal.
+    """
     plants = [(x, y, w, h, mods[u]["rad"]) for (x, y, u, w, h) in place
-              if u in mods and mods[u]["rad"] > 0]
+              if u in mods and mods[u]["rad"] > 0 and u != RELAY_UID]
     lit = lit_by(plants, W, H)
+    todo = [(x, y, w, h, mods[u]["rad"]) for (x, y, u, w, h) in place
+            if u == RELAY_UID and mods[u]["rad"] > 0]
+    while todo:
+        more = [r for r in todo if (r[0], r[1]) in lit]
+        if not more:
+            break
+        plants += more
+        todo = [r for r in todo if r not in more]
+        lit = lit_by(plants, W, H)
+    return lit
+
+
+def dark_modules(place, mods, W, H):
+    lit = power_lit(place, mods, W, H)
     return [(u, x, y) for (x, y, u, w, h) in place
             if mods.get(u, {}).get("draw", 0) > 0 and (x, y) not in lit]
 
@@ -422,7 +449,33 @@ def build(path, out=None, dry=False, force=False):
     # Plumbing runs before the filler: the filler occupies every remaining hull
     # cell, so a plant added after it has nowhere left to go and every mount that
     # stayed dark was silently dropped instead of powered.
+    #
+    # A plant lights 3.25 cells and cannot stand on an engine mount, so a nacelle
+    # cut off from the saucer by empty cells has no way to power its engines.  The
+    # mod's own designs solve that with `BosonTransmiter`, a 1x1 relay with radius
+    # 4 whose Restrictions are `IOE` - it may stand on an engine cell and radiate
+    # power onward.  So a dark mount that no plant can reach gets a relay instead,
+    # and the next pass feeds the relay from a plant beside it.
+    RELAY = "BosonTransmiter"
+    relay = mods.get(RELAY)
+    relays = set()
     plumb = {}
+
+    def plant_lit():
+        return power_lit(place, mods, W, H)
+
+    def plant_here(px, py):
+        """The 1x1 plant that may legally stand at px,py, and its reach."""
+        if not (0 <= px < W and 0 <= py < H) or covered[py][px]:
+            return None
+        k = kinds[py][px]
+        if k == "_":
+            return None
+        plant, reach = (f_i, 3.25) if k in "IB" else ("PowerSolar", 1.25)
+        if plant not in mods or not rest_ok(mods[plant]["rest"], k):
+            return None
+        return plant, reach
+
     for _ in range(80):
         dark = dark_modules(place, mods, W, H)
         if not dark:
@@ -447,6 +500,36 @@ def build(path, out=None, dry=False, force=False):
                 place.append((px, py, plant, 1, 1))
                 covered[py][px] = True
                 plumb[plant] = plumb.get(plant, 0) + 1
+                progress = True
+                continue
+            if not relay or not relay["rad"]:
+                continue
+            lit = plant_lit()
+            rad = relay["rad"]
+            hops = []
+            for yy in range(max(0, y - rad), min(H, y + rad + 1)):
+                for xx in range(max(0, x - rad), min(W, x + rad + 1)):
+                    if covered[yy][xx] or kinds[yy][xx] == "_" \
+                            or not rest_ok(relay["rest"], kinds[yy][xx]):
+                        continue
+                    if (x, y) not in lit_by([(xx, yy, 1, 1, rad)], W, H):
+                        continue
+                    # the relay has to be fed: by a plant already on the ship, or by
+                    # one that could stand on a free cell beside it
+                    fed = (xx, yy) in lit
+                    if not fed:
+                        fed = any(plant_here(xx + dx, yy + dy)
+                                  for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                    if not fed:
+                        continue
+                    d = ((xx - x) ** 2 + (yy - y) ** 2) ** 0.5
+                    hops.append(((0 if (xx, yy) in lit else 1, d), xx, yy))
+            if hops:
+                _, px, py = min(hops)
+                place.append((px, py, RELAY, 1, 1))
+                covered[py][px] = True
+                relays.add((px, py))
+                plumb[RELAY] = plumb.get(RELAY, 0) + 1
                 progress = True
         if not progress:
             for (uid, x, y) in dark:
