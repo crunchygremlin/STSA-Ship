@@ -1,0 +1,12 @@
+# G3a Akira Lance: its own step (the Spear) and the Klingon line from 4,540 up
+# to a 8,703 ship, both directions, 90 s.
+LLM-Akira Lance mk1|LLM-Akira Spear mk1|lan-01
+LLM-Akira Spear mk1|LLM-Akira Lance mk1|lan-01r
+LLM-Akira Lance mk1|LLM-Kron Warhammer mk1|lan-02
+LLM-Kron Warhammer mk1|LLM-Akira Lance mk1|lan-02r
+LLM-Akira Lance mk1|LLM-C9 Hive mk1|lan-03
+LLM-C9 Hive mk1|LLM-Akira Lance mk1|lan-03r
+LLM-Akira Lance mk1|LLM-C9 Warblood Rampage mk1|lan-04
+LLM-C9 Warblood Rampage mk1|LLM-Akira Lance mk1|lan-04r
+LLM-Akira Lance mk1|LLM-Qeh'Ral Iron Talon mk1|lan-05
+LLM-Qeh'Ral Iron Talon mk1|LLM-Akira Lance mk1|lan-05r

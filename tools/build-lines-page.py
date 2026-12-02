@@ -168,7 +168,7 @@ def main():
     car = md_rows(os.path.join(SPECS, "cardassia-line-plan.md"), "group")
     e4 = md_rows(os.path.join(SPECS, "e4-ships.md"), "design")
     flights = retune_flights(("rt-", "evo-", "evo5-"))
-    fed_flights = starfleet_flights(("fed-", "fkv-"))
+    fed_flights = starfleet_flights(("fed-", "fkv-", "lan-"))
     car_flights = retune_flights(("car-",), {r["design"] for r in car})
 
     klingon = [r for r in line if not r["group"].startswith("**")]
@@ -292,7 +292,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lines and plans — every race we have built or planned ships for</title>
-<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the eleven StarFleet steps to the Akira built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
+<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the twelve StarFleet steps to the Akira Lance built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
 <style>{css()}
 table.inner {{ border-collapse: collapse; margin: 0; }}

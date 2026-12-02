@@ -1,0 +1,110 @@
+# G3a AKIRA LANCE - the Spear's hull refitted for the standoff.
+# The 2x6 Mk2 rake comes off the rims and six 3x6 `Fed_HeavyPhotonTorpedo_Mk1` go
+# on in its place: 90 degrees instead of 45, 10,000 range instead of 8,000, so the
+# battery still bears when the target is off the bow.  Three per side is the most
+# the rim holds - two side by side at y6-11 and one in the narrowing band at
+# y12-17 - and no 3x8 `Phasor_Beam_mk3` will fit anywhere but the bow, which is
+# where the canopy wall is, so the beam node is bought and not mounted.
+# Everything else is the Spear: the two-block canopy wall, six 360-degree arrays,
+# six interceptors, the 1KW belt, and the relay-fed nacelles.
+Name: LLM-Akira Lance mk1
+Hull: Terran/Fed_Akira
+Role: battleship
+Style: fed
+Combat: Artillery
+Fill: Fed_Organic_Bioplates_Small small_antimatter_reactor Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+H Fed_HeavyPhotonTorpedo_Mk1
+A Fed_PhaserCannon_3x3
+K Fed_CanopyShield
+W Fed_Shield_1KW
+N small_antimatter_reactor
+D EnergyPDHeavy
+E WarpEngine_3x3
+C CapEngines
+r BosonTransmiter
+P PowerSolar
+
+blocks:
+c 11 10
+s 10-11 11
+# forward wall: the same two 3x6 canopy blocks the Spear flew.  A canopy draws 900
+# power, so two is the budget's limit, and the rear of the saucer stays 1KW cells.
+K 8-10 2-7
+K 11-13 2-7
+# 1KW cells on the rear B band
+W 9-10 24-25
+W 11-12 24-25
+W 13-14 24-25
+W 9-10 26-27
+W 11-12 26-27
+W 13-14 26-27
+W 9-10 28-29
+W 11-12 28-29
+W 13-14 28-29
+# reactors: the battery now owns x2-7 and x16-21 through y6-17, so the big port
+# and starboard blocks the Spear put at 6-8/15-17 y8-11 are gone and those inner
+# cells fall back to the filler's reactor.  The four neck blocks stay.
+N 8 13
+N 14 13
+N 8-9 14-17
+N 15 14-17
+# heavy battery: three 3x6 90-degree tubes per rim.  The pair at y6-11 sits where
+# the Mk2 rake's four 2x6s were; the third fills the band the rim narrows through.
+H 2-4 6-11
+H 5-7 6-11
+H 4-6 12-17
+H 19-21 6-11
+H 16-18 6-11
+H 17-19 12-17
+# six 360-degree arrays, unchanged
+A 5-7 3-5
+A 16-18 3-5
+A 6-8 19-21
+A 15-17 19-21
+A 5-7 27-29
+A 16-18 27-29
+# interceptors on the neck and the stern plate
+D 6-7 22-23
+D 16-17 22-23
+D 6-7 24-25
+D 16-17 24-25
+D 10-11 30-31
+D 12-13 30-31
+# 1KW belt through the saucer's interior band
+W 9-10 8-9
+W 12-13 8-9
+W 9-10 12-13
+W 12-13 12-13
+W 10-11 14-15
+W 13-14 14-15
+W 10-11 16-17
+W 13-14 16-17
+# port nacelle: warp, thrust, warp, thrust, warp, a relay row between each
+E 0-2 18-20
+r 2 21
+C 0-2 22-24
+r 2 25
+E 0-2 26-28
+r 2 29
+C 0-2 30-32
+r 2 33
+E 0-2 34-36
+r 2 37
+# starboard nacelle, mirrored
+E 21-23 18-20
+r 21 21
+C 21-23 22-24
+r 21 25
+E 21-23 26-28
+r 21 29
+C 21-23 30-32
+r 21 33
+E 21-23 34-36
+r 21 37
+# the two panels that feed the relay chains
+P 3 29
+P 20 29

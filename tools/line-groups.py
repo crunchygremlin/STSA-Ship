@@ -60,7 +60,8 @@ LABELS = {
 FED_LABELS = {210: "G0 OBERTH", 920: "G1 SABRE", 1970: "G1a BULWARK",
               3210: "G1b FLAK", 3030: "G2 HALBERD", 6630: "G2a RAMPART",
               8690: "G2b AEGIS", 11310: "G2c SENTINEL", 15910: "G2d SHIELD",
-              21410: "G2e PHALANX", 26720: "G3 AKIRA SPEAR"}
+              21410: "G2e PHALANX", 26720: "G3 AKIRA SPEAR",
+              29580: "G3a AKIRA LANCE"}
 CAR_LABELS = {0: "C0 DAGGER", 920: "C1 JAVELIN"}
 LABEL_SETS = {"Klingon": LABELS, "StarFleet": FED_LABELS, "Cardassia": CAR_LABELS}
 

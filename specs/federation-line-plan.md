@@ -104,11 +104,11 @@ bills 23,700 - so pick opponents by bill, as the Klingon reports do.
 | G2d EXCELSIOR SHIELD | 0 | 4600 | 0 | 0 | 4600 | 18200 | 5200 | LLM-Excelsior Shield mk1 |
 | G2e EXCELSIOR PHALANX | 0 | 5500 | 0 | 0 | 5500 | 23700 | 10700 | LLM-Excelsior Phalanx mk1 |
 | G3 AKIRA SPEAR | 1060 | 0 | 600 | 3500 | 5160 | 28860 | 10700 | LLM-Akira Spear mk1 |
-| G3a AKIRA LANCE | 4110 | 0 | 0 | 0 | 4110 | 32970 | 10700 | LLM-Akira Lance mk1 |
+| G3a AKIRA LANCE | 2860 | 0 | 0 | 0 | 2860 | 34460 | 10700 | LLM-Akira Lance mk1 |
 | G4 SOVEREIGN VANGUARD | 5860 | 0 | 2000 | 6500 | 14360 | 47330 | 11380 | LLM-Sovereign Vanguard mk1 |
 | G4a SOVEREIGN BASTION | 3860 | 5100 | 0 | 0 | 8960 | 56290 | 11380 | LLM-Sovereign Bastion mk1 |
 | G5 GALAXY BASTION | 0 | 0 | 0 | 19001 | 19001 | 68791 | 23881 | LLM-Galaxy Bastion mk1 |
-| **total** | 19070 | 22880 | 2960 | 30381 | 75291 | | | 15 steps |
+| **total** | 17820 | 22880 | 2960 | 30381 | 74041 | | | 15 steps |
 
 ### What each group buys
 
@@ -162,9 +162,11 @@ fits where four 2x2 cells do not.
 `PhotonTorpedo_Mk2:1,060`, `CruiserEngines:600`. 642 cells, eight 2x6 photon tubes
 (6,054 dps, 45°, 8,000 range), and the 3x3 nacelle: 1.37M warp each.
 
-**G3a Akira Lance - key 32,970, step 4,110.** `beam_wepons_mk2:400`,
-`beam_wepons_mk3:850`, `HeavyPhotonTorpedo_Mk1:2,860`. The mk3 beam (3x8, 11,000,
-90°) and the 3x6 heavy photon (90°) go on the centreline; the ship switches to
+**G3a Akira Lance - key 34,460, step 2,860 (planned 4,110).**
+`HeavyPhotonTorpedo_Mk1:2,860` on the line; `beam_wepons_mk2:400` and
+`beam_wepons_mk3:850` are bought by nobody, because the 3x8 beam has no legal
+origin on the Akira that is not the canopy wall (see the Lance section below).
+Six 3x6 heavy photons (90°) go where the Mk2 rake was; the ship switches to
 `Artillery` here.
 
 **G4 Sovereign Vanguard - key 47,330, step 14,360.** `Titans:6,500`,
@@ -200,7 +202,7 @@ at that step, not including plate.
 | Shield | Excelsior | same | same | + 4x ArmoredShield = 239k | bioplates | same | same |
 | Phalanx | Excelsior | same | same | + 2x canopy = 440k (201k forward) | bioplates | same | same |
 | Spear | Akira 642 | 8x photon Mk2 (45°) | 6x 3x3 (360°) + 6x EnergyPDHeavy | 641k (4 canopy) | bioplates | 6x WarpEngine_3x3 + 4x CapEngines | 8.2M / 672k |
-| Lance | Akira | + 6x Heavy Mk1 (90°) + 4x beam mk3 (90°) | same | 641k | bioplates | same | same |
+| Lance | Akira | 6x Heavy Mk1 (90°), no beam | 6x 3x3 (360°) + 6x EnergyPDHeavy | same | bioplates | same | same |
 | Vanguard | Sovereign 1096 | 8x Heavy Mk2 (180°) | 8x 3x3 + 12x EnergyPDHeavy | 1.04M (8 canopy) | bioplates | 8x WarpEngine_4x4 + 4x Titan | 25.4M / 1.38M |
 | Bastion | Sovereign | + 4x heavy phaser (180°) | same | 1.04M | organic crystal | same | same |
 | Galaxy | Galaxy 2038 | 12x Heavy Mk2 (180°) | 12x 3x3 + 16x EnergyPDHeavy | 1.44M (12 canopy) | organic crystal | 12x WarpEngine_4x4 + 6x Titan | 38M / 2.07M |
@@ -269,7 +271,7 @@ opponent is a PD gap.
 
 ## Built and flown (2026-12-01, Akira 2026-12-02)
 
-Eleven of the fifteen steps are `.design` files in `designs/fed/`, authored as
+Twelve of the fifteen steps are `.design` files in `designs/fed/`, authored as
 `specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all eleven compile with 0
 errors. Price them with `design-bill.py --race StarFleet` - the tool defaults to Klingon,
 and on the default a Fed design reads rung 0 with every module "DEAD".
@@ -287,6 +289,7 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
 | G2d EXCELSIOR SHIELD | LLM-Excelsior Shield mk1 | 5,200 | 18,200 | 427/450 | 3,678 | 0.71 House | **2W 0D 0L vs the Sentinel**; draws/loses to the 16,360 Warden at 180 s |
 | G2e EXCELSIOR PHALANX | LLM-Excelsior Phalanx mk1 | 10,700 | 23,700 | 427/450 | 3,850 | 0.36 Lean | 0W 2D 1L: draws Shield and Sentinel, loses to the 21,310 Bloodwing |
 | G3 AKIRA SPEAR | LLM-Akira Spear mk1 | 10,700 | 31,600 | 642/642 | 5,061 | 0.64 House | **2W 0D 0L vs the Kron Warhammer (4,540)**, 2W vs the C9 Hive, 2 draws vs the Phalanx |
+| G3a AKIRA LANCE | LLM-Akira Lance mk1 | 10,700 | 34,460 | 642/642 | 4,554 | 0.57 House | 4W 3D 3L: **2W each vs the Warhammer (4,540) and the Hive (5,129)**, 2 draws vs the Spear, 1D 1L to the 8,703 Iron Talon, 2L to the 7,932 Rampage |
 
 `specs/fed-first.txt`, tags `fed-`: 12 flights, both directions, 90 s, two installs.
 `specs/fed-halberd.txt`, tags `fed-halberd-`: the G2 step's 6 flights the same way.
@@ -474,12 +477,70 @@ nearest its build bill. Score is the last sample's health on both sides; a margi
   That is the jump the Excelsior block could not make at 21,410 key: 642 cells, eight
   tubes, six 360-degree arrays and a powered nacelle.
 
-### What that leaves for G3a and above
+### The Lance: a bearing upgrade, not a damage one (2026-12-02)
+
+`LLM-Akira Lance mk1` is the Spear's layout with one swap: the eight 2x6 Mk2 tubes come
+off the rims and six 3x6 `Fed_HeavyPhotonTorpedo_Mk1` go on in their place. Three per
+side is the most the rim holds - two side by side at y6-11 and a third in the band the
+rim narrows through at y12-17 - so the plan's six heavies are exactly what the geometry
+allows. Everything else is the Spear: the canopy wall, six 360-degree arrays, six
+interceptors, the 1KW belt, bioplates, the relay-fed nacelles, and `Combat: Artillery`.
+It compiles 642/642 with 0 errors at **28,481 dps in six heavies** (31,018 total),
+thrust 1,002,200, build **4,554** - 507 cheaper than the Spear, because six launchers
+cost less than eight and the power bill is smaller.
+
+**The mk3 beam is not mountable, and that is why the step is 2,860 and not 4,110.**
+`Phasor_Beam_mk3` is 3x8 at 90 degrees, and `shiplayout.py --fits` shows its legal
+origins exist only in the bow triangle (y0-16). The one 3-wide by 8-tall run big enough
+for it, x10-12 at y0-7, is the canopy wall: mounting a beam means deleting a
+`Fed_CanopyShield` block, which is 100,556 hp for a weapon the armoury prices at **9
+dps** (56 damage every 6 s). So no beam goes on the hull, `beam_wepons_mk2` and
+`beam_wepons_mk3` (1,250 of research) are bought by nothing on the line, and the G3a
+group's real marginal is just `HeavyPhotonTorpedo_Mk1` at 2,860. The line total drops
+from 75,291 to 74,041 for the same reason.
+
+**On paper the rake wins on dps and loses on bearing.** A Mk2 tube is 505 dps per cell
+against the heavy's 264 - eight of them are 48,435 dps where six heavies are 28,481. But
+the compile's coverage line is the other half of the story: the Spear reads **bow 51.0k /
+fwd45 2.5k**, the Lance reads **bow 31.0k / fwd45 31.0k**. The heavy battery keeps firing
+when the target is 45 degrees off the bow and opens at 10,000 instead of 8,000.
+
+### The Lance flown (2026-12-02)
+
+`specs/akira-lance.txt`, tags `lan-`: ten flights, both directions, 90 s, four installs.
+Score is the last sample's health; a margin inside 5% is a draw.
+
+| Lance (build 4,554) | opponent (build) | both ways (Lance% / theirs) | record |
+|:--|:--|:--|:--|
+| Akira Lance | Akira Spear 5,061 | 100 / 98.8, 100 / 97.9 | 0W 2D 0L |
+| Akira Lance | Kron Warhammer 4,540 | **99.9 / 47.6, 100 / 20.2** | **2W 0D 0L** |
+| Akira Lance | C9 Hive 5,129 | **100 / 78.0, 100 / 72.1** | **2W 0D 0L** |
+| Akira Lance | C9 Warblood Rampage 7,932 | 54.4 / 100, 64.6 / 99.9 | 0W 0D 2L |
+| Akira Lance | Qeh'Ral Iron Talon 8,703 | 79.5 / 100, 100 / 100 | 0W 1D 1L |
+
+- **Against its own step it is a stalemate, not a pass.** Both ships end a 90 s duel at
+  ~100%: on a 642-cell hull with 156 bioplate cells the health pool is larger than either
+  battery can chew through in the clock, so the head-to-head says nothing about which
+  gun is better - only that neither is a downgrade. The Lance does the same job for 507
+  less build, which is the honest case for it.
+- **It beats the two Klingon ships at its own bill 2-0 each, holding 100%**, exactly as
+  the Spear did: the Warhammer (4,540) down to 47.6 / 20.2 and the Hive (5,129) to 78.0 /
+  72.1. The 90-degree arcs are what make the second flight look better than the Spear's -
+  the Hive is a carrier that manoeuvres, and the Lance's battery stays on it.
+- **Its ceiling is about 1.7x its bill.** The C9 Warblood Rampage (7,932) takes it 2-0
+  and the Qeh'Ral Iron Talon (8,703) takes it once and draws once at 100/100 - the two
+  ships are 3,400-4,100 dearer, so losing is the expected shape, but 54% against the
+  Rampage is a real gap, not a clock artefact. That gap is the Sovereign's job.
+- **Power holds.** 308 modules, every one `Powered=True`, and the plant still has
+  charge at the end of the fight; the relay rows that light the nacelles are unchanged
+  from the Spear.
+
+### What that leaves for G4 and above
 
 The relay fix unblocks the Sovereign and Galaxy authoring as well - both have detached
-nacelle columns - but neither is authored yet. `G3a AKIRA LANCE` (the mk3 beam and heavy
-photon) is the next build; the Sovereign needs `shiplayout.py --fits` run for its 4x4
-engines first, and the Galaxy's 19,001 hull chain is still the line's worst step per credit.
+nacelle columns - but neither is authored yet. The Sovereign needs `shiplayout.py --fits`
+run for its 4x4 engines first, and the Galaxy's 19,001 hull chain is still the line's
+worst step per credit.
 
 ## Open choices
 
