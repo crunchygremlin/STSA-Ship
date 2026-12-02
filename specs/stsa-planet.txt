@@ -1,0 +1,23 @@
+# STSA designs against a planet (planet harness, one batch = one comparison).
+# Rig and results: specs/stsa-planet.md. The install copies of these designs must
+# have ModName= blanked, and the runner is the vanilla one with the `planet` verb.
+# format: attackers|preset|seconds|wing|tag|overrides
+#
+# --- 1. is the limit the magazine or the planet? (undefended world, short run)
+LLM-D7 Bomber mk1|bare|120||llm-bare
+#
+# --- 2. one seed, four arms: what kills the bomb bays?
+LLM-D7 Bomber mk1|packed|300||llm-base|seed=41600
+LLM-D7 Bomber mk1|packed|300||llm-nodock|seed=41600;dock=0;money=0
+LLM-D7 Bomber mk1|packed|300||llm-esc4|seed=41600;escort=LLM-D7 Anvil mk1,LLM-D7 Anvil mk1,LLM-D7 Anvil mk1,LLM-D7 Anvil mk1
+LLM-C9 Warblood Rampage mk1|packed|300||llm-c9|seed=41600
+#
+# --- 3. approach and stance
+# (create the Artillery copy with: sed 's/^Name=LLM-D7 Bomber mk1$/Name=LLM-D7 Bomber mk1-art/;
+#  s/^DefaultCombatState=ShortRange$/DefaultCombatState=Artillery/; s/^ModName=Star Trek$/ModName=/')
+LLM-D7 Bomber mk1|packed|300||llm-sr|seed=41600
+LLM-D7 Bomber mk1-art|packed|300||llm-art|seed=41600
+LLM-D7 Bomber mk1|packed|300||llm-close|seed=41600;spawnat=1100
+#
+# --- 4. a second hull: 3 bays vs 8
+LLM-B'rel Bomber mk1|packed|300||llm-brel|seed=41600
