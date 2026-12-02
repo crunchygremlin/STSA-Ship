@@ -1,0 +1,2 @@
+LLM-Akira Probe mk1|LLM-Excelsior Shield mk1|akiraprobe-1
+LLM-Excelsior Shield mk1|LLM-Akira Probe mk1|akiraprobe-2

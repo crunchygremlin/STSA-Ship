@@ -424,7 +424,12 @@ beat the Aegis with six interceptors, and the Shield beat the Sentinel with four
 4x4s. <b>The canopy step is the block's flat note</b>: the Phalanx draws the Shield
 (99&#8211;100%, 100&#8211;99%) and loses to the 21,310-bill Bloodwing (94% and 86.6% against 100%),
 so a 6x6 bow wall on 450 cells is a gate to the later hulls, not a combat upgrade &#8212; the
-same answer the Klingon Aegis gave. The traps
+same answer the Klingon Aegis gave. <b>The line stops there for a packer reason, not a
+design one:</b> the Akira's 3-wide nacelles are separated from the saucer by two empty
+columns, so no 1x1 plant can reach an engine origin. A probe with two warp engines and two
+capital engines reported 168,000 thrust and 61.5 STL against the Excelsior's 365,100 and
+93.9 &#8212; the engines are dark in the game too. A conduit trunk in <code>shiplayout.py</code>
+comes before the Akira, Sovereign and Galaxy. The traps
 found while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
 frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
 below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>

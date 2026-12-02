@@ -366,6 +366,30 @@ and arrays only.
   half the research and holds 94%. That gap closes with the Akira, not with another
   module on 450 cells.
 
+### G3 onward is blocked on a packer feature, not on a design (2026-12-01)
+
+The Akira's nacelles are **3-wide E columns (x0-2 and x21-23, y18-38) separated from
+the saucer by two empty columns** (x3-4 empty from y18 to y28). A 1x1 plant can only
+stand on a hull cell, and `shiplayout.py`'s plumbing needs one within 3.25 cells of a
+mount's origin (1.25 on an outer cell, where it can only place a `PowerSolar`). The
+nearest non-E cell to an engine origin is x3 at y29-31 - three cells away and outer -
+and that is the only place on the whole hull where a nacelle engine touches the ship.
+
+Measured with a throwaway probe (`specs/wip/akira-power.layout`, written with
+`--force`, 60 s flights, tags `akiraprobe-`): two `WarpEngine_3x3` and two
+`CapEngines`, one of each per nacelle, compiled **3 unpowered errors and 90 unlit
+engine stubs dropped**; in the arena the ship reports **thrust 168,000** (one of the
+two CapEngines) and **MaxSTLSpeed 61.5**, against the Excelsior Shield's 365,100 and
+93.9. So the engines are dark in the game too, not just in the model: the nacelle
+block has no power path.
+
+The fix is a `PowerConduit` trunk in the packer (a conduit run from the saucer's inner
+band out along x2 to the E block), which is a tool change, not a layout. Until then
+**the StarFleet line ends at G2e Phalanx** - 10 of its 15 steps - and the Akira,
+Sovereign and Galaxy rungs stay plan. The same question applies to every Fed hull
+whose nacelles are detached from the saucer, so it should be answered once, in
+`shiplayout.py`, before any of those three is authored.
+
 ## Open choices
 
 - **Nebula as the cheap second capital.** 14,881 for 778 cells, and it makes the

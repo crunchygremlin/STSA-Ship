@@ -1,0 +1,27 @@
+# Probe only, not a line design: the Akira's E columns are 3 wide and separated
+# from the hull by two empty columns, so the packer's 1x1 plants have nowhere to
+# stand near an engine origin.  Compiles with --force to see what the game says.
+Name: LLM-Akira Probe mk1
+Hull: Terran/Fed_Akira
+Role: battleship
+Style: fed
+Combat: ShortRange
+Fill: Fed_Organic_Bioplates_Small NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+L Phasor_Beam_mk1
+E WarpEngine_3x3
+C CapEngines
+
+blocks:
+c 11 10
+s 10-11 11
+L 11 1-4
+L 12 1-4
+# one warp engine at the top of each nacelle and one capital engine at the join
+E 0-2 18-20
+E 21-23 18-20
+C 0-2 29-31
+C 21-23 29-31
