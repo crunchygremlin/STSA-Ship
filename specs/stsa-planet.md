@@ -150,14 +150,16 @@ Two arms, each alone in its spec, same fleet and seed
 | planet | bombs | aimed | shield | building hp | population |
 |---|---:|---:|---|---:|---:|
 | `packed`, `shield=100` | 48 | 0 | 100 -> 100, floor 58 | 218 -> 218 | 2.16 -> 2.16 B |
-| shield buildings removed (shield 0) | 61 | 32 | - | 143 -> 139 (5 hits of 1) | 2.16 -> 1.25 B |
+| shield buildings removed (shield 0) | 61 | 32 | - | 143 -> 139, repaired to 143 | 2.16 -> 1.25 B |
 
 - **48 bombs cannot empty even a 100-point shield**: 8 a volley against 1 hp per 5 s
-  turn bottoms at 58 and is full again by 300 s, so the 1,900-point shield was never in
+  turn bottoms at 58 and is full again at 245 s, so the 1,900-point shield was never in
   play.
 - **With no shield at all, 61 bombs did 4 building hp of 143 and killed 0.91 B people.**
   The payload is population; buildings mostly shrug (10-95% connect chance against
-  `Defense`, 1 hp a hit, 40 hp Bunker), and 32 aimed hits produced 5 points of damage.
+  `Defense`, 1 hp a hit, 40 hp Bunker), and the 4 points were repaired inside 2 minutes
+  (`RepairBuildings(1)` per turn, `CanRepairOrHeal` rolling `100 - intensity` at
+  intensity 74-99) while the 0.91 B dead never came back.
 - **The fleet's rate was below the recharge.** Regen under threat is `max(1, ...)` per
   5 s turn = 0.2 bombs/s to break even; the best arm delivered 48/600 s = 0.08/s, so
   its shield only fell to 1,858 because it started full - it would never have reached
@@ -165,6 +167,11 @@ Two arms, each alone in its spec, same fleet and seed
   observed rate).
 - The locker caps it anyway: 208 ordnance at 2 a bomb = **104 bombs a sortie**, i.e.
   104 shield points - 5% of one `packed` shield.
+- **The vanilla lab already flew this at scale, and it is the better citation:** on the
+  same `packed` planet 16 `Neutron Bomber Mk2` delivered 1,107-1,515 bombs and still
+  ended at 1,900 (floor 405), and 32 of them wiped the colony at ~87 s
+  (`/mnt/fire/StarDrive/combat-data/BOMBER-SCENARIOS.md` §10.1, `def-packed-16/32`).
+  Our 48-bomb arm is the low end of that curve - the law is the lab's, not a new find.
 
 So 8 -> 48 is a survival result, not a siege result: the escort keeps the bomber
 alive and bombing, but 48 one-point hits are noise against a colony's shield.
