@@ -281,6 +281,11 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
 | G1a MIRANDA BULWARK | LLM-Miranda Bulwark mk1 | 660 | 2,450 | 194/208 | 1,503 | 1.43 Gilded | **2W 0D 0L vs Sabre** |
 | G1b MIRANDA FLAK | LLM-Miranda Flak mk1 | 660 | 3,290 | 194/208 | 1,595 | 1.90 Gilded | **2W 0D 0L vs Sabre** |
 | G2 EXCELSIOR HALBERD | LLM-Excelsior Halberd mk1 | 1,380 | 4,740 | 427/450 | 2,917 | 2.11 Gilded | **6W 0D 0L**: Blaze (1,280) 1W 1D, K'tinga (4,780) 2W, Flak 2W |
+| G2a EXCELSIOR RAMPART | LLM-Excelsior Rampart mk1 | 4,260 | 9,440 | 427/450 | 3,532 | 0.83 House | **2W 0D 0L vs the Halberd** (96.9% / 51.8%) |
+| G2b EXCELSIOR AEGIS | LLM-Excelsior Aegis mk1 | 4,260 | 11,500 | 427/450 | 3,368 | 0.79 House | **1W 1D 0L vs the Rampart** |
+| G2c EXCELSIOR SENTINEL | LLM-Excelsior Sentinel mk1 | 4,260 | 13,600 | 427/450 | 3,471 | 0.81 House | **2W 0D 0L vs the Aegis**; 93 PD kills in the pair |
+| G2d EXCELSIOR SHIELD | LLM-Excelsior Shield mk1 | 5,200 | 18,200 | 427/450 | 3,678 | 0.71 House | **2W 0D 0L vs the Sentinel**; draws/loses to the 16,360 Warden at 180 s |
+| G2e EXCELSIOR PHALANX | LLM-Excelsior Phalanx mk1 | 10,700 | 23,700 | 427/450 | 3,850 | 0.36 Lean | 0W 2D 1L: draws Shield and Sentinel, loses to the 21,310 Bloodwing |
 
 `specs/fed-first.txt`, tags `fed-`: 12 flights, both directions, 90 s, two installs.
 `specs/fed-halberd.txt`, tags `fed-halberd-`: the G2 step's 6 flights the same way.
@@ -317,6 +322,49 @@ and on the default a Fed design reads rung 0 with every module "DEAD".
   y37): 365,100 total against the 245k planned, but 0.94M warp instead of 2.8M.
 - **95% fill is the ceiling on this hull.** The 23 cells at the dark end of both nacelles
   stay empty: nothing can be powered there and no armour fits an E cell.
+
+### The five Excelsior refits, flown (2026-12-01)
+
+`specs/fed-refits.txt` (tags `fed-refit-`, 90 s), `specs/fed-refits-180.txt`
+(`fed-long-`, 180 s), `specs/fed-phalanx2.txt` and `specs/fed-phalanx3.txt` (`fed-p2-`,
+`fed-p3-`, 180 s). Each refit flies the step below it both ways; the top two also fly
+the Klingon line at a comparable bill. All five keep the Halberd's 427/450 cells, its
+engines, its six-tube photon rake and its two lances - the refit swaps plate, shields
+and arrays only.
+
+- **Bioplates are the block's best 4,260.** One filler line (`Fill:
+  Fed_Organic_Bioplates_Small ...`) took the Rampart 2-0 against the Halberd: 96.9% to
+  51.8% one way, 84.7% to 83.8% the other. 205 plate cells at 18,810 hp each is 3.86M
+  hull points where the Halberd's plastic gives 0.57M, and nothing else on the ship
+  changed. This is the single cheapest upgrade in the line.
+- **Six 360-degree arrays beat eight 180-degree ones.** The Aegis carries 2,297 dps in
+  six 3x3s (2,298 in theory) against the Halberd's 1,896 in eight 2x2s, and it answers
+  every bearing: the compile's coverage line reads 2.3k at bow, beam and stern where
+  the Halberd reads 1.9k at bow and 0 at the stern quarter. Flown, it beat the Rampart
+  99.5% to 70.2% one way and drew the reverse 89.4% to 89.5% - the arrays kill, but
+  the draw is the plate doing its job.
+- **Interceptors are a real step, not a token.** The Sentinel's six `EnergyPDHeavy`
+  took 93 missile kills across its two Aegis flights and won both (96.4/75.4,
+  99.3/78.7). A 240-dps battery that costs 2,100 research is worth more than another
+  phaser on a hull that already has 18k dps against torpedoes.
+- **The 4x4 armoured shield is a gate that also fights.** `Fed_ArmoredShield4x4` is
+  34,485 hp in 16 cells (2,155/cell, worse than a 1KW cell) but it tiles the saucer's
+  flanks where four 2x2s do not, so the Shield carries four of them, keeps the belt and
+  two stern arrays, and beats the Sentinel 2-0 (100/79.7, 100/83.2). Against the 16,360
+  Kron Warden it draws at 90 s (95/100, 100/89.6) and loses at 180 s - a 450-cell
+  cruiser holding a battleship to a split is the right answer at this rung.
+- **The canopy is the block's flat note, exactly as the Klingon Aegis was.** The
+  Phalanx's 6x6 bow wall (two `Fed_CanopyShield`, 201k hp) forced the belt into the
+  neck and cost two of the six arrays and two interceptors. It draws the Shield
+  (99.2/100, 100/85.5) and loses to the 21,310-bill Bloodwing (94/100, 86.6/100). A
+  rebalance that traded two 4x4s back for two arrays (four arrays, two armoured
+  shields) was worse still: the Shield then won 100% to 61.9%. So the canopy stays as
+  the gate to the Akira/Sovereign blocks, not as a combat step - the wall it buys is
+  2.2M hp on a hull that already has 2.6M, and the guns it costs are what fought.
+- **Nothing on this hull can be gilded into a winner at 21,410.** The Bloodwing
+  (21,310) is a 6,600-rung cruiser with a 48,650 bill; the Phalanx answers it with
+  half the research and holds 94%. That gap closes with the Akira, not with another
+  module on 450 cells.
 
 ## Open choices
 

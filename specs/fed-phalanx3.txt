@@ -1,0 +1,7 @@
+# Phalanx mk1 as built (four armoured 4x4s, two 360 arrays, canopy wall), 180 s.
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Shield mk1|fed-p3-shield
+LLM-Excelsior Shield mk1|LLM-Excelsior Phalanx mk1|fed-p3-shield-r
+LLM-Excelsior Phalanx mk1|LLM-Fek'Lhr Bloodwing mk1|fed-p3-bloodwing
+LLM-Fek'Lhr Bloodwing mk1|LLM-Excelsior Phalanx mk1|fed-p3-bloodwing-r
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Sentinel mk1|fed-p3-sentinel
+LLM-Excelsior Sentinel mk1|LLM-Excelsior Phalanx mk1|fed-p3-sentinel-r

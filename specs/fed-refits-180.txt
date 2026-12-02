@@ -1,0 +1,8 @@
+# The two 100/100 draws at 90 s, re-flown at 180 s: does the canopy wall break the
+# armoured 4x4s, and does the Phalanx hold the Bloodwing once the fight resolves?
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Shield mk1|fed-long-phalanx
+LLM-Excelsior Shield mk1|LLM-Excelsior Phalanx mk1|fed-long-phalanx-r
+LLM-Excelsior Phalanx mk1|LLM-Fek'Lhr Bloodwing mk1|fed-long-bloodwing
+LLM-Fek'Lhr Bloodwing mk1|LLM-Excelsior Phalanx mk1|fed-long-bloodwing-r
+LLM-Excelsior Shield mk1|LLM-Kron Warden mk1|fed-long-kron
+LLM-Kron Warden mk1|LLM-Excelsior Shield mk1|fed-long-kron-r

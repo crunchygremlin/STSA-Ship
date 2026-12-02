@@ -1,0 +1,73 @@
+# LLM-Excelsior Shield mk1 - StarFleet cruiser, group G2d, key 18,200
+#
+# `Heavy_Shields` (1,500) + `Armored_Shield` (3,100) buy
+# Fed_ArmoredShield4x4: 34,485 hp in four cells' footprint (8,621/cell), the gate
+# to the canopy and a 4x4 block where four 2x2 cells will not tile.  Four sit on
+# the saucer flanks, fore and aft, with the 1KW belt between them, and the two
+# stern-quarter 3x3 arrays keep the 360-degree answer.  Tubes, beams and engines
+# unchanged.
+Name: LLM-Excelsior Shield mk1
+Hull: Terran/Fed_Excelsior
+Role: cruiser
+Style: fed
+Combat: ShortRange
+Fill: Fed_Organic_Bioplates_Small NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+t Fed_PhotonTorpedo_Mk1
+Q Fed_PhaserCannon_3x3
+L Phasor_Beam_mk1
+V Fed_Shield_1KW
+D EnergyPDHeavy
+A Fed_ArmoredShield4x4
+E WarpEngine_2x2
+O CombatEngine_2x1
+F FrigateEngine
+
+blocks:
+# --- command
+c 8 11
+s 7-8 12
+# --- beams: the 15-degree lances, bow centreline
+L 8 1-4
+L 9 1-4
+# --- photon tubes: two rim columns each side, fore and aft of the wing root
+t 4 1-3
+t 4 5-7
+t 13 1-3
+t 13 5-7
+t 6 2-4
+t 11 2-4
+# --- 360-degree arrays: the stern quarters
+Q 4-6 14-16
+Q 11-13 14-16
+# --- armoured 4x4 shields: the four saucer flanks
+A 0-3 5-8
+A 14-17 5-8
+A 1-4 9-12
+A 13-16 9-12
+# --- heavy point defence between the arrays and on the rim
+D 7-8 14-15
+D 9-10 14-15
+D 2-3 13-14
+D 14-15 13-14
+# --- 1KW cells: the shield belt across the saucer's inner block
+V 5-6 6-7
+V 7-8 6-7
+V 9-10 6-7
+V 11-12 6-7
+V 5-6 8-9
+V 7-8 8-9
+V 9-10 8-9
+V 11-12 8-9
+# --- nacelles
+E 3-4 24-25
+O 3-4 26
+F 3-4 35-36
+O 3-4 37
+E 13-14 24-25
+O 13-14 26
+F 13-14 35-36
+O 13-14 37

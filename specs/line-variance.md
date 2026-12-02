@@ -429,3 +429,33 @@ the ship's own systems, not a win over a hull that costs 137,000 more to put in 
 One side effect worth recording: 54,440 is **180 over the Warbringer's 54,260**, so the
 group table's bill order now prints G15 after G16. Labels are permanent; the order is the
 bill's.
+
+## 7.2 The StarFleet Excelsior block, 2026-12-01
+
+The first place the two dials were read on a race other than the Klingons, and the result
+is the opposite of the Klingon pattern. The Fed hull is expensive in the lab and cheap in
+the yard, so **the same 450-cell cruiser is House at every step**, and the last one is Lean
+because its rung runs away from its build:
+
+| design | rung | build | build / rung | posture | what the step buys |
+|---|---:|---:|---:|:--|:--|
+| Halberd | 1,380 | 2,917 | 2.11 | Gilded | the hull, the rake, two lances |
+| Rampart | 4,260 | 3,532 | 0.83 | House | bioplates, 3.86M hull points |
+| Aegis | 4,260 | 3,368 | 0.79 | House | six 360-degree arrays |
+| Sentinel | 4,260 | 3,471 | 0.81 | House | six interceptors |
+| Shield | 5,200 | 3,678 | 0.71 | House | four armoured 4x4s |
+| Phalanx | 10,700 | 3,850 | 0.36 | Lean | two canopy shields |
+
+The dial says what the flights said: the Halberd is the only Gilded ship in the block and
+it is the one that arrived with a 6-0 record, because the hull and the rake were all
+purchased at once. Every later step is a swap on the same cells - plate for plastic,
+arrays for arrays, interceptors for empty rim - so the build bill barely moves (2,917 to
+3,850, +32%) while the research bill goes 1,380 to 10,700 (+675%). That is a **research
+dial at work, not a build dial**: the Federation's difficulty is the wait, not the yard
+bill, and a detune of this line should buy fewer cells on the same hull, never a dearer
+module.
+
+The Phalanx being Lean is the honest reading of a 10,700 rung on a 3,850 build: it is a
+gate to the Akira, and it flew like one (0W 2D 1L). Do not gild it to compensate - the
+Klingon lesson and the Fed flights agree that the last 5,500 of research does not buy a
+gun on 450 cells.

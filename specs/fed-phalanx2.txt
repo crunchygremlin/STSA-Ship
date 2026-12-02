@@ -1,0 +1,8 @@
+# Phalanx mk1 after the rebalance (four 360 arrays, two armoured 4x4s, the canopy
+# wall): does it now beat the Shield it succeeds, and hold the Bloodwing?
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Shield mk1|fed-p2-shield
+LLM-Excelsior Shield mk1|LLM-Excelsior Phalanx mk1|fed-p2-shield-r
+LLM-Excelsior Phalanx mk1|LLM-Fek'Lhr Bloodwing mk1|fed-p2-bloodwing
+LLM-Fek'Lhr Bloodwing mk1|LLM-Excelsior Phalanx mk1|fed-p2-bloodwing-r
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Sentinel mk1|fed-p2-sentinel
+LLM-Excelsior Sentinel mk1|LLM-Excelsior Phalanx mk1|fed-p2-sentinel-r

@@ -1,0 +1,18 @@
+# G2a-G2e: the five Excelsior refits, each against the step before it, both
+# directions, plus two cross-race checks at comparable bills (the Klingon Warden
+# 16,360 against the Shield 15,910, the Bloodwing 21,310 against the Phalanx
+# 21,410).  90 s, four installs.
+LLM-Excelsior Rampart mk1|LLM-Excelsior Halberd mk1|fed-refit-rampart
+LLM-Excelsior Halberd mk1|LLM-Excelsior Rampart mk1|fed-refit-rampart-r
+LLM-Excelsior Aegis mk1|LLM-Excelsior Rampart mk1|fed-refit-aegis
+LLM-Excelsior Rampart mk1|LLM-Excelsior Aegis mk1|fed-refit-aegis-r
+LLM-Excelsior Sentinel mk1|LLM-Excelsior Aegis mk1|fed-refit-sentinel
+LLM-Excelsior Aegis mk1|LLM-Excelsior Sentinel mk1|fed-refit-sentinel-r
+LLM-Excelsior Shield mk1|LLM-Excelsior Sentinel mk1|fed-refit-shield
+LLM-Excelsior Sentinel mk1|LLM-Excelsior Shield mk1|fed-refit-shield-r
+LLM-Excelsior Phalanx mk1|LLM-Excelsior Shield mk1|fed-refit-phalanx
+LLM-Excelsior Shield mk1|LLM-Excelsior Phalanx mk1|fed-refit-phalanx-r
+LLM-Excelsior Shield mk1|LLM-Kron Warden mk1|fed-refit-shield-kron
+LLM-Kron Warden mk1|LLM-Excelsior Shield mk1|fed-refit-shield-kron-r
+LLM-Excelsior Phalanx mk1|LLM-Fek'Lhr Bloodwing mk1|fed-refit-phalanx-bloodwing
+LLM-Fek'Lhr Bloodwing mk1|LLM-Excelsior Phalanx mk1|fed-refit-phalanx-bloodwing-r

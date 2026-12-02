@@ -89,9 +89,10 @@ def retune_flights(tags=("rt-", "evo-"), names=None):
     # is a record of a ship that no longer exists.
     cutoff = {}
     for n in names:
-        p = os.path.join(REPO, "designs", n + ".design")
-        if os.path.exists(p):
-            cutoff[n] = os.path.getmtime(p)
+        for folder in ("", "fed"):
+            p = os.path.join(REPO, "designs", folder, n + ".design")
+            if os.path.exists(p):
+                cutoff[n] = max(cutoff.get(n, 0), os.path.getmtime(p))
     by = {}
     for path in glob.glob(os.path.join(REPO, "stardrives", "stardrive*",
                                        "combat-data", "duel-*.json")):
@@ -272,7 +273,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lines and plans — every race we have built or planned ships for</title>
-<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the first four StarFleet steps built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
+<meta name="description" content="Preliminary state of the Star Trek: Shattered Alliance ship lines: the Klingon line built, flown and evolved, the ten StarFleet steps to the Excelsior built and flown, and the era-4 fillers for Cardassia, Dominion and vulcan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
 <style>{css()}
 table.inner {{ border-collapse: collapse; margin: 0; }}
@@ -287,7 +288,7 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
   <h1>Lines and plans <span class="accent">&#8212; where each race stands</span></h1>
   <p class="lede">Preliminary results, in one place: the Klingon line is built, flown and
-  evolved; the StarFleet line has its first four steps built and flown; and Cardassia,
+  evolved; the StarFleet line has its whole Excelsior block built and flown; and Cardassia,
   Dominion and vulcan have one era-4 ship each that has never left the stat sheet. Numbers
   are the tools' numbers, not estimates.</p>
   <div class="chips">
@@ -312,10 +313,11 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <a href="klingon-line.html">The roster</a> has every ship and record.</td></tr>
 <tr><td class="ship"><b>StarFleet</b><span class="dn">C10</span></td>
   <td class="note">6 hulls, {len(fed_steps)} research steps, {num(fed_total["step"]):,}
-  total &#8212; {len(built_fed)} <code>.design</code> files, all in the first two groups</td>
+  total &#8212; {len(built_fed)} <code>.design</code> files: the Oberth, three Miranda
+  refits and five Excelsior refits</td>
   <td class="note"><b>{len(built_fed)} of {len(fed_steps)} steps built and flown.</b>
-  The Oberth and the three Miranda refits have records; the Excelsior, Akira, Sovereign
-  and Galaxy are still plan.</td></tr>
+  The Oberth, Miranda and Excelsior blocks have records; the Akira, Sovereign and
+  Galaxy are still plan.</td></tr>
 <tr><td class="ship"><b>Cardassia</b></td>
   <td class="note">1 era-4 capital on <code>Car_Brinok</code></td>
   <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
@@ -394,7 +396,7 @@ deeper rung.</p>
 </section>
 
 <section>
-<h2>StarFleet &#8212; five steps built and flown, ten still plan</h2>
+<h2>StarFleet &#8212; {len(built_fed)} steps built and flown, {len(fed_steps) - len(built_fed)} still plan</h2>
 <p class="sec-note">{len(fed_steps)} research steps over 6 hulls, {num(fed_total["step"]):,}
 total (offence {num(fed_total["off"]):,} / defence {num(fed_total["def"]):,} / support
 {num(fed_total["sup"]):,} / hull {num(fed_total["hull"]):,}). A <b>step</b> is what the ladder
@@ -409,13 +411,20 @@ shields as the identity, and good warp with mediocre sublight.</p>
 {chr(10).join(frows)}
 </tbody>
 </table>
-<p class="sec-note">The first five rows are built, flown both ways and scoring; the rest have
+<p class="sec-note">The first ten rows are built, flown both ways and scoring; the rest have
 no <code>.design</code> yet. The Cutter beat the free Klingon B'rel 1&#8211;1 and lost to the
 350-research Buckler; the Sabre beat the Klingon Flak (520) and Sting (710) <b>2&#8211;0 both
 ways at 100% health</b>; the Bulwark and Flak each beat the Sabre 2&#8211;0. The Halberd is the
 first step that is not a refit &#8212; a 450-cell cruiser &#8212; and it went <b>6&#8211;0</b>: it
 destroyed the D7 K'tinga (4,780) and its own Flak both ways, and out-scored the
-SuQ'Jagh Blaze (1,280) in two flights, ending one at 98% against the Blaze's 30%. The traps
+SuQ'Jagh Blaze (1,280) in two flights, ending one at 98% against the Blaze's 30%.
+<b>Biplates then won the block</b>: the Rampart beat the Halberd 2&#8211;0 (96.9% to 51.8%)
+for one filler swap, the Aegis beat the Rampart with its six 360&#176; arrays, the Sentinel
+beat the Aegis with six interceptors, and the Shield beat the Sentinel with four armoured
+4x4s. <b>The canopy step is the block's flat note</b>: the Phalanx draws the Shield
+(99&#8211;100%, 100&#8211;99%) and loses to the 21,310-bill Bloodwing (94% and 86.6% against 100%),
+so a 6x6 bow wall on 450 cells is a gate to the later hulls, not a combat upgrade &#8212; the
+same answer the Klingon Aegis gave. The traps
 found while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
 frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
 below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>
@@ -462,8 +471,8 @@ arena, scored on the last sample's <code>HealthPercent</code> because the duel's
 <code>Winner</code>/<code>EndReason</code> contradict the samples.</p>
 <p><b>Not measured.</b> Campaign balance. Production pace, Naval Tradition's &#8722;20% build
 cost, AI difficulty and era timing are all outside the arena, and nothing here has been
-played through a real game, and the StarFleet line stops at the Miranda: nothing above the
-Sabre class has been built.</p>
+played through a real game, and the StarFleet line stops at the Excelsior: nothing above the
+Halberd class has been built.</p>
 <p><b>Known limits.</b> No design carries a dead module any more (the C9's
 <code>AdvAmplifier</code> went in the retune). Most of the line has no point defence; the
 capitals carry <code>EnergyPDHeavy</code>. The Negh'Var is a 0.497 STL platform, and that is

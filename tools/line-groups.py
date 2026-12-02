@@ -44,6 +44,13 @@ LABELS = {
     # G15 after G16: the labels are permanent, the order is the bill's.
     50110: "G15 RAMPAGE", 50490: "G15 RAMPAGE", 54440: "G15 RAMPAGE",
     54260: "G16 WARBRINGER",
+    # StarFleet line (designs/fed/), added 2026-12-01. Keys are module-only, so
+    # the Miranda Flak (3,210) prints after the Excelsior Halberd (3,030): the
+    # Halberd's 900 cruiser hull sits in the hull column, the Flak's turrets and
+    # PD do not. The plan's own table adds the hull to every key.
+    210: "G0 OBERTH", 920: "G1 SABRE", 1970: "G1a BULWARK", 3210: "G1b FLAK",
+    3030: "G2 HALBERD", 6630: "G2a RAMPART", 8690: "G2b AEGIS",
+    11310: "G2c SENTINEL", 15910: "G2d SHIELD", 21410: "G2e PHALANX",
 }
 
 
@@ -69,7 +76,9 @@ SUPPORT_TYPES = ("Hangar", "Troop")
 CODE = {"Kling_D12Brel": "PC", "Kling_D10Riskadh": "PF", "Kling_L24KomoVal": "TB",
         "Kling_SuQJagh": "CL", "Kling_Kvort": "FF", "Kling_D4Predator": "DD",
         "Kling_D7Ktinga": "CA", "Kling_Kron": "BC", "Kling_FekLhr": "CC",
-        "Kling_C9Warblood": "CB", "Kling_QehRal": "BB", "Kling_NeghVar": "DN"}
+        "Kling_C9Warblood": "CB", "Kling_QehRal": "BB", "Kling_NeghVar": "DN",
+        "Fed_Oberth": "PC", "Fed_Miranda": "FF", "Fed_Excelsior": "CA",
+        "Fed_Akira": "BC", "Fed_Sovereign": "BB", "Galaxy Class": "DN"}
 
 
 def fleet_records(prefixes=("LLM-", "LLM ", "KL ")):
