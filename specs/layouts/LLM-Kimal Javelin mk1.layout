@@ -1,0 +1,39 @@
+# LLM-Kimal Javelin mk1 - Cardassia corvette, 600 reach
+#
+# `Car_PhotonTorpedoMk1` (600 through its closure) is 1x4, 2,382 dps, 45 degrees,
+# 4,500 range - the first real Cardassian gun, and the same shape as the Klingon
+# Sting's tube.  Six of them in two bow columns and a midship pair: the 45-degree
+# arcs overlap into one forward cone worth 14,292 dps on 100 cells.  Solar filler
+# again, because Cardassia still has no live plate under 1,550: this rung is the
+# gun, and the next one is the armour.
+Name: LLM-Kimal Javelin mk1
+Hull: Cardassia/Car_Kimal
+Role: corvette
+Style: Cardassia
+Combat: ShortRange
+Fill: PowerSolar NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+T Car_PhotonTorpedoMk1
+F FrigateEngine
+E Engine
+
+blocks:
+c 5 4
+s 5-6 3
+# bow torpedo columns, two a side, 45 degrees
+T 3 0-3
+T 4 0-3
+T 7 0-3
+T 8 0-3
+# midship pair, firing over the shoulders
+T 5 6-9
+T 6 6-9
+# engine block: a frigate engine each side, 1x1 thrusters in the stern rows
+F 2-3 6-7
+F 8-9 6-7
+E 4-7 13
+E 4 15
+E 7 15

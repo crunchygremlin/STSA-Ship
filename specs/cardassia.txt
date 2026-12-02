@@ -1,0 +1,14 @@
+# Cardassia's first two rungs against the Klingon line at the same bill, both
+# directions, 90 s, four installs.
+LLM-Rasilak Dagger mk1|LLM-B'rel Ember mk1|car-dagger-r0
+LLM-B'rel Ember mk1|LLM-Rasilak Dagger mk1|car-dagger-r0-r
+LLM-Rasilak Dagger mk1|LLM-D12 Buckler mk1|car-dagger-r350
+LLM-D12 Buckler mk1|LLM-Rasilak Dagger mk1|car-dagger-r350-r
+LLM-Kimal Javelin mk1|LLM-D12 Flak mk1|car-javelin-r520
+LLM-D12 Flak mk1|LLM-Kimal Javelin mk1|car-javelin-r520-r
+LLM-Kimal Javelin mk1|LLM-D12 Sting mk1|car-javelin-r710
+LLM-D12 Sting mk1|LLM-Kimal Javelin mk1|car-javelin-r710-r
+LLM-Kimal Javelin mk1|LLM-B'rel Ember mk1|car-javelin-r0
+LLM-B'rel Ember mk1|LLM-Kimal Javelin mk1|car-javelin-r0-r
+LLM-Kimal Javelin mk1|LLM-Rasilak Dagger mk1|car-javelin-dagger
+LLM-Rasilak Dagger mk1|LLM-Kimal Javelin mk1|car-javelin-dagger-r

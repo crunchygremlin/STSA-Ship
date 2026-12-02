@@ -165,9 +165,11 @@ def result_cell(flights):
 def main():
     line = md_rows(os.path.join(SPECS, "klingon-line-groups.md"), "group")
     fed = md_rows(os.path.join(SPECS, "federation-line-plan.md"), "group")
+    car = md_rows(os.path.join(SPECS, "cardassia-line-plan.md"), "group")
     e4 = md_rows(os.path.join(SPECS, "e4-ships.md"), "design")
     flights = retune_flights(("rt-", "evo-", "evo5-"))
     fed_flights = starfleet_flights(("fed-",))
+    car_flights = retune_flights(("car-",), {r["design"] for r in car})
 
     klingon = [r for r in line if not r["group"].startswith("**")]
     total = next(r for r in line if r["group"].startswith("**"))
@@ -251,6 +253,23 @@ def main():
 <td class="note">{state}</td>
 </tr>""")
 
+    # --- Cardassia -----------------------------------------------------------
+    crows = []
+    for r in car:
+        name = r["design"]
+        mine = [f for fs in car_flights.get(name, {}).values() for f in fs]
+        rec, w, d, l = result_cell(mine) if mine else ("unflown", 0, 0, 0)
+        state = f'<span class="rec"><span class="w">{w}W</span> <span class="d">{d}D</span> ' \
+                f'<span class="l">{l}L</span><span class="pct">{len(mine)} flights</span></span>'
+        crows.append(f"""<tr>
+<td class="ship"><span class="rung">{html.escape(r["group"])}</span></td>
+<td class="note">{html.escape(name)}</td>
+<td class="note">{num(r["rung"]):,}</td>
+<td class="note">{html.escape(r["cells"])}</td>
+<td><span class="rung">{num(r["build"]):,}</span></td>
+<td class="note">{state}</td>
+</tr>""")
+
     # --- era-4 fillers -------------------------------------------------------
     erows = []
     for r in e4:
@@ -288,9 +307,9 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <p class="eyebrow">Star Trek: Shattered Alliance &#183; StarDrive</p>
   <h1>Lines and plans <span class="accent">&#8212; where each race stands</span></h1>
   <p class="lede">Preliminary results, in one place: the Klingon line is built, flown and
-  evolved; the StarFleet line has its whole Excelsior block built and flown; and Cardassia,
-  Dominion and vulcan have one era-4 ship each that has never left the stat sheet. Numbers
-  are the tools' numbers, not estimates.</p>
+  evolved; the StarFleet line has its whole Excelsior block built and flown; Cardassia has
+  its first two rungs in the air; and Dominion and vulcan have one era-4 ship each that has
+  never left the stat sheet. Numbers are the tools' numbers, not estimates.</p>
   <div class="chips">
     <span class="chip">5 races</span>
     <span class="chip">{built_all} designs built</span>
@@ -318,9 +337,12 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <td class="note"><b>{len(built_fed)} of {len(fed_steps)} steps built and flown.</b>
   The Oberth, Miranda and Excelsior blocks have records; the Akira, Sovereign and
   Galaxy are still plan.</td></tr>
-<tr><td class="ship"><b>Cardassia</b></td>
-  <td class="note">1 era-4 capital on <code>Car_Brinok</code></td>
-  <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
+<tr><td class="ship"><b>Cardassia</b><span class="dn">C3</span></td>
+  <td class="note">{len(car)} line rungs (a free corvette and a torpedo corvette), plus
+  the era-4 capital on <code>Car_Brinok</code></td>
+  <td class="note"><b>{len(car)} of 9 rungs built and flown.</b> The Javelin went 4&#8211;0 at
+  560; the Dagger is the free floor. The capital's plate is dead for the race, so it stays
+  an era-4 filler.</td></tr>
 <tr><td class="ship"><b>Dominion</b></td>
   <td class="note">1 era-4 battleship on <code>Dom_Demolisher</code></td>
   <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
@@ -329,9 +351,9 @@ table.inner th {{ font-size: 10.5px; text-transform: uppercase; letter-spacing: 
   <td class="note"><b>Stat sheet only.</b> Built, never flown.</td></tr>
 </tbody>
 </table>
-<p class="sec-note">"Preliminary" means exactly this: only the Klingon ships have flight
-records. A design that has never flown is a loadout that fits a hull and prices to a rung,
-and that is all it is.</p>
+<p class="sec-note">"Preliminary" means exactly this: the Klingon, StarFleet and Cardassian
+ships have flight records; the era-4 fillers do not. A design that has never flown is a
+loadout that fits a hull and prices to a rung, and that is all it is.</p>
 </section>
 
 <section>
@@ -433,6 +455,32 @@ comes before the Akira, Sovereign and Galaxy. The traps
 found while planning are in <code>specs/federation-line-plan.md</code>: frigate shields are
 frigate-only, organic plate dominates every other armour, 4x4 engines have no legal origin
 below the Sovereign, and the Galaxy's 19,001 hull chain is the only step that buys no gun.</p>
+</section>
+
+<section>
+<h2>Cardassia &#8212; the free corvette and the torpedo boat</h2>
+<p class="sec-note">One race in its own cluster (C3), and the second line started. Theme:
+<b>the gunboat that arrives with more tubes than it should</b> &#8212; Forced Labour makes
+hulls cheap, Militaristic plus Eagle Eyed makes massed 45&#176; torpedoes land, and the free
+corvette hull means the bottom rung costs nothing but its modules. The plan and the traps
+are in <code>specs/cardassia-line-plan.md</code>.</p>
+<table class="roster">
+<thead><tr><th>Group</th><th>Design</th><th>rung</th><th>cells</th><th>build</th>
+<th>record</th></tr></thead>
+<tbody>
+{chr(10).join(crows)}
+</tbody>
+</table>
+<p class="sec-note"><b>The Dagger is a floor, not a ship.</b> Cardassia has no live armour
+under 1,550 &#8212; the generic <code>SteelArmorSmall</code> and <code>PlaSteelArmorSmall</code>
+are dead for it &#8212; so a 0-rung corvette is either 39% full or skinned in
+<code>PowerSolar</code>. The solar skin is what was built: it flies, it powers itself, and it
+loses to the free Klingon B'rel (50.7% to 100%), the 350 Buckler and its own successor.
+<b>The Javelin is the line's first real ship:</b> six 1x4 photon tubes give 14,289 dps on
+100 cells at 45&#176;, and it beat the D12 Flak (520), the D12 Sting (710), the free B'rel
+and the Dagger, both directions, 4&#8211;0. Two of the six bow positions could not be
+powered at the hull's tips, so the columns sit at x3-4 and x7-8 &#8212; the packer decides
+the layout, again.</p>
 </section>
 
 <section>

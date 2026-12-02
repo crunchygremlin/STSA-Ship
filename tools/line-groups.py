@@ -53,6 +53,17 @@ LABELS = {
     11310: "G2c SENTINEL", 15910: "G2d SHIELD", 21410: "G2e PHALANX",
 }
 
+# A line's labels are keyed on a module-only closure cost, so two races collide as
+# soon as they share one (Cardassia's Javelin and StarFleet's Sabre are both 920).
+# `--race` picks the set; Klingon keeps the dict above so old commands and saved
+# reports read the same as they always did.
+FED_LABELS = {210: "G0 OBERTH", 920: "G1 SABRE", 1970: "G1a BULWARK",
+              3210: "G1b FLAK", 3030: "G2 HALBERD", 6630: "G2a RAMPART",
+              8690: "G2b AEGIS", 11310: "G2c SENTINEL", 15910: "G2d SHIELD",
+              21410: "G2e PHALANX"}
+CAR_LABELS = {0: "C0 DAGGER", 920: "C1 JAVELIN"}
+LABEL_SETS = {"Klingon": LABELS, "StarFleet": FED_LABELS, "Cardassia": CAR_LABELS}
+
 
 def fmt(v):
     """1,240 -> 1K; 1,240,000 -> 1.2M; small numbers as themselves."""
@@ -78,7 +89,10 @@ CODE = {"Kling_D12Brel": "PC", "Kling_D10Riskadh": "PF", "Kling_L24KomoVal": "TB
         "Kling_D7Ktinga": "CA", "Kling_Kron": "BC", "Kling_FekLhr": "CC",
         "Kling_C9Warblood": "CB", "Kling_QehRal": "BB", "Kling_NeghVar": "DN",
         "Fed_Oberth": "PC", "Fed_Miranda": "FF", "Fed_Excelsior": "CA",
-        "Fed_Akira": "BC", "Fed_Sovereign": "BB", "Galaxy Class": "DN"}
+        "Fed_Akira": "BC", "Fed_Sovereign": "BB", "Galaxy Class": "DN",
+        "Car_Rasilak": "PC", "Car_Kimal": "PC", "Car_Makur": "CL",
+        "Car_Loknar": "CA", "Car_Hutet": "CB", "Car_Brinok": "BB",
+        "Car_Tonga": "DN"}
 
 
 def fleet_records(prefixes=("LLM-", "LLM ", "KL ")):
@@ -371,6 +385,11 @@ def main():
     ap.add_argument("--md", action="store_true",
                     help="emit the group list as markdown (for a saved snapshot)")
     args = ap.parse_args()
+    # Labels collide across races once two lines share a module-only key, so the
+    # report reads the set that belongs to --race (Klingon is the default and the
+    # historical table).
+    global LABELS
+    LABELS = LABEL_SETS.get(args.race, LABELS)
 
     L = Ladder(args.repo, args.race)
     groups = L.marginals(L.groups(L.rows(args.glob)))

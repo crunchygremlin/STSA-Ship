@@ -1,0 +1,38 @@
+# LLM-Rasilak Dagger mk1 - Cardassia corvette, the free rung
+#
+# Cardassia starts like the Klingons: a 0-reach corvette hull (Rasilak, 44 cells)
+# with the free LaserBeamTurret2x2 (2x2, 120 dps, 3,500 range, 120 degrees) as
+# its only gun.  Two turrets on the hull's shoulders, a cockpit and a sensor, six
+# engines and two warp coils.  Forced Labour (-25%) makes it the cheapest hull in
+# the content to field; the line's real gun is the photon torpedo at 600.
+#
+# The filler is PowerSolar, not plate, and that is the rung: Cardassia has no free
+# armour (SteelArmorSmall and PlaSteelArmorSmall are DEAD for it, and the cheapest
+# live plate is Car_Ceramic_Armor_Small at 1,550), so a literal 0-rung ship either
+# carries no filler - under the yard's 75% floor - or is skinned in solar cells.  A
+# solar skin is 12 cells of power and almost no hit points, which is exactly what a
+# conscript hull should be; the ceramic step is the next design.
+Name: LLM-Rasilak Dagger mk1
+Hull: Cardassia/Car_Rasilak
+Role: corvette
+Style: Cardassia
+Combat: ShortRange
+Fill: PowerSolar NuclearReactorSmall Engine
+
+legend:
+c Cockpit
+s Sensor1x2
+T LaserBeamTurret2x2
+E Engine
+W WarpEngine_1x1
+
+blocks:
+c 3 2
+s 3-4 3
+# turrets on the shoulders, 120 degrees forward
+T 4-5 0-1
+T 3-4 5-6
+# engines: the six-cell block aft, warp coils on the two side stubs
+E 3-4 8-10
+W 1 4
+W 6 4
