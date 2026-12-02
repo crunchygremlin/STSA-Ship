@@ -1,0 +1,4 @@
+# the fleet that delivered 48 bombs against a real colony, but with the shield capped at 100
+# instead of the 1,900 the packed preset's shield buildings sum to: does the same delivery break
+# through and reach the buildings, or was the bomb count never the problem?
+LLM-D7 Bomber mk1|packed|600||sh100|seed=41600;shield=100;escort=LLM-C9 Warblood Rampage mk1,LLM-D7 K'tinga mk1,LLM-D7 K'tinga mk1

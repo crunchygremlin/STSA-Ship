@@ -1,0 +1,3 @@
+# the same fleet against the same colony with the three shield-contributing buildings removed,
+# so the planet has no shield at all: what the 48 bombs do when nothing blocks them
+LLM-D7 Bomber mk1|packed|600||noshield|seed=41600;buildings=Bunker,Gun Emplacement,Heavy Autocannon,Ion Cannon,Military Outpost,CorvetteLaunchPad,FrigateLaunchPad,System Defence Torpedo,Cloud Peak;escort=LLM-C9 Warblood Rampage mk1,LLM-D7 K'tinga mk1,LLM-D7 K'tinga mk1

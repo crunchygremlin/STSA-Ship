@@ -128,6 +128,47 @@ interleaved and repeated. It gave 8/52/24/8/24/24, twice over - identical repeat
 but 52 for the first K'tinga arm and 24 for the second. That is the slot effect, not
 the escort, which is why the numbers above come from three one-line specs.
 
+## What a bomb is actually worth (2026-12-01)
+
+Delivering 40-48 bombs only matters if a bomb is worth something. Against a colony it
+is worth almost nothing:
+
+- `Weapons/Bombs/NuclearBomb.xml` (stock content - byte-identical to
+  `/mnt/fire/StarDrive/game/Content`) is `DamageAmount 0`, `BombHardDamage 1`,
+  `BombTroopDamage 1`, `BombPopulationKillPerHit .025`. `GeodeticManager.DropBomb`
+  takes `BombHardDamageMax` off the planetary shield - **one point per bomb** - and
+  once the shield is down `OrbitalDrop.DamageColonySurface` spends the same 1 point on
+  the tile and, after a 10-95% roll against the building's `Defense`, on one
+  building's hp.
+- The `packed` planet's 1,900 shield is three buildings' `PlanetaryShieldStrengthAdded`
+  (`Planetary Shield` 600 + `Planet Fortification` 1,000 + `Colony Shield` 300), so it
+  is a real colony's shield, not a harness number.
+
+Two arms, each alone in its spec, same fleet and seed
+(`specs/stsa-planet-dmg-{sh100,noshield}.txt`, `packed`, `seed=41600`, 600 s):
+
+| planet | bombs | aimed | shield | building hp | population |
+|---|---:|---:|---|---:|---:|
+| `packed`, `shield=100` | 48 | 0 | 100 -> 100, floor 58 | 218 -> 218 | 2.16 -> 2.16 B |
+| shield buildings removed (shield 0) | 61 | 32 | - | 143 -> 139 (5 hits of 1) | 2.16 -> 1.25 B |
+
+- **48 bombs cannot empty even a 100-point shield**: 8 a volley against 1 hp per 5 s
+  turn bottoms at 58 and is full again by 300 s, so the 1,900-point shield was never in
+  play.
+- **With no shield at all, 61 bombs did 4 building hp of 143 and killed 0.91 B people.**
+  The payload is population; buildings mostly shrug (10-95% connect chance against
+  `Defense`, 1 hp a hit, 40 hp Bunker), and 32 aimed hits produced 5 points of damage.
+- **The fleet's rate was below the recharge.** Regen under threat is `max(1, ...)` per
+  5 s turn = 0.2 bombs/s to break even; the best arm delivered 48/600 s = 0.08/s, so
+  its shield only fell to 1,858 because it started full - it would never have reached
+  0. Breaking 1,900 takes ~1,900 bombs, and ~3.4/s to do it inside 600 s (42x the
+  observed rate).
+- The locker caps it anyway: 208 ordnance at 2 a bomb = **104 bombs a sortie**, i.e.
+  104 shield points - 5% of one `packed` shield.
+
+So 8 -> 48 is a survival result, not a siege result: the escort keeps the bomber
+alive and bombing, but 48 one-point hits are noise against a colony's shield.
+
 ## What it means for the line
 
 The bomber rungs are not short of bays, magazine or research. They are short of
@@ -135,4 +176,6 @@ surviving bays, and no amount of plate protects an `O`-only module. Within the
 design rules the levers are: stay out of the long-range buildings' envelope until
 the fleet's warships have taken them (the game's own order sends only warships
 in), use escorts to hold the launch pads off, and treat a bomber's delivery as
-its bay hit points rather than its magazine.
+its bay hit points rather than its magazine. And never plan a bombing run to strip a
+developed colony: a bomb is 1 hard damage against a 1,900 shield, so the bomber is a
+space-combat hull with a bay, not a siege unit.
