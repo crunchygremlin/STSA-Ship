@@ -7,7 +7,7 @@ cost of every node a design's modules and hull need, each once, and `step` is th
 part no earlier group bought. When the designs exist, `line-groups.py --md` should
 reproduce this table exactly; if it does not, the build has drifted from the plan.
 
-**Six hulls, fifteen research steps, 75,291 total** (offence 19,070 / defence
+**Six hulls, fifteen research steps, 74,041 total** (offence 17,820 / defence
 22,880 / support 2,960 / hull 30,381). The Federation does not field many classes:
 one design per hull, and every other step is a refit of a hull already on the line.
 
@@ -272,7 +272,7 @@ opponent is a PD gap.
 ## Built and flown (2026-12-01, Akira 2026-12-02)
 
 Twelve of the fifteen steps are `.design` files in `designs/fed/`, authored as
-`specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all eleven compile with 0
+`specs/layouts/LLM-*.layout` and compiled by `shiplayout.py`; all twelve compile with 0
 errors. Price them with `design-bill.py --race StarFleet` - the tool defaults to Klingon,
 and on the default a Fed design reads rung 0 with every module "DEAD".
 
